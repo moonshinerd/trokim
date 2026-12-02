@@ -2,8 +2,9 @@ from datetime import date
 from enum import StrEnum
 from typing import Any, Literal
 
-from app.domain.models import Account, EvidenceChunk, Statement, Transaction
 from pydantic import BaseModel, Field
+
+from app.domain.models import Account, EvidenceChunk, Statement, Transaction
 
 
 class AgentName(StrEnum):

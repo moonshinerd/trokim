@@ -1,5 +1,9 @@
 from pathlib import Path
 
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.pipeline import FeatureUnion
+
 from app.clients.fastembed_embeddings import get_default_embedder
 from app.clients.sqlite_vector_store import SQLiteVectorStore
 from app.core.config import settings
@@ -8,9 +12,6 @@ from app.domain.scope_policy import abstention_message, financial_abstention, is
 from app.models.embedding_model import EmbeddingModel
 from app.models.vector_store import VectorStore
 from app.services.ingestion_service import compute_corpus_hash, ingest
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-from sklearn.pipeline import FeatureUnion
 
 
 class RAGService:

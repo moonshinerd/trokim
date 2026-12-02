@@ -24,6 +24,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+from multiagent import MANIFEST, QUESTIONS, SCHEMA, manifest
+
 from app.domain.agents import AgentName, AgentStep, StepStatus
 from app.domain.models import Transaction
 from app.domain.scope_policy import abstention_message
@@ -34,8 +37,6 @@ from app.services.agents.research import ResearchAgent
 from app.services.agents.validation import ValidationAgent
 from app.services.library_service import Library
 from app.services.rag_service import RAGService
-from jsonschema import Draft202012Validator
-from multiagent import MANIFEST, QUESTIONS, SCHEMA, manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "research/rag_benchmark/results"

@@ -29,6 +29,9 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "api"))
 sys.path.insert(0, str(BASE))
 
+from comparison import load_cases, render_prompt, sources  # noqa: E402
+from eval_comparison import evaluate_comparison, render_markdown  # noqa: E402
+
 from app.clients.fastembed_embeddings import get_default_embedder  # noqa: E402
 from app.clients.llm_factory import get_llm_provider  # noqa: E402
 from app.clients.sqlite_vector_store import SQLiteVectorStore  # noqa: E402
@@ -38,8 +41,6 @@ from app.models.llm_provider import LLMProvider  # noqa: E402
 from app.services.generation_service import ABSTENTION_MESSAGE  # noqa: E402
 from app.services.ingestion_service import parse_document  # noqa: E402
 from app.services.rag_service import RAGService  # noqa: E402
-from comparison import load_cases, render_prompt, sources  # noqa: E402
-from eval_comparison import evaluate_comparison, render_markdown  # noqa: E402
 
 DEFAULT_CASES = BASE / "questions_comparison.json"
 DEFAULT_RESULTS = ROOT / "artifacts/research/comparison_results.json"

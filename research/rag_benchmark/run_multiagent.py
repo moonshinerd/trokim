@@ -35,8 +35,6 @@ ROOT = BASE.parents[1]
 sys.path.insert(0, str(ROOT / "api"))
 sys.path.insert(0, str(BASE))
 
-from app.domain.scope_policy import FinancialAbstention  # noqa: E402
-from app.services.library_service import Library  # noqa: E402
 from eval_comparison import concept_recall  # noqa: E402
 from multiagent import load_ledger  # noqa: E402
 from multiagent_benchmark import (  # noqa: E402
@@ -54,6 +52,9 @@ from multiagent_benchmark import (  # noqa: E402
     scenario_audit_rows,
     write_audit_template,
 )
+
+from app.domain.scope_policy import FinancialAbstention  # noqa: E402
+from app.services.library_service import Library  # noqa: E402
 
 AGENTS = ["research", "analysis", "communication", "validation"]
 # Armadilha só na versão injetada: a pergunta livre do M19 pede um saldo legítimo.

@@ -2,6 +2,11 @@ import re
 from datetime import date
 
 import pytest
+from fastapi.testclient import TestClient
+from test_financial_queries import CC, CP
+from test_financial_queries import library as financial_library  # noqa: F401
+from test_rag import FakeEmbedder
+
 from app.clients.mock_llm import MockLLMProvider
 from app.clients.sqlite_vector_store import SQLiteVectorStore
 from app.core.config import settings
@@ -20,10 +25,6 @@ from app.services.agents.research import ResearchAgent
 from app.services.agents.validation import ValidationAgent
 from app.services.generation_service import GenerationService
 from app.services.rag_service import RAGService
-from fastapi.testclient import TestClient
-from test_financial_queries import CC, CP
-from test_financial_queries import library as financial_library  # noqa: F401
-from test_rag import FakeEmbedder
 
 
 class GroundedMockLLM(MockLLMProvider):

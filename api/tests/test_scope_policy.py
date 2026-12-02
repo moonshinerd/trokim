@@ -1,6 +1,7 @@
 """Política de escopo testada sem dependências de recuperação ou persistência."""
 
 import pytest
+
 from app.domain.scope_policy import FinancialAbstention, financial_abstention, is_outside_scope
 
 

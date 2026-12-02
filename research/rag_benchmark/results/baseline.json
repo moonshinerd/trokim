@@ -14,7 +14,7 @@
     "questions_sha256": "383b8a1560cd8ca76f6b361a709d95ef9538a49f03dffdf030fda851c00424f5",
     "evaluator_sha256": "91e81914244d620eaa4d8a5be15b3cb4f996c3398cfb9a06a0f8b90641da776c",
     "corpus_sha256": "3deb71c8154b515b5c1072b98d6e58202b56a03a86b32c31cda279ad4a93721f",
-    "service_sha256": "bbccd92da5a4be85cbd15eef9ebd88edb4f205cdd08ffba14eb90078adeaabee",
+    "service_sha256": "5b581cbd34e46957d1df41c7cb94511708e1a1cca3b0d0db6be31dbb55209918",
     "python": "3.12.16",
     "scikit_learn": "1.9.1",
     "fastembed": "0.9.1",

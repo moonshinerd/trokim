@@ -11,10 +11,11 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "api"))
 
-from app.services.ingestion_service import parse_document  # noqa: E402
 from comparison import calculation_results, sources  # noqa: E402
 from eval_comparison import load_cases  # noqa: E402
 from multiagent_benchmark import RESULTS, ROOT, RUN_ID, load_multiagent_cases  # noqa: E402
+
+from app.services.ingestion_service import parse_document  # noqa: E402
 
 
 def read_json(path: Path) -> Any:
