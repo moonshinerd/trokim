@@ -1,17 +1,16 @@
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-from sklearn.pipeline import FeatureUnion
-
 from app.clients.fastembed_embeddings import get_default_embedder
 from app.clients.sqlite_vector_store import SQLiteVectorStore
 from app.core.config import settings
 from app.domain.models import EvidenceChunk
-from app.domain.scope_policy import is_outside_scope
+from app.domain.scope_policy import abstention_message, financial_abstention, is_outside_scope
 from app.models.embedding_model import EmbeddingModel
 from app.models.vector_store import VectorStore
 from app.services.ingestion_service import compute_corpus_hash, ingest
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.pipeline import FeatureUnion
 
 
 class RAGService:
@@ -178,20 +177,17 @@ class RAGService:
 
     def answer_query(self, query: str) -> dict[str, object]:
         """Responde a uma consulta financeira com fundamentação e abstenção ativa."""
-        evidences = [] if self._outside_scope(query) else self.retrieve_evidence(query)
+        outside_scope = self._outside_scope(query)
+        evidences = [] if outside_scope else self.retrieve_evidence(query)
 
         # Regra de Abstenção Ativa (GQ05 e ADR 0003)
         if not evidences:
+            reason = financial_abstention(query) if outside_scope else None
             return {
                 "query": query,
                 "answered": False,
                 "status": "abstained",
-                "answer": (
-                    "O Trokim não possui evidências suficientes nas diretrizes oficiais "
-                    "(Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta "
-                    "com segurança. Para sua proteção financeira, recomendamos consultar "
-                    "canais oficiais regulamentados."
-                ),
+                "answer": abstention_message(reason),
                 "evidences": [],
             }
 

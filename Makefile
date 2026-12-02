@@ -119,7 +119,8 @@ document-calibrate:
 comparison-run:
 	@test -n "$(RUN)" -a -n "$(MODEL)" || { echo "Uso: make comparison-run RUN=2026-11-20-qwen2.5-7b MODEL=ollama/qwen2.5:7b [NOTAS='...']"; exit 1; }
 	cd api && uv run python ../research/rag_benchmark/run_comparison.py --provider litellm --model "$(MODEL)" \
-		--temperature 0.1 --multiagent --run-id "$(RUN)" --notas "$(NOTAS)"
+		--temperature 0.1 --multiagent --run-id "$(RUN)" --notas "$(NOTAS)" \
+		$(if $(ISSUE),--issue "$(ISSUE)") $(if $(RODADA),--rodada "$(RODADA)")
 	$(MAKE) -s multiagent-run RUN="$(RUN)" MODEL="$(MODEL)"
 
 # Só os 20 cenários multiagente (o resumo entra no run.json da mesma execução, se existir).

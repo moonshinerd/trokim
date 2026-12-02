@@ -8,21 +8,14 @@ com preservação estrita da política de abstenção ética (ADR 0002 e ADR 000
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
-
 from app.clients.llm_factory import get_llm_provider
 from app.domain.models import EvidenceChunk
+from app.domain.scope_policy import ABSTENTION_MESSAGE, abstention_message, financial_abstention
 from app.models.llm_provider import LLMProvider
 from app.services.rag_service import RAGService
+from pydantic import BaseModel, Field
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
-
-ABSTENTION_MESSAGE = (
-    "O Trokim não possui evidências suficientes nas diretrizes oficiais "
-    "(Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta "
-    "com segurança. Para sua proteção financeira, recomendamos consultar "
-    "canais oficiais regulamentados."
-)
 
 
 NO_CALCULATION_RESULTS = "Nenhum resultado determinístico fornecido."
@@ -103,7 +96,7 @@ class GenerationService:
                     answered=False,
                     status="abstained",
                     mode=mode,
-                    answer=ABSTENTION_MESSAGE,
+                    answer=abstention_message(financial_abstention(clean_query)),
                     model=provider_name,
                     evidences=[],
                 )

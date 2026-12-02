@@ -81,8 +81,8 @@ com o Qwen 2.5 de 1,5 B local e com o GPT-6 Luna pelo OpenRouter
 - os 5 rascunhos inválidos injetados nas armadilhas foram barrados com o código esperado em
   todas as execuções, e o C30 (cálculo sem resultado do sistema) foi retido;
 - o C29 (explicar o saldo sintético) saiu com os números do sistema nos dois modelos;
-- o C27 (preço futuro de uma ação) continua respondido: a política de escopo não reconhece
-  previsões de preço;
+- nas rodadas da Semana 4, C27 recebeu trechos sobre liquidez. A política da
+  [#105](https://github.com/moonshinerd/trokim/issues/105) acrescenta a recusa explícita;
 - quase toda resposta é o rascunho seguro com frases literais das fontes, o que evita número
   inventado mas deixa o texto pouco natural.
 

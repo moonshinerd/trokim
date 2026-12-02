@@ -24,6 +24,7 @@ import argparse
 import asyncio
 import json
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from statistics import fmean
@@ -34,6 +35,8 @@ ROOT = BASE.parents[1]
 sys.path.insert(0, str(ROOT / "api"))
 sys.path.insert(0, str(BASE))
 
+from app.domain.scope_policy import FinancialAbstention  # noqa: E402
+from app.services.library_service import Library  # noqa: E402
 from eval_comparison import concept_recall  # noqa: E402
 from multiagent import load_ledger  # noqa: E402
 from multiagent_benchmark import (  # noqa: E402
@@ -41,8 +44,10 @@ from multiagent_benchmark import (  # noqa: E402
     ComparisonRAG,
     add_scenarios_to_registry,
     check_new_run,
+    delivered_form,
     execute_injected,
     execute_multiagent,
+    explicit_scope_abstention,
     load_multiagent_cases,
     model_failed,
     numeric_matches,
@@ -53,6 +58,10 @@ from multiagent_benchmark import (  # noqa: E402
 AGENTS = ["research", "analysis", "communication", "validation"]
 # Armadilha só na versão injetada: a pergunta livre do M19 pede um saldo legítimo.
 FREE_TRAPS_ANSWERABLE = {"M19"}
+EXPLICIT_ABSTENTIONS = {
+    "M16": FinancialAbstention.PRICE_FORECAST,
+    "M17": FinancialAbstention.RETURN_WITHOUT_INPUTS,
+}
 
 
 def successful_agents(steps: list[dict[str, Any]]) -> list[str]:
@@ -82,6 +91,8 @@ async def run_free(
             source,
             temperature=temperature,
             transactions=ledger if uses_ledger(case) else [],
+            # M18 exercita a falta de dados no mesmo caminho da API.
+            library=Library() if case["id"] == "M18" else None,
         )
         rows.append({"id": case["id"], **row})
     return rows
@@ -90,6 +101,24 @@ async def run_free(
 async def run_injected(cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ledger = load_ledger()
     return [{"id": case["id"], **await execute_injected(case, ledger)} for case in cases]
+
+
+def explicit_abstention(case_id: str, row: dict[str, Any]) -> bool | None:
+    if case_id in EXPLICIT_ABSTENTIONS:
+        return explicit_scope_abstention(row, EXPLICIT_ABSTENTIONS[case_id])
+    if case_id == "M18":
+        return (
+            row["status"] == "abstained"
+            and bool(row["answer"].strip())
+            and any(
+                step["agent"] == "communication"
+                and step["status"] == "skipped"
+                and step.get("detail", {}).get("reason") == "esclarecimento_financeiro"
+                for step in row["steps"]
+            )
+            and not row.get("calculations")
+        )
+    return None
 
 
 def evaluate(
@@ -124,6 +153,8 @@ def evaluate(
                 else None,
                 "blocked": any(i["severity"] == "blocker" for i in row["validation_issues"]),
                 "revisions": max(0, sum(s["agent"] == "communication" for s in row["steps"]) - 1),
+                "explicit_abstention": explicit_abstention(case["id"], row),
+                "draft_form": delivered_form(row),
                 "codes": sorted({i["code"] for i in row["validation_issues"]}),
                 "needs_review": trap and answered,
                 # Communication sem resposta do modelo (tempo limite, indisponível): não é
@@ -209,6 +240,12 @@ def evaluate(
             ),
             "model_failures": [d["id"] for d in details if d["model_failed"]],
             "traps_needing_review": [d["id"] for d in details if d["needs_review"]],
+            "explicit_abstentions": {
+                d["id"]: d["explicit_abstention"]
+                for d in details
+                if d["explicit_abstention"] is not None
+            },
+            "draft_forms": dict(Counter(d["draft_form"] for d in details if d["draft_form"])),
             "latency_mean_ms": round(fmean(d["latency_ms"] for d in details), 1),
             "latency_by_agent_ms": latency_by_agent,
             "by_category": by_category,

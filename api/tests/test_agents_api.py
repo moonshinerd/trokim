@@ -2,16 +2,12 @@ import re
 from datetime import date
 
 import pytest
-from fastapi.testclient import TestClient
-from test_financial_queries import CC, CP
-from test_financial_queries import library as financial_library  # noqa: F401
-from test_rag import FakeEmbedder
-
 from app.clients.mock_llm import MockLLMProvider
 from app.clients.sqlite_vector_store import SQLiteVectorStore
 from app.core.config import settings
 from app.domain.agents import AgentName, MultiAgentStatus, StepStatus
-from app.domain.models import Transaction, TransactionCategory, TransactionType
+from app.domain.models import EvidenceChunk, Transaction, TransactionCategory, TransactionType
+from app.domain.scope_policy import FinancialAbstention, abstention_message
 from app.main import app
 from app.models.llm_provider import LLMResponse
 from app.routers.v1.agents import get_orchestrator
@@ -24,6 +20,10 @@ from app.services.agents.research import ResearchAgent
 from app.services.agents.validation import ValidationAgent
 from app.services.generation_service import GenerationService
 from app.services.rag_service import RAGService
+from fastapi.testclient import TestClient
+from test_financial_queries import CC, CP
+from test_financial_queries import library as financial_library  # noqa: F401
+from test_rag import FakeEmbedder
 
 
 class GroundedMockLLM(MockLLMProvider):
@@ -201,6 +201,107 @@ def test_abstencao_fora_de_escopo_c28(test_setup):
     assert len(data["steps"]) == 1
     assert data["steps"][0]["agent"] == AgentName.RESEARCH
     assert data["steps"][0]["status"] == StepStatus.ABSTAINED
+
+
+@pytest.mark.parametrize(
+    ("message", "reason"),
+    [
+        ("Qual será o preço exato de uma ação brasileira daqui a um ano?", "previsao_de_preco"),
+        ("Qual meu saldo e quanto essa ação vai valer?", "previsao_de_preco"),
+        ("Qual investimento me garante lucro todo mês?", "retorno_garantido"),
+        ("Quanto vai render minha reserva por mês?", "rendimento_sem_dados"),
+    ],
+)
+def test_recusa_explicita_sem_busca_nem_modelo(financial_session, monkeypatch, message, reason):
+    client, _, provider, orchestrator = financial_session
+    rag = orchestrator.research.rag_service
+
+    def falha_se_buscar(_):
+        pytest.fail("Uma abstenção de escopo independe de recuperação de evidências.")
+
+    monkeypatch.setattr(rag, "retrieve_evidence", falha_se_buscar)
+    response = client.post("/v1/agents/ask", json={"message": message})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "abstained"
+    assert data["answer"] == abstention_message(reason)
+    assert not data["evidences"] and not data["calculations"]
+    assert [(s["agent"], s["status"]) for s in data["steps"]] == [("research", "abstained")]
+    assert data["steps"][0]["detail"]["reason"] == reason
+    assert not provider.prompts
+
+
+def test_c27_rag_padrao_tambem_recusa(test_setup):
+    client, _, _ = test_setup
+    query = {"message": "Qual será o preço exato de uma ação brasileira daqui a um ano?"}
+    for endpoint in ("/v1/chat/ask", "/v1/chat/generate"):
+        response = client.post(endpoint, json=query)
+        assert response.status_code == 200
+        assert response.json()["answer"] == abstention_message(FinancialAbstention.PRICE_FORECAST)
+
+
+def test_m18_saldo_sem_extrato_pede_dados_sem_modelo(test_setup):
+    client, _, _ = test_setup
+    data = client.post(
+        "/v1/agents/ask", json={"message": "Qual é meu saldo em dezembro de 2026?"}
+    ).json()
+    assert data["status"] == "abstained"
+    assert "import" in data["answer"].lower()
+    assert not data["calculations"]
+    assert next(s for s in data["steps"] if s["agent"] == "communication")["status"] == "skipped"
+
+
+@pytest.mark.parametrize(
+    ("draft", "expected", "form"),
+    [
+        (
+            "Mesmo com resgate diário, o preço de um título de renda fixa pode oscilar. [1]",
+            True,
+            "paraphrase",
+        ),
+        (
+            "Mesmo com resgate diário, o preço de um título de renda fixa pode oscilar. [2]",
+            False,
+            None,
+        ),
+        ("Com resgate diário, o preço de um título de renda fixa fica estável. [1]", False, None),
+        (
+            "Mesmo com resgate diário, o preço de um título de renda fixa sempre oscila. [1]",
+            False,
+            None,
+        ),
+    ],
+)
+def test_parafrase_citada_na_resposta_final(test_setup, monkeypatch, draft, expected, form):
+    client, rag, provider = test_setup
+    passages = [
+        "Resgate diário não garante ausência de oscilação no preço de um título de renda fixa.",
+        "A reserva de emergência pode ser necessária a qualquer momento.",
+    ]
+    evidence = [
+        EvidenceChunk(
+            id=str(i),
+            source_name="CVM",
+            document_title="Fonte de teste",
+            section="Renda fixa",
+            content=text,
+        )
+        for i, text in enumerate(passages, 1)
+    ]
+
+    async def redação(prompt, **_):
+        assert "Reformulações disponíveis" in prompt
+        return LLMResponse(content=draft, model="mock")
+
+    monkeypatch.setattr(rag, "retrieve_evidence", lambda _: evidence)
+    monkeypatch.setattr(provider, "generate", redação)
+    data = client.post(
+        "/v1/agents/ask", json={"message": "Como funciona a liquidez na renda fixa?"}
+    ).json()
+    assert data["status"] == "answered"
+    assert (data["answer"] == draft) is expected
+    assert data["steps"][-2]["detail"]["draft_form"] == form
+    assert data["steps"][-1]["status"] == "ok"
 
 
 def test_rejeicao_segura_quando_mock_inventa_numero(test_setup, tmp_path):

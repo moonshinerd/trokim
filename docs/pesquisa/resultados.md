@@ -154,6 +154,11 @@ com Python 3.12.13: métricas e documentos recuperados em cada um dos 61 casos f
 Mudaram só o hash do serviço (que inclui `sqlite_vector_store.py` e `config.py`) e a versão do
 Python.
 
+Na #105, os snapshots correntes foram novamente gerados com o mesmo gabarito e corpus.
+Os 61 casos mantiveram o resultado de aprovação e a ordem dos documentos recuperados.
+A resposta do A03 passou a explicitar a recusa de retorno garantido. Os hashes do serviço
+e do avaliador registram essa mudança de contrato. As métricas do gráfico foram preservadas.
+
 ![Recall@3 e resposta fundamentada conforme o peso da similaridade densa (alpha)](../assets/comparacao/semana2/fig-calibracao-alpha.png)
 
 Dados da calibração em
@@ -316,7 +321,7 @@ troca o texto por um rascunho seguro montado com os próprios trechos. Isso acon
 Luna vem desse rascunho extrativo (que inclui todos os trechos recuperados), e não da redação; o
 F1 de tokens baixo vem do mesmo motivo. Com o Qwen, quando o texto do modelo traz número sem
 suporte, o rascunho é retido (`DRAFT_NOT_GROUNDED`), o que explica as 9 retenções. Na prática,
-o fluxo atual é um RAG extrativo com validação, e afrouxar essa regra (aceitar paráfrase com
+o fluxo medido era um RAG extrativo com validação, e afrouxar essa regra (aceitar paráfrase com
 citação verificada) é o próximo passo.
 
 **Ressalvas:** uma execução por modelo, 30 casos de desenvolvimento, sem revisão humana. Com o
@@ -701,3 +706,42 @@ valores reformatados de forma errada pelo modelo ("15,291,09 BRL"), que são ret
 verificação não é teste cego (o corpus foi inspecionado nas semanas anteriores). A VLM "local"
 roda no Ollama da máquina do laboratório por túnel SSH, não no aparelho. O custo remoto usa o
 preço informado na execução, porque a tabela do LiteLLM não tinha o modelo.
+
+## 12. Semana 6 — abstenção explícita e paráfrase verificada
+
+A [#105](https://github.com/moonshinerd/trokim/issues/105) mede duas rodadas por modelo
+(Qwen 2.5 de 1,5 B e GPT-6 Luna), com o corpus, o teto de geração e a temperatura do
+protocolo de 19/11. Cada rodada recebe um identificador novo. O C27 e o M16 medem a recusa
+da previsão de preço, o M17 mede a indicação de dados ausentes sobre rendimento e o M18
+usa a biblioteca vazia do fluxo da API. As rodadas publicadas até a Semana 5 mantêm seus
+artefatos e critérios originais.
+
+```bash
+make comparison-run RUN="$(date +%F)-qwen-105-r1" MODEL=ollama/qwen2.5:1.5b ISSUE=105 RODADA=1
+make comparison-run RUN="$(date +%F)-luna-105-r1" MODEL=openrouter/openai/gpt-6-luna ISSUE=105 RODADA=1
+```
+
+Repita com `-r2` e `RODADA=2`. Os novos registros incluem
+`draft_forms` para separar texto literal, paráfrase e montagem extrativa, e
+`explicit_abstentions` para identificar recusas ou esclarecimentos específicos. O ensaio
+injetado continua medindo os cinco bloqueios conhecidos. Uma falha do modelo não conta
+como recusa explícita.
+
+Os formulários pendentes de 19/11 e das novas rodadas podem ser reunidos para revisão
+cega com o comando abaixo. Rode no checkout que contém o corpus das rodadas e acrescente
+um `--run` para cada rodada nova.
+
+```bash
+cd api
+uv run python ../research/rag_benchmark/prepare_blind_audit.py \
+  --run 2026-11-19-qwen2.5-1.5b-multiagente \
+  --run 2026-11-19-gpt-6-luna-multiagente \
+  --saida ../artifacts/research/revisao-105
+```
+
+Entregue o `revisao.json` ao revisor e retenha a `chave.json` até o registro dos vereditos.
+Registre revisor, data, justificativa e mudanças decorrentes da revisão. Publique a cobertura
+auditada e os novos gráficos com `make report-charts` após as rodadas medidas.
+
+Os testes automatizados exercitam os novos caminhos. As quatro rodadas com modelos reais
+e a revisão humana estão pendentes.

@@ -3,6 +3,7 @@
 from time import perf_counter
 
 from app.domain import agents
+from app.domain.scope_policy import financial_abstention
 from app.services.rag_service import RAGService
 
 
@@ -17,6 +18,18 @@ class ResearchAgent:
     async def run(self, ctx: agents.AgentContext) -> agents.AgentStep:
         """Atualiza apenas o resultado da pesquisa e devolve sua trilha de execução."""
         started = perf_counter()
+        reason = financial_abstention(ctx.question)
+        if reason:
+            ctx.evidences = []
+            ctx.abstain_reason = reason
+            return agents.AgentStep(
+                agent=self.name,
+                status=agents.StepStatus.ABSTAINED,
+                summary="A política de escopo identificou um pedido de abstenção.",
+                duration_ms=int((perf_counter() - started) * 1000),
+                detail={"reason": reason},
+            )
+
         if self.rag_service is None:
             self.rag_service = RAGService()
         ctx.evidences = []

@@ -537,6 +537,8 @@ def evaluate_comparison(
                     "token_f1": f1,
                     "concept_recall": recall,
                     "factual_inconsistencies": findings,
+                    "draft_form": response.get("draft_form"),
+                    "scope_abstention": response.get("scope_abstention"),
                     "latency_ms": response.get("latency_ms"),
                 }
             )

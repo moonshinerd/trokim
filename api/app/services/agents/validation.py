@@ -24,6 +24,7 @@ from app.domain.agents import (
     ValidationIssue,
 )
 from app.domain.models import EvidenceChunk
+from app.services.agents.evidence_grounding import grounded_draft_form
 from app.services.financial_number_validation import check_financial_numbers
 from app.services.number_format import canonicalize_number
 
@@ -653,6 +654,18 @@ class ValidationAgent:
 
         # 3. Integridade e pertinência de citações
         issues.extend(check_citations(draft, ctx.evidences))
+        if ctx.draft_form == "paraphrase" and (
+            ctx.financial
+            or ctx.assumptions
+            or grounded_draft_form(draft, ctx.evidences, ctx.calculations) != "paraphrase"
+        ):
+            issues.append(
+                ValidationIssue(
+                    code="DRAFT_NOT_GROUNDED",
+                    severity=IssueSeverity.BLOCKER,
+                    message="A paráfrase precisa ser sustentada pelo trecho que ela cita.",
+                )
+            )
 
         # 4. Cálculo numérico ausente em pergunta quantitativa
         if ctx.financial:

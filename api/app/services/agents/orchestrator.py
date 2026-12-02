@@ -17,16 +17,11 @@ from app.domain.agents import (
     StepStatus,
 )
 from app.domain.models import Transaction
+from app.domain.scope_policy import ABSTENTION_MESSAGE as ABSTENTION_MESSAGE
+from app.domain.scope_policy import abstention_message, financial_abstention
 from app.services.agents.base import Agent
 from app.services.financial_chat_intent import financial_intent, requires_guidance
 from app.services.library_service import Library
-
-ABSTENTION_MESSAGE = (
-    "O Trokim não possui evidências suficientes nas diretrizes oficiais "
-    "(Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta "
-    "com segurança. Para sua proteção financeira, recomendamos consultar "
-    "canais oficiais regulamentados."
-)
 
 REJECTION_MESSAGE = (
     "A resposta preliminar gerada pelo assistente não passou pelas regras de validação "
@@ -169,7 +164,7 @@ class Orchestrator:
         )
 
         # 1. Research Agent
-        if intent and not requires_guidance(question):
+        if intent and not (requires_guidance(question) or financial_abstention(question)):
             research_step = AgentStep(
                 agent=AgentName.RESEARCH,
                 status=StepStatus.SKIPPED,
@@ -187,7 +182,7 @@ class Orchestrator:
             return MultiAgentResponse(
                 query=ctx.question,
                 status=MultiAgentStatus.ABSTAINED,
-                answer=ABSTENTION_MESSAGE,
+                answer=abstention_message(ctx.abstain_reason),
                 model=ctx.model,
                 evidences=[],
                 calculations=[],
@@ -220,6 +215,7 @@ class Orchestrator:
                     agent=AgentName.COMMUNICATION,
                     status=StepStatus.SKIPPED,
                     summary="Esclarecimento ou dado ausente informado sem chamar o modelo.",
+                    detail={"reason": "esclarecimento_financeiro"},
                 )
             )
             validation = await self._safe_run(self.validation, ctx)

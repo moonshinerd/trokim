@@ -23,6 +23,7 @@ from app.domain.models import (
     TransactionOrigin,
     TransactionType,
 )
+from app.domain.scope_policy import financial_abstention
 from app.services.agents.orchestrator import REJECTION_MESSAGE, Orchestrator
 from app.services.calculation_service import CalculationService
 from app.services.financial_chat_resolution import resolve_chat_selection
@@ -95,7 +96,11 @@ class AgentQueryService:
     ) -> MultiAgentResponse:
         started = time.perf_counter()
         transactions = library.transactions if library is not None else transactions
-        selected = _select_transactions(question, transactions, document_uid)
+        selected = (
+            None
+            if financial_abstention(question)
+            else _select_transactions(question, transactions, document_uid)
+        )
         if selected is None:
             return await self.orchestrator.run(
                 question,

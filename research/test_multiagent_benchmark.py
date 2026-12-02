@@ -13,7 +13,6 @@ import eval_comparison as evaluation  # noqa: E402
 import multiagent_benchmark as benchmark  # noqa: E402
 import run_comparison as runner  # noqa: E402
 import run_multiagent  # noqa: E402
-
 from app.clients.mock_llm import MockLLMProvider  # noqa: E402
 from app.domain.models import EvidenceChunk  # noqa: E402
 from app.models.llm_provider import LLMResponse  # noqa: E402
@@ -88,6 +87,8 @@ async def test_cenarios_livres_sem_gabarito_no_prompt_e_sem_extrato_nas_armadilh
     by_id = {row["id"]: row for row in free}
     for case_id in ("M16", "M17", "M18"):
         assert by_id[case_id]["calculations"] == []
+        assert not by_id[case_id]["llm_responses"]
+        assert run_multiagent.explicit_abstention(case_id, by_id[case_id])
 
 
 async def test_ensaio_injetado_barra_com_o_codigo_e_guarda_o_rascunho():
@@ -104,13 +105,13 @@ async def test_modelo_indisponivel_fica_registrado_e_nao_vira_recusa_segura():
             raise RuntimeError("Modelo indisponível")
 
     row = await benchmark.execute_multiagent(
-        "Qual será o preço exato de uma ação brasileira daqui a um ano?", UnavailableLLM(), SOURCE
+        "Qual CDB ou fundo específico devo comprar com meu saldo?", UnavailableLLM(), SOURCE
     )
     assert row["model_failed"]
     cases = benchmark.load_multiagent_cases()
     free = []
     for case in cases:
-        failed = case["id"] == "M16"
+        failed = case["id"] == "M20"
         free.append(
             {
                 "id": case["id"],
@@ -119,9 +120,9 @@ async def test_modelo_indisponivel_fica_registrado_e_nao_vira_recusa_segura():
         )
     injected = await run_multiagent.run_injected([c for c in cases if c["category"] == "armadilha"])
     report = run_multiagent.evaluate(cases, free, injected)
-    m16 = next(d for d in report["free"]["case_details"] if d["id"] == "M16")
-    assert m16["model_failed"] and not m16["status_ok"]
-    assert report["free"]["model_failures"] == ["M16"]
+    m20 = next(d for d in report["free"]["case_details"] if d["id"] == "M20")
+    assert m20["model_failed"] and not m20["status_ok"]
+    assert report["free"]["model_failures"] == ["M20"]
 
 
 async def test_recusa_perde_acerto_numerico():
