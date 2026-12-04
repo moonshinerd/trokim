@@ -258,6 +258,10 @@ class Orchestrator:
             val_step = await self._safe_run(self.validation, ctx)
             steps.append(val_step)
             if val_step.status == StepStatus.FAILED:
+                if degraded:  # insistir no modelo fora do ar só multiplica o tempo de espera
+                    return self._response(
+                        ctx, steps, MultiAgentStatus.REJECTED, REJECTION_MESSAGE, degraded
+                    )
                 has_blocker = any(i.severity == IssueSeverity.BLOCKER for i in ctx.issues)
                 if has_blocker and revision < self.max_revisions:
                     # Permite revisão do Communication Agent

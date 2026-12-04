@@ -24,11 +24,13 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
   String? _category;
   double _cut = 20;
   final _goal = TextEditingController();
+  List<String> get _categories => _result?.categories ?? const [];
   _Load _load = _Load.idle;
   ScenarioComparison? _result;
   String? _error;
   int _request = 0;
   bool _started = false;
+  String? _signature;
 
   @override
   void dispose() {
@@ -39,30 +41,22 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final categories = _categories(context);
-    if (_category == null && categories.isNotEmpty) {
-      _category = categories.first;
-    }
-    if (!_started && FinanceScope.read(context) != null) {
-      _started = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _simulate());
-    }
-  }
-
-  /// Categorias com gasto no resumo atual, da maior para a menor.
-  List<String> _categories(BuildContext context) {
+    // Depende do controlador: quando o resumo muda (novo extrato, backup restaurado), a aba,
+    // que fica viva entre as trocas de tela, simula de novo em vez de mostrar o resultado velho.
     final summary = FinanceScope.of(context).summary;
-    if (summary == null) return const [];
-    final entries = summary.expensesByCategory.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return [for (final e in entries) e.key];
+    final signature = summary == null
+        ? null
+        : '${summary.transactionCount}|${summary.totalExpenses}|${summary.totalIncome}';
+    if (!_started || signature != _signature) {
+      _started = true;
+      _signature = signature;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _simulate();
+      });
+    }
   }
 
-  num? get _goalValue {
-    final text = _goal.text.trim().replaceAll('.', '').replaceAll(',', '.');
-    final value = num.tryParse(text);
-    return value != null && value > 0 ? value : null;
-  }
+  num? get _goalValue => ScenarioComparison.parseMoney(_goal.text);
 
   Future<void> _simulate() async {
     final finance = FinanceScope.read(context);
@@ -71,14 +65,25 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
     setState(() => _load = _Load.loading);
     try {
       final result = await finance.compareScenarios(
-        cuts: _category == null || _cut == 0 ? const {} : {_category!: _cut},
+        cuts: _category == null || _cut == 0 || !_categories.contains(_category)
+            ? const {}
+            : {_category!: _cut},
         emergencyGoal: _goalValue,
       );
       if (!mounted || ticket != _request) return;
+      final first = _category == null;
       setState(() {
         _result = result;
         _load = _Load.ready;
+        // A API diz quais categorias têm gasto na janela usada; só essas aceitam corte.
+        if (!result.categories.contains(_category)) {
+          _category = result.categories.isEmpty
+              ? null
+              : result.categories.first;
+        }
       });
+      // Primeira resposta: já simula com a categoria escolhida por padrão.
+      if (first && _category != null && _cut > 0) await _simulate();
     } on Object catch (error) {
       if (!mounted || ticket != _request) return;
       setState(() {
@@ -92,7 +97,7 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final categories = _categories(context);
+    final categories = _categories;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -122,10 +127,8 @@ class _ScenariosScreenState extends State<ScenariosScreen> {
   Widget _controls(BuildContext context, List<String> categories) {
     final c = context.colors;
     if (categories.isEmpty) {
-      return Text(
-        'Importe um extrato para simular um cenário.',
-        style: TextStyle(color: c.muted),
-      );
+      // Sem resultado (carregando, histórico curto ou falha): a mensagem aparece abaixo.
+      return const SizedBox.shrink();
     }
     return Container(
       padding: const EdgeInsets.all(18),

@@ -29,6 +29,7 @@ from app.main import app
 from app.services.library_service import LIBRARY
 from app.services.scenario_service import ScenarioRequest, ScenarioResult, ScenarioService
 
+HOJE = date(2027, 1, 15)  # depois de dezembro: nenhum mês do extrato está em curso
 C = TransactionCategory
 N = TransactionNature
 DEBIT, CREDIT = TransactionType.DEBIT, TransactionType.CREDIT
@@ -72,7 +73,7 @@ def val(result: ScenarioResult, key: str) -> Decimal:
 
 
 def test_linha_de_base_exclui_transferencia_e_pagamento_de_fatura(extrato):
-    r = ScenarioService.compare(extrato, ScenarioRequest())
+    r = ScenarioService.compare(extrato, ScenarioRequest(), HOJE)
     assert r.status == "ok"
     assert r.months_used == ["2026-10", "2026-11", "2026-12"]
     assert val(r, "a_income") == Decimal("5066.67")
@@ -81,7 +82,7 @@ def test_linha_de_base_exclui_transferencia_e_pagamento_de_fatura(extrato):
 
 
 def test_corte_de_20_por_cento_em_alimentacao(extrato):
-    r = ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"alimentacao": 20}))
+    r = ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"alimentacao": 20}), HOJE)
     assert val(r, "b_expenses") == Decimal("1746.67")
     assert val(r, "b_net") == Decimal("3320.00")
     assert val(r, "delta_monthly") == Decimal("136.67")
@@ -91,7 +92,7 @@ def test_corte_de_20_por_cento_em_alimentacao(extrato):
 
 
 def test_mudanca_de_renda_sem_corte(extrato):
-    r = ScenarioService.compare(extrato, ScenarioRequest(income_change=Decimal("-500")))
+    r = ScenarioService.compare(extrato, ScenarioRequest(income_change=Decimal("-500")), HOJE)
     assert val(r, "b_net") == Decimal("2683.33")
     assert val(r, "delta_monthly") == Decimal("-500.00")
 
@@ -104,6 +105,7 @@ def test_meses_para_a_meta_de_reserva(extrato):
             emergency_goal=Decimal("33200"),
             current_reserve=Decimal("0"),
         ),
+        HOJE,
     )
     assert val(r, "a_months_to_goal") == 11  # 33.200 / 3.183,33 = 10,43
     assert val(r, "b_months_to_goal") == 10  # 33.200 / 3.320,00 = 10,00
@@ -113,6 +115,7 @@ def test_meta_ja_atingida_leva_zero_meses(extrato):
     r = ScenarioService.compare(
         extrato,
         ScenarioRequest(emergency_goal=Decimal("1000"), current_reserve=Decimal("1500")),
+        HOJE,
     )
     assert val(r, "a_months_to_goal") == 0
 
@@ -121,6 +124,7 @@ def test_sem_sobra_a_meta_nao_e_atingida(extrato):
     r = ScenarioService.compare(
         extrato,
         ScenarioRequest(income_change=Decimal("-6000"), emergency_goal=Decimal("1000")),
+        HOJE,
     )
     assert any(c.value == "indisponível" for c in r.calculations)
     assert any("meta não é atingida" in w for w in r.warnings)
@@ -130,28 +134,29 @@ def test_pouco_historico_devolve_aviso_e_nenhum_numero():
     r = ScenarioService.compare(
         [tx("2026-10-05", 5000, CREDIT, category=C.INCOME), tx("2026-10-10", 1200)],
         ScenarioRequest(),
+        HOJE,
     )
     assert r.status == "insufficient_history"
     assert r.calculations == []
-    assert "2 meses" in r.warnings[0]
+    assert "2 meses completos" in r.warnings[0]
 
 
 def test_periodo_sem_lancamento_tambem_pede_mais_historico():
-    assert ScenarioService.compare([], ScenarioRequest()).status == "insufficient_history"
+    assert ScenarioService.compare([], ScenarioRequest(), HOJE).status == "insufficient_history"
 
 
 def test_categoria_sem_gasto_e_erro_explicado(extrato):
     with pytest.raises(ValueError, match="Categoria sem gasto"):
-        ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"lazer": 10}))
+        ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"lazer": 10}), HOJE)
 
 
 def test_corte_fora_de_0_a_100_e_erro(extrato):
     with pytest.raises(ValueError, match="entre 0 e 100"):
-        ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"alimentacao": 120}))
+        ScenarioService.compare(extrato, ScenarioRequest(category_cuts={"alimentacao": 120}), HOJE)
 
 
 def test_janela_usa_so_os_ultimos_meses(extrato):
-    r = ScenarioService.compare(extrato, ScenarioRequest(months=2))
+    r = ScenarioService.compare(extrato, ScenarioRequest(months=2), HOJE)
     assert r.months_used == ["2026-11", "2026-12"]
     assert val(r, "a_income") == Decimal("5100.00")  # (5.000 + 5.200) / 2
     assert val(r, "a_expenses") == Decimal("1825.00")  # (1.750 + 1.900) / 2
@@ -177,3 +182,33 @@ def test_endpoint_categoria_invalida_responde_422(extrato):
 
 def test_endpoint_rejeita_janela_invalida():
     assert TestClient(app).post("/v1/scenarios/compare", json={"months": 1}).status_code == 422
+
+
+def test_mes_em_curso_fica_fora_da_media(extrato):
+    r = ScenarioService.compare(extrato, ScenarioRequest(), date(2026, 12, 4))
+    assert r.months_used == ["2026-10", "2026-11"]
+    assert any("incompleto" in w for w in r.warnings)
+    assert val(r, "a_income") == Decimal("5000.00")  # dezembro (5.200) não entra
+
+
+def test_lista_as_categorias_aceitas_da_maior_para_a_menor(extrato):
+    r = ScenarioService.compare(extrato, ScenarioRequest(), HOJE)
+    assert r.categories == ["moradia", "alimentacao"]
+
+
+def test_meses_nao_consecutivos_geram_aviso(extrato):
+    sem_novembro = [t for t in extrato if t.date.month != 11]
+    r = ScenarioService.compare(sem_novembro, ScenarioRequest(), HOJE)
+    assert r.months_used == ["2026-10", "2026-12"]
+    assert any("sem lançamentos" in w for w in r.warnings)
+
+
+def test_aviso_da_meta_separa_a_media_atual_do_cenario_b(extrato):
+    r = ScenarioService.compare(
+        extrato,
+        ScenarioRequest(income_change=Decimal("-3200"), emergency_goal=Decimal("1000")),
+        HOJE,
+    )
+    # A sobra 3.183,33; B (renda -3.200) fica negativa: só o aviso do cenário B aparece
+    assert any("no cenário B" in w for w in r.warnings)
+    assert not any("média atual (A)" in w for w in r.warnings)

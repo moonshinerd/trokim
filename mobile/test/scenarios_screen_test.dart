@@ -21,6 +21,7 @@ Map<String, Object?> _calc(String key, Object value) => {
 http.Response _ok(http.Request request) => jsonResponse({
   'status': 'ok',
   'months_used': ['2026-10', '2026-11', '2026-12'],
+  'categories': ['moradia', 'alimentacao'],
   'calculations': [
     _calc('a_income', 5066.67),
     _calc('a_expenses', 1883.33),
@@ -63,15 +64,54 @@ Future<FakeFinanceApi> _open(
 }
 
 void main() {
+  testWidgets('simula de novo quando o resumo muda', (tester) async {
+    final api = await _open(tester, _ok);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    int calls() => api.requests
+        .where((r) => r.url.path.endsWith('/scenarios/compare'))
+        .length;
+    final before = calls();
+    api.summary = {
+      ...summaryJson,
+      'transaction_count': 99,
+      'total_expenses': 999.0,
+    };
+    final finance = FinanceScope.of(
+      tester.element(find.byType(ScenariosScreen)),
+    );
+    await tester.runAsync(() => finance.setView('caixa'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    expect(calls(), greaterThan(before));
+  });
+
+  test('lê a meta em reais com vírgula, ponto decimal e milhar', () {
+    expect(ScenarioComparison.parseMoney('1.500,50'), 1500.5);
+    expect(ScenarioComparison.parseMoney('1500.50'), 1500.5);
+    expect(ScenarioComparison.parseMoney('5000.5'), 5000.5);
+    expect(ScenarioComparison.parseMoney('5.000'), 5000);
+    expect(ScenarioComparison.parseMoney('33200'), 33200);
+    expect(ScenarioComparison.parseMoney('abc'), isNull);
+    expect(ScenarioComparison.parseMoney('0'), isNull);
+    expect(ScenarioComparison.parseMoney(''), isNull);
+  });
+
   test('interpreta a simulação da API e trata valor indisponível', () {
     final result = ScenarioComparison.fromJson({
       'status': 'ok',
+      'categories': ['moradia'],
       'calculations': [
         {'key': 'a_net', 'value': 10.5},
         {'key': 'a_months_to_goal', 'value': 'indisponível'},
       ],
     });
     expect(result.ok, isTrue);
+    expect(result.categories, ['moradia']);
     expect(result.number('a_net'), 10.5);
     expect(result.number('a_months_to_goal'), isNull);
   });

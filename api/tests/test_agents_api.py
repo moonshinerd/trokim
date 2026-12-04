@@ -255,15 +255,14 @@ def test_modelo_indisponivel_responde_em_modo_degradado(test_setup):
 def test_erro_503_quando_modelo_indisponivel_e_sem_conteudo(test_setup):
     client, rag_service, _ = test_setup
 
+    from app.domain.agents import AgentName, AgentStep, StepStatus
+
     class SemEvidencias(ResearchAgent):
+        """Research que não recupera nada: sem evidência, cálculo nem premissa."""
+
         async def run(self, ctx):
             ctx.evidences = []
-            return await super().run(ctx) if False else _ok_step()
-
-    def _ok_step():
-        from app.domain.agents import AgentName, AgentStep, StepStatus
-
-        return AgentStep(agent=AgentName.RESEARCH, status=StepStatus.OK, summary="vazio")
+            return AgentStep(agent=AgentName.RESEARCH, status=StepStatus.OK, summary="vazio")
 
     def failing_orchestrator():
         return Orchestrator(

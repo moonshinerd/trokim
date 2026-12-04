@@ -1,4 +1,5 @@
 import io
+import logging
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
@@ -20,6 +21,7 @@ from app.services.library_service import LIBRARY
 from app.services.parser_service import ParserService
 from app.services.pdf_profiles import parse_statement_file
 
+logger = logging.getLogger(__name__)
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # mesmo teto do /documents/extract
 
 
@@ -114,6 +116,7 @@ async def inspect_statement(
         try:
             parsed = ParserService.parse_ofx_detailed(content, filename)
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
@@ -122,6 +125,7 @@ async def inspect_statement(
         try:
             parsed = parse_statement_file(content, filename)
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",
@@ -157,6 +161,7 @@ async def upload_statement(
         try:
             pdf_profile = parse_statement_file(content, filename)
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",
@@ -170,6 +175,7 @@ async def upload_statement(
                 else ParserService.parse_ofx_detailed(content, filename)
             )
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
@@ -189,6 +195,7 @@ async def upload_statement(
             else:
                 result = ImportService.import_ofx(LIBRARY, content, filename, account_owner)
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
@@ -219,6 +226,7 @@ async def upload_statement(
                 extracted_text += page.extract_text() or ""
             new_txs = ParserService.parse_pdf_text(extracted_text, filename=filename)
         except Exception as e:
+            logger.exception("Falha ao ler o arquivo enviado")
             raise HTTPException(
                 status_code=400,
                 detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",

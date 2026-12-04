@@ -21,18 +21,24 @@ cálculo já prontos).
    `Decimal`, devolvido como `CalculationResult` (mesma trilha do multiagente). Transferência
    própria e pagamento de fatura ficam fora, como na [ADR 0018](0018-contas-periodos-transferencias-e-visoes.md).
    A LLM nunca calcula ([ADR 0004](0004-calculos-deterministicos.md)).
-2. **Estimativa, não previsão.** O resultado diz que é a média e que **não prevê preço, juros nem
+2. **Janela honesta.** O mês em curso, incompleto, fica fora da média (com aviso); meses sem
+   lançamentos entre os usados também geram aviso. A resposta traz `categories`, a lista das
+   categorias com gasto na janela, que são as únicas aceitas num corte; o app monta o seletor
+   a partir dela, e a aba simula de novo quando o resumo muda.
+3. **Estimativa, não previsão.** O resultado diz que é a média e que **não prevê preço, juros nem
    rendimento**. Com menos de 2 meses a API devolve `insufficient_history` e **nenhum número**;
    categoria sem gasto ou corte fora de 0 a 100 é erro 422 explicado.
-3. **`GET /v1/health` por componente.** Devolve `api`, `database`, `vector_store`,
+4. **`GET /v1/health` por componente.** Devolve `api`, `database`, `vector_store`,
    `language_model`, `ocr` e `vision`, cada um com `status` (`ok`, `unavailable`, `disabled` ou
-   `unknown`) e o motivo, mais `degraded` quando o modelo está fora. A sonda do modelo tem tempo
-   limite de 1,5 s e não envia dado nenhum. O `status` geral continua `healthy` para o app antigo.
-4. **Modo degradado.** Se o Communication Agent falha por indisponibilidade do modelo, o
+   `unknown`) e o motivo, mais `degraded` quando o modelo está fora. Só o Ollama é sondado
+   (`/api/tags`, tempo limite de 1,5 s, sem enviar dado, e confere se o modelo está baixado);
+   provedor remoto fica `unknown`, sem chamada de rede. O `status` geral continua `healthy` para o app antigo.
+5. **Modo degradado.** Se o Communication Agent falha por indisponibilidade do modelo, o
    orquestrador monta a resposta **só com o que já existe**: trechos literais citados, resultados
    determinísticos e premissas. O Validation roda igual (números e citações), a resposta ganha o
    aviso "Modo sem modelo de linguagem" e `degraded: true`. Sem evidência, cálculo nem premissa
-   não há o que mostrar, e o 503 continua.
+   não há o que mostrar, e o 503 continua. Se o Validation recusar o rascunho extrativo, o
+   orquestrador não insiste no modelo fora do ar: devolve `rejected` com `degraded: true`.
 
 ## Alternativas descartadas
 

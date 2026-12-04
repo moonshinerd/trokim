@@ -7,7 +7,9 @@ linha de base, e o cenário alternativo aplica cortes por categoria e/ou muda a 
 
 from collections import defaultdict
 from collections.abc import Sequence
+from datetime import date, datetime
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, Field
 
@@ -36,6 +38,8 @@ class ScenarioRequest(BaseModel):
 
 class ScenarioResult(BaseModel):
     status: str  # "ok" ou "insufficient_history"
+    # Categorias com gasto na janela usada, da maior para a menor (as únicas aceitas num corte).
+    categories: list[str] = Field(default_factory=list)
     months_used: list[str] = Field(default_factory=list)
     calculations: list[CalculationResult] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
@@ -67,20 +71,42 @@ def _months_to_goal(missing: Decimal, monthly: Decimal) -> int | None:
 
 class ScenarioService:
     @staticmethod
-    def compare(transactions: Sequence[Transaction], request: ScenarioRequest) -> ScenarioResult:
+    def compare(
+        transactions: Sequence[Transaction],
+        request: ScenarioRequest,
+        today: date | None = None,
+    ) -> ScenarioResult:
+        today = today or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
         by_month: dict[tuple[int, int], list[Transaction]] = defaultdict(list)
         for tx in transactions:
             if CalculationService._effect(tx, "competencia") == "count":
                 by_month[(tx.date.year, tx.date.month)].append(tx)
 
-        keys = sorted(by_month)[-request.months :]
+        all_keys = sorted(by_month)
+        warnings: list[str] = []
+        # O mês em curso está incompleto (o salário pode nem ter caído): fica fora da média.
+        current = (today.year, today.month)
+        if current in all_keys and len(all_keys) - 1 >= MIN_MONTHS:
+            all_keys.remove(current)
+            warnings.append(
+                f"O mês atual ({current[0]:04d}-{current[1]:02d}) está incompleto e ficou "
+                "fora da média."
+            )
+        keys = all_keys[-request.months :]
+        if any(
+            (b[0] * 12 + b[1]) - (a[0] * 12 + a[1]) != 1
+            for a, b in zip(keys, keys[1:], strict=False)
+        ):
+            warnings.append(
+                "Há meses sem lançamentos entre os usados; a média cobre um período mais longo."
+            )
         if len(keys) < MIN_MONTHS:
             return ScenarioResult(
                 status="insufficient_history",
                 months_used=[f"{y:04d}-{m:02d}" for y, m in keys],
                 warnings=[
-                    "Preciso de pelo menos 2 meses com lançamentos para simular um cenário; "
-                    "importe mais extratos."
+                    "Preciso de pelo menos 2 meses completos com lançamentos para simular um "
+                    "cenário; importe mais extratos."
                 ],
             )
 
@@ -133,20 +159,24 @@ class ScenarioService:
             _calc("a_saved_12m", "Sobra acumulada em 12 meses (A)", net_a * 12, "BRL"),
             _calc("b_saved_12m", "Sobra acumulada em 12 meses (B)", net_b * 12, "BRL"),
         ]
-        warnings: list[str] = []
         if request.emergency_goal is not None:
             missing = request.emergency_goal - request.current_reserve
             months_a = _months_to_goal(missing, net_a)
             months_b = _months_to_goal(missing, net_b)
             calcs.append(_calc("a_months_to_goal", "Meses para a meta (A)", months_a, "meses"))
             calcs.append(_calc("b_months_to_goal", "Meses para a meta (B)", months_b, "meses"))
-            if months_a is None or months_b is None:
-                warnings.append("Sem sobra mensal positiva, a meta não é atingida nesse cenário.")
+            if months_a is None:
+                warnings.append(
+                    "Sem sobra mensal positiva, a meta não é atingida na média atual (A)."
+                )
+            if months_b is None:
+                warnings.append("Sem sobra mensal positiva, a meta não é atingida no cenário B.")
         if net_a <= 0:
             warnings.append("Na média atual não sobra dinheiro no mês; o cenário A não poupa.")
 
         return ScenarioResult(
             status="ok",
+            categories=[c for c, _ in sorted(avg_by_category.items(), key=lambda kv: -kv[1])],
             months_used=[f"{y:04d}-{m:02d}" for y, m in keys],
             calculations=calcs,
             assumptions=[

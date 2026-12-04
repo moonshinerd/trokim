@@ -40,23 +40,36 @@ def _vector_store() -> Component:
     return Component(status="ok", detail="Índice vetorial local")
 
 
+def _installed(model: str, names: list[str]) -> bool:
+    return any(n == model or n.split(":")[0] == model or n.startswith(f"{model}:") for n in names)
+
+
 async def _language_model() -> Component:
     provider = settings.LLM_PROVIDER.lower()
     if provider == "mock":
         return Component(status="ok", detail="Provedor de teste (mock)")
-    base = settings.LLM_API_BASE.rstrip("/")
-    if not base:
-        return Component(status="unknown", detail="Sem endereço configurado para sondar.")
+    model = settings.LLM_MODEL
+    # Só o Ollama tem /api/tags: com outro provedor não há como sondar sem chamar a API paga.
+    if not (provider == "ollama" or model.startswith("ollama/")):
+        return Component(status="unknown", detail=f"{model} (provedor remoto, não sondado)")
+    base = (settings.LLM_API_BASE or "http://localhost:11434").rstrip("/")
+    name = model.split("/", 1)[1] if "/" in model else model
     try:
         async with httpx.AsyncClient(timeout=PROBE_TIMEOUT_SECONDS) as client:
             response = await client.get(f"{base}/api/tags")
         response.raise_for_status()
-    except (httpx.HTTPError, OSError):
+        names = [m.get("name", "") for m in response.json().get("models", [])]
+    except (httpx.HTTPError, OSError, ValueError):
         return Component(
             status="unavailable",
             detail="Modelo de linguagem fora do ar; o chat responde só com fontes e cálculos.",
         )
-    return Component(status="ok", detail=settings.LLM_MODEL)
+    if not _installed(name, names):
+        return Component(
+            status="unavailable",
+            detail=f"Modelo {name} não está baixado no Ollama (`ollama pull {name}`).",
+        )
+    return Component(status="ok", detail=model)
 
 
 def _ocr() -> Component:
