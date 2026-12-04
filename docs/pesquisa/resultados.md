@@ -8,12 +8,14 @@ execução é sobrescrita: se os resultados melhorarem, a nova execução entra 
 linha e uma nova pasta, e as antigas continuam acessíveis para comparação.
 
 !!! note "Como os gráficos são gerados"
-    Cada execução tem um `run.json` (data, commit, modelo, parâmetros e métricas) em
+    Cada execução da comparação tem um `run.json` (data, commit, modelo, parâmetros e métricas) em
     `research/rag_benchmark/results/comparison/<id da execução>/`. O comando
     `make report-charts` lê esses arquivos e grava os gráficos em
     `docs/assets/comparacao/<id da execução>/`. Um teste (`research/test_run_registry.py`)
     falha se uma execução não tiver metadados, se os números do `run.json` não baterem com o
     relatório do runner, se faltar algum gráfico ou se esta página não citar a execução.
+    Os registros de recuperação e de documentos ficam em `results/rag/` e `results/documents/`,
+    respectivamente, no mesmo diretório de benchmarks.
 
 ## 1. Execuções registradas
 
@@ -173,11 +175,8 @@ os empatados em Recall@3.
     Isso grava respostas brutas, relatório JSON e Markdown em
     `research/rag_benchmark/results/comparison/<RUN>/`.
 
-2. Crie `research/rag_benchmark/results/comparison/<RUN>/run.json` copiando o de uma execução
-   existente e preenchendo: `run_id`, `date`, `reference_commit`, `issue`, `model`,
-   `provider`, `temperature`, `top_k`, `repetitions`, `cases`, `corpus`, `raw_responses`
-   (caminho do `comparison_results.json`), `report`, `audit` (`null` se não houve revisão
-   humana) e as métricas de cada abordagem a partir do `comparison_report.json`.
+2. Confira o `run.json` gerado pelo comando. Ele registra o commit, o estado da árvore, o modelo,
+   os parâmetros, os caminhos dos relatórios e o resumo calculado das métricas.
 3. Gere os gráficos e valide:
 
     ```bash
@@ -188,11 +187,14 @@ os empatados em Recall@3.
 4. Acrescente a execução à tabela da seção 1 e uma seção como a 3, com a tabela de métricas
    e as figuras `fig1-metricas.png` e `fig3-latencia.png` (e `fig2-alucinacao-auditada.png`
    se houve revisão humana). O teste `test_run_registry.py` indica o que faltar.
-5. Desde a Semana 4, o `make comparison-run` já inclui o multiagente e roda também os 20
-   cenários (`results/multiagent/<RUN>/`). Ele cria o `run.json` sozinho (commit completo e
-   aviso de árvore suja), com o resumo `multiagent_scenarios`, e um `audit_pending.json` em
-   cada pasta, sem revisor e sem nenhuma confirmação. Recusa identificador já usado, `mock` e
-   execução parcial. O `make report-charts` gera `fig4-multiagente-cenarios.png` e
+5. O `make comparison-run` inclui o multiagente e roda os 20 cenários
+   (`results/multiagent/<RUN>/`). O resumo `multiagent_scenarios` é acrescentado ao registro da
+   comparação e cada pasta recebe um `audit_pending.json` para revisão. A comparação registrada
+   exige um modelo real e os 30 casos. Use `make multiagent-run` para executar apenas os cenários
+   ou retomar essa etapa após uma comparação que concluiu sem gravá-los. Para retomar com o mesmo
+   `RUN`, use o mesmo modelo, temperatura e commit. Com um identificador próprio, os cenários
+   guardam a proveniência em `multiagent_results.json`. O `make report-charts` gera
+   `fig4-multiagente-cenarios.png` e
    `fig5-latencia-por-agente.png`.
    Se o avaliador mudar, `run_multiagent.py --output-dir <pasta> --reavaliar` refaz o relatório
    sem chamar o modelo. Uma execução com defeito não é apagada: ela ganha um sufixo no
@@ -200,6 +202,12 @@ os empatados em Recall@3.
 6. Se mudar o gabarito, o corpus ou os prompts, atualize o manifesto
    (`make comparison-validate`) e registre a mudança na [ADR 0008](../adr/0008-material-comparativo-versionado.md):
    execuções com insumos diferentes não são comparáveis entre si.
+
+7. Para registrar recuperação, use `make rag-eval RUN=AAAA-MM-DD-modelo-r1`. O relatório em
+   `results/rag/<RUN>/run.json` inclui casos, hashes, data, commit e modelo de embeddings. Um
+   identificador usado é recusado. `make rag-eval` sem `RUN` grava o artefato de CI no caminho
+   definido por `RAG_REPORT`. Para documentos, use `make document-compare RUN=AAAA-MM-DD-ocr-r1
+   ENGINE=ocr` ou escolha o motor e o modelo de visão previstos no protocolo.
 
 ## 7. Rastreabilidade
 
@@ -701,3 +709,59 @@ valores reformatados de forma errada pelo modelo ("15,291,09 BRL"), que são ret
 verificação não é teste cego (o corpus foi inspecionado nas semanas anteriores). A VLM "local"
 roda no Ollama da máquina do laboratório por túnel SSH, não no aparelho. O custo remoto usa o
 preço informado na execução, porque a tabela do LiteLLM não tinha o modelo.
+
+## 12. Avaliação consolidada da Semana 7
+
+A tabela acompanha a implementação da [#128](https://github.com/moonshinerd/trokim/issues/128).
+As primeiras medições usam o código avaliado da `main` em `1760f8f`. Os identificadores da tabela
+referenciam os registros em `research/rag_benchmark/results/`.
+
+| Métrica | Meta | Resultado | Execução de origem | Situação |
+|---|---:|---:|---|---|
+| Recall@3 | ≥ 90% | 98,78% | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
+| Fundamentação da resposta extrativa | ≥ 90% | 95,12% (39/41) | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
+| Abstenção ética no RAG | 100% | 100% (20/20) | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
+| Alucinação confirmada nas respostas geradas | 0% | Pendente de revisão da nova série | Comparação de 30 casos, com revisão por abordagem | Pendente |
+| Acerto numérico na resposta entregue | 100% | Pendente da nova série | 20 cenários multiagente, ensaio livre | Pendente |
+| Acerto exato por campo na verificação | ≥ 90% | 77,19% (44/57) | `documents/2026-12-04-ocr-r1` | Abaixo da meta |
+| Abstenção em imagem ilegível | 100% | 100% (7/7) | `documents/2026-12-04-ocr-r1` | Atingida |
+
+O RAG cobre 41 questões de recuperação e 20 de abstenção. O registro foi gerado na branch da
+#128 com o mesmo avaliador, código de recuperação, gabarito e corpus da `main` indicada. O OCR
+foi executado sobre 40 arquivos sintéticos, com 20 na calibração e 20 na verificação. A calibração
+obteve 47 de 57 campos exatos (82,46%). A abstenção reúne os sete ilegíveis dos dois conjuntos.
+
+![Acerto por campo do OCR na reexecução de 4 de dezembro](../assets/documentos/2026-12-04-ocr-r1/campos.svg)
+
+### Repetições e critérios de consolidação
+
+- Execute pelo menos três rodadas independentes por configuração com geração de texto ou visão.
+  Fixe modelo e versão, parâmetros, gabarito, corpus e commit da `main`. Use um `RUN` datado com
+  sufixo `-r1`, `-r2` ou `-r3` por rodada. `make comparison-run` já executa os dois gabaritos de
+  texto. Registre os resultados do OCR local e da recuperação como medições determinísticas.
+- Calcule a média aritmética e informe o mínimo e o máximo observados por configuração, com o
+  número de rodadas e os identificadores. Compare a média com a meta antes de formatar os
+  percentuais. Registre falhas técnicas para que uma execução incompleta ou um erro de provedor
+  não valham como evidência de acerto ou de recusa segura.
+- Conte o acerto numérico sobre todos os valores esperados na resposta final do ensaio livre.
+  Valores retidos ou omitidos perdem o acerto. A #128 cobra uma linha de alucinação. O critério
+  operacional desta tabela é zero ocorrência confirmada, com a cobertura da revisão informada.
+  A taxa confirmada de alucinação depende de revisão
+  humana com denominador explícito. Se a revisão for parcial, publique a cobertura e trate a
+  proporção confirmada sobre o total como limite inferior. Com cobertura parcial, zero
+  confirmações deixa a meta de alucinação inconclusiva.
+- Quando a [#105](https://github.com/moonshinerd/trokim/issues/105) entrar na `main`, repita os
+  benchmarks cujo comportamento mudar, com novos identificadores e o novo commit.
+
+### Ameaças à validade
+
+- Os dados sintéticos têm uma variedade limitada de instituições, formatos e problemas de
+  captura. O acerto em documentos de usuários reais ainda precisa ser medido.
+- Os gabaritos têm 30 casos comparativos, 20 cenários multiagente e 40 arquivos multimodais.
+  Poucos casos podem alterar a classificação e os intervalos observados descrevem essa amostra.
+- O Qwen 2.5 de 1,5 B representa uma configuração local pequena. A qualidade e o tempo de
+  resposta variam com o modelo, a quantização e o equipamento.
+- A revisão humana histórica cobriu principalmente itens sinalizados. A revisão dos novos
+  resultados precisa conferir uma amostra dos demais itens para procurar falsos negativos.
+  A taxa de alucinação em uso geral e o efeito do assistente sobre a qualidade de vida permanecem
+  fora do alcance destes ensaios.

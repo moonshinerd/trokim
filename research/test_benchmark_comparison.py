@@ -1,10 +1,15 @@
 """Testes automatizados do runner de benchmark comparativo (Issue #24)."""
 
+import asyncio
 import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
+
+from app.models.llm_provider import LLMResponse
 
 ROOT = Path(__file__).parent
 SPEC = importlib.util.spec_from_file_location(
@@ -12,6 +17,22 @@ SPEC = importlib.util.spec_from_file_location(
 )
 run_comparison = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(run_comparison)
+
+
+@pytest.mark.parametrize("timeout", [False, True])
+def test_llm_pura_registra_resposta_vazia_ou_falha_como_indisponivel(timeout):
+    class Provider:
+        async def generate(self, **kwargs):
+            if timeout:
+                raise RuntimeError("provedor indisponível") from TimeoutError()
+            return LLMResponse(content=" ", model="teste")
+
+    cases = run_comparison.load_cases(run_comparison.DEFAULT_CASES)
+    response = asyncio.run(run_comparison.execute_case_pure(cases[0], Provider()))
+
+    assert response["status"] == "failed"
+    assert response["model_failed"] is True
+    assert response["answer"] == ""
 
 
 def test_unified_retriever_indexa_todas_fontes_e_chunks():
@@ -99,4 +120,4 @@ def test_cli_benchmark_executa_em_modo_mock(tmp_path):
     svg_content = chart_svg.read_text(encoding="utf-8")
     assert "<svg" in svg_content
     assert "</svg>" in svg_content
-    assert "Inconsistência (Alucinação)" in svg_content
+    assert "Inconsistência (heurística)" in svg_content

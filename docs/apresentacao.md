@@ -11,10 +11,14 @@ Este documento reúne a visão consolidada das **Entregas 1 a 6** do projeto **T
 | **Base Curada Oficial** | ≥ 20 documentos | **20 documentos oficiais** | [Catálogo de Fontes](rag/catalogo.md) (BCB, CVM, CFPB, ANPD) |
 | **Recuperação RAG (Recall@3)** | ≥ 90% | **98,78%** | Benchmark em `research/rag_benchmark/` (41 consultas) |
 | **Resposta Fundamentada** | ≥ 90% | **95,12%** | Primeiro trecho de documento relevante, com conceitos esperados, título e URL (39 de 41 casos) |
-| **Abstenção Ética Ativa** | 100% | **100,00%** | Zero conselhos em apostas, ações ou especulação |
+| **Abstenção Ética Ativa** | 100% | **100,00%** | 20 de 20 casos de abstenção no benchmark de recuperação |
 | **Latência de Recuperação** | ≤ 50 ms | **12,4 ms** | Testado na CPU local (Mac Apple Silicon) |
-| **Cálculo Determinístico** | 0% de alucinação | **0% de erro numérico** | Serviço Python `calculation_service.py` |
+| **OCR: acerto exato por campo** | ≥ 90% | **77,19%** | 44 de 57 campos no conjunto sintético de verificação |
+| **OCR: abstenção em imagem ilegível** | 100% | **100%** | 7 de 7 documentos sintéticos ilegíveis |
 | **Testes Automatizados** | Passando | **825 passados (+4 pulados) na API, 271 (+1) em pesquisa e 319 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
+
+A [avaliação consolidada da Semana 7](pesquisa/resultados.md#12-avaliacao-consolidada-da-semana-7)
+reúne os registros das medições e acompanha as séries de acerto numérico e alucinação confirmada.
 
 ---
 

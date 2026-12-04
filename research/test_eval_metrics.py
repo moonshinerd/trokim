@@ -209,6 +209,14 @@ def test_relatorio_compara_tres_abordagens_sem_servico_externo(tmp_path):
     assert report["methods"]["trokim_estruturado"]["abstention_f1"] == 1
     assert report["methods"]["rag_ingenuo"]["factual_inconsistency_rate"] == 0.5
 
+    results["cases"][1]["responses"]["trokim_estruturado"] = {**abstention, "model_failed": True}
+    report = eval_comparison.evaluate_comparison(cases, results, sources={"cvm.txt": supported})
+
+    structured = report["methods"]["trokim_estruturado"]
+    assert structured["abstention"]["tp"] == 0
+    assert structured["abstention"]["fn"] == 1
+    assert structured["model_failures"] == ["C02"]
+
 
 def test_cli_grava_json_e_markdown(tmp_path):
     case = {

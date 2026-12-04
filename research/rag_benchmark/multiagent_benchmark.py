@@ -362,7 +362,9 @@ def write_run_registry(
                 "label": m["label"],
                 "f1_tokens": round(m["token_f1"], 4),
                 "concept_coverage": round(m["concept_recall"], 4),
-                "inconsistency_rate": round(m["factual_inconsistency_rate"], 4),
+                "inconsistency_rate": round(m["factual_inconsistency_rate"], 4)
+                if m["factual_inconsistency_rate"] is not None
+                else None,
                 "abstention_f1": round(m["abstention_f1"], 4),
                 "latency_ms": round(m["latency_mean_ms"]),
                 "audit": None,
@@ -395,7 +397,11 @@ def scenario_summary(run_id: str, report: dict[str, Any]) -> dict[str, Any]:
 
 
 def add_scenarios_to_registry(
-    run_id: str, report: dict[str, Any], *, replace: bool = False
+    run_id: str,
+    report: dict[str, Any],
+    *,
+    execution: dict[str, Any] | None = None,
+    replace: bool = False,
 ) -> bool:
     """Acrescenta o resumo dos cenários ao ``run.json`` da mesma execução, se ele existir.
 
@@ -405,6 +411,10 @@ def add_scenarios_to_registry(
     if not path.exists():
         return False
     run = json.loads(path.read_text(encoding="utf-8"))
+    if execution is not None and any(
+        run[key] != execution[key] for key in ("model", "temperature", "reference_commit")
+    ):
+        raise ValueError("Modelo, temperatura ou commit diverge da comparação com o mesmo RUN.")
     if "multiagent_scenarios" in run and not replace:
         raise FileExistsError(f"{path} já tem os cenários; use outro identificador.")
     run["multiagent_scenarios"] = scenario_summary(run_id, report)
