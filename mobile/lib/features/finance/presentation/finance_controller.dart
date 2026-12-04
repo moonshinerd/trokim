@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../budget_scenarios/domain/scenario_models.dart';
 import '../../categories/domain/ledger_entry.dart';
 import '../data/finance_repository.dart';
 import '../domain/finance_models.dart';
@@ -127,6 +128,12 @@ class FinanceController extends ChangeNotifier {
     }
     _notify();
   }
+
+  /// Simulação de cenário calculada pela API; falhas sobem para a tela tratar.
+  Future<ScenarioComparison> compareScenarios({
+    Map<String, num> cuts = const {},
+    num? emergencyGoal,
+  }) => _repository.compareScenarios(cuts: cuts, emergencyGoal: emergencyGoal);
 
   Future<void> setOwnerFilter(String owner) {
     if (owner == _owner) return Future.value();

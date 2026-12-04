@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-04T12:28:29+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "machine": "arm64",
+    "system": "macOS-15.6-arm64-arm-64bit"
+  },
+  "note": "API em processo, LLM e OCR mock, banco temporário; mede a API, não o modelo.",
+  "cold_start_ms": 1742.2,
+  "endpoints": {
+    "GET /v1/health": {
+      "runs": 50,
+      "p50_ms": 0.53,
+      "p95_ms": 0.62,
+      "max_ms": 0.74
+    },
+    "GET /v1/transactions/summary": {
+      "runs": 50,
+      "p50_ms": 0.5,
+      "p95_ms": 0.61,
+      "max_ms": 0.65
+    },
+    "POST /v1/scenarios/compare": {
+      "runs": 50,
+      "p50_ms": 0.56,
+      "p95_ms": 0.62,
+      "max_ms": 0.64
+    },
+    "POST /v1/agents/ask (consulta aos dados)": {
+      "runs": 50,
+      "p50_ms": 1.21,
+      "p95_ms": 1.37,
+      "max_ms": 3.5
+    }
+  }
+}

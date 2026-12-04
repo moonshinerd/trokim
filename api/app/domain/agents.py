@@ -107,3 +107,5 @@ class MultiAgentResponse(BaseModel):
     validation_issues: list[ValidationIssue] = Field(default_factory=list)
     steps: list[AgentStep] = Field(default_factory=list)
     total_ms: int = 0
+    # Verdadeiro quando o modelo de linguagem estava fora e a resposta é só extrativa.
+    degraded: bool = False

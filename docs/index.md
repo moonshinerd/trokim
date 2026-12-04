@@ -21,7 +21,7 @@ O **Trokim** é um assistente financeiro de código aberto (*open-source*) proje
 
 ---
 
-## Destaques do Projeto (Entregas 1 a 5 Concluídas)
+## Destaques do Projeto (Entregas 1 a 6 Concluídas)
 
 <div class="grid cards" markdown>
 
@@ -85,7 +85,7 @@ O **Trokim** é um assistente financeiro de código aberto (*open-source*) proje
 
     ---
 
-    App Android integrado à API local: resumo e extratos com os números calculados pelo backend, importação de OFX e PDF, chat com fontes citadas e histórico de conversas.
+    App Android integrado à API local: resumo e extratos multi-conta, leitura de fotos e PDFs, chat contextual com fontes citadas, biblioteca cifrada no aparelho (AES-256-GCM) e backup `.trokim`.
     [:octicons-arrow-right-24: Ver Guia de Uso](guia-de-uso.md)
 
 </div>
@@ -110,7 +110,7 @@ Pessoas que utilizam múltiplas contas bancárias e cartões de crédito enfrent
 
 ## Princípios Arquiteturais e de Projeto
 
-- **Privacidade Local-First (LGPD):** O processamento de extratos bancários (arquivos OFX e faturas PDF) ocorre no ambiente do próprio usuário, sem exposição de dados sensíveis na nuvem: a API roda na máquina do usuário, os lançamentos importados ficam na memória dela e a base de conhecimento fica em SQLite local.
+- **Privacidade Local-First (LGPD):** O processamento de extratos bancários (OFX, PDF e CSV) e documentos fotografados ocorre no ambiente do próprio usuário, sem exposição não consentida na nuvem: no app, a biblioteca fica **cifrada no aparelho** (AES-256-GCM, chave no armazenamento seguro do Android; [ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)), com exportação em backup cifrado `.trokim` ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)), enquanto a base de conhecimento fica em SQLite-Vec local.
 - **Cálculo Determinístico:** Valores numéricos, totais, saldos e projeções são computados com precisão por código matemático estrito (`calculation_service.py`). Modelos de Linguagem (LLMs) atuam apenas como camada de síntese e explicação pedagógica.
 - **RAG com Fontes Oficiais:** Todas as orientações orçamentárias baseiam-se em referências consagradas de órgãos reguladores (**Banco Central do Brasil**, **CVM** e **CFPB**). Quando não há evidência empírica ou o tema envolve especulação, o agente se abstém ativamente.
 - **Transparência e Rastreabilidade:** Cada requisito e decisão técnica possui vínculo direto com uma *Guiding Question* (GQ) e um registro de decisão arquitetural (*ADR*).
@@ -121,14 +121,16 @@ Pessoas que utilizam múltiplas contas bancárias e cartões de crédito enfrent
 
 ```mermaid
 graph TD
-    User([Usuário / Android]) -->|Extratos OFX / PDF| Mobile[App Flutter Trokim]
+    User([Usuário / Android]) -->|Extratos OFX / PDF / CSV e fotos| Mobile["App Flutter Trokim<br/>(Biblioteca cifrada AES-256-GCM)"]
     Mobile -->|API REST Local| API[Backend FastAPI]
     
     subgraph "Camada de Aplicação (Local-First)"
-        API --> Parser[Parser OFX & PDF]
+        API --> Parser[Parser OFX, PDF & CSV]
+        API --> DocAgent["Agente de Documento<br/>(OCR local RapidOCR + visão opcional)"]
         API --> Calc[Serviço de Cálculo Determinístico]
         API --> RAG[Mecanismo RAG Híbrido: FastEmbed + SQLite-Vec]
-        API --> DB[(SQLite Local: vetores e metadados da base<br/>ORM + migrações Alembic)]
+        API --> DB[(SQLite Local: vetores, metadados e persistência opcional<br/>ORM + migrações Alembic)]
+        API --> Backup["Backup Criptografado (.trokim)<br/>AES-256-GCM + scrypt"]
         API --> Gen[Síntese Generativa<br/>LLMProvider: LiteLLM, Ollama local ou mock]
         Gen --> RAG
         API --> Orq[Orquestrador multiagente<br/>Research → Analysis → Communication → Validation]
@@ -153,6 +155,7 @@ graph TD
 - [Apresentação Executiva e Resultados](apresentacao.md)
 - [Planejamento e Roadmap do CBL (Semanas 1 a 7)](planejamento.md)
 - [Perguntas Norteadoras (Guiding Questions)](pesquisa/guiding-questions.md)
+- [Segurança, Privacidade e Matriz de Riscos](seguranca-e-riscos.md)
 - [Requisitos do Sistema e MoSCoW](requisitos.md)
 - [Arquitetura e Mapa do Sistema](arquitetura/mapa-do-sistema.md)
 - [Base RAG e Benchmark da Semana 2](rag/index.md)

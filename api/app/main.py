@@ -14,6 +14,7 @@ from app.routers.v1.documents import router as documents_router
 from app.routers.v1.health import router as health_router
 from app.routers.v1.library import router as library_router
 from app.routers.v1.library_snapshot import router as library_snapshot_router
+from app.routers.v1.scenarios import router as scenarios_router
 from app.routers.v1.transactions import router as transactions_router
 from app.services import library_store
 
@@ -41,7 +42,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,  # o app não usa cookies; evita o par '*' + credenciais
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -98,6 +99,7 @@ app.include_router(library_router, prefix="/v1")
 app.include_router(library_snapshot_router, prefix="/v1")
 app.include_router(chat_router, prefix="/v1")
 app.include_router(budgets_router, prefix="/v1")
+app.include_router(scenarios_router, prefix="/v1")
 app.include_router(agents_router, prefix="/v1")
 app.include_router(backup_router, prefix="/v1")
 app.include_router(banks_router, prefix="/v1")

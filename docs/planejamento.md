@@ -12,9 +12,9 @@ O desenvolvimento do **Trokim** segue a metodologia **Challenge Based Learning (
 | **Semana 2** | Base de conhecimento e recuperação | **Base de conhecimento + protótipo de recuperação:** Base curada com 20 documentos-fonte; chunking semântico; embeddings FastEmbed 384d; banco SQLite-Vec; chat Flutter e benchmark (98,78% Recall@3) | <span class="badge-must">Concluído</span> | 02/11 a 06/11 |
 | **Semana 3** | **Comparação LLM x RAG** | **Assistente baseado em evidências + relatório comparativo:** Avaliação empírica estruturada (LLM pura vs. LLM + RAG ingênuo vs. LLM + RAG estruturado do Trokim), métricas de alucinação e síntese generativa | <span class="badge-must">Concluído</span> | **09/11 a 13/11** |
 | **Semana 4** | Sistema multiagentes | Primeiro protótipo multiagente (Research, Analysis, Validation e Communication Agent) | <span class="badge-must">Concluída</span> | 16/11 a 20/11 |
-| **Semana 5** | Multimodalidade | Assistente multimodal (leitura de faturas PDF, extratos e comprovantes em imagem) | <span class="badge-must">Concluída</span> (homologada no Chrome emulando Android; aparelho físico pendente) | 23/11 a 27/11 |
-| **Semana 6** | Integração completa | Aplicação funcional ponta a ponta (Flutter + FastAPI + RAG + Banco Vetorial + Multiagente) | Previsto | 30/11 a 04/12 |
-| **Semana 7** | Testes e refinamento | Apresentação final e entrega consolidada do projeto e repositório | Previsto | 07/12 a 11/12 |
+| **Semana 5** | Multimodalidade | Assistente multimodal (leitura de faturas PDF, extratos e comprovantes em imagem) | <span class="badge-must">Concluída</span> (homologada no Chrome emulando Android; aparelho físico na Semana 7) | 23/11 a 27/11 |
+| **Semana 6** | Integração completa | Aplicação funcional ponta a ponta (Flutter + FastAPI + RAG + Banco Vetorial + Multiagente + Multimodal + biblioteca cifrada no aparelho) | <span class="badge-must">Concluída</span> | 30/11 a 04/12 |
+| **Semana 7** | Testes e refinamento | Apresentação final, relatório final e entrega consolidada do projeto e repositório | Em andamento | 07/12 a 11/12 |
 
 ---
 
@@ -39,12 +39,12 @@ Conforme a ementa oficial do Challenge 2, o entregável da **Semana 3 (09/11 a 1
 
 - Homologação ponta a ponta do chat generativo em aparelho Android real, com o roteiro de `mobile/VALIDACAO_CHAT_GENERATIVO.md`.
 - Revisão humana independente e cega das respostas do experimento comparativo e repetição com modelos maiores e várias execuções.
-- Persistência em SQLite dos lançamentos importados (hoje ficam na memória da API; [ADR 0015](adr/0015-dados-reais-importacao-e-endereco-da-api.md)).
+- ~~Persistência em SQLite dos lançamentos importados (hoje ficam na memória da API; [ADR 0015](adr/0015-dados-reais-importacao-e-endereco-da-api.md))~~: resolvida pela [ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md) ([#102](https://github.com/moonshinerd/trokim/issues/102)) e evoluída para biblioteca cifrada no aparelho na [ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md) ([#104](https://github.com/moonshinerd/trokim/issues/104)).
 - Ata 04 só será criada quando houver reunião de validação efetivamente realizada.
 
 ### Entregas de Interface (fora do checklist da ementa)
 
-Redesenho da identidade visual do app e do MkDocs, centralizado no PR #43: paleta Champagne, Tidewater e Fortuna Gold com tema claro/escuro pelo sistema ([#38](https://github.com/moonshinerd/trokim/issues/38)), aba de Ajustes ([#39](https://github.com/moonshinerd/trokim/issues/39)), abertura com moeda 3D e mascote onça-pintada ([#40](https://github.com/moonshinerd/trokim/issues/40)), rolagem sem esticar e toolchain Android ([#41](https://github.com/moonshinerd/trokim/issues/41)) e MkDocs repaginado ([#42](https://github.com/moonshinerd/trokim/issues/42)). Registradas nas ADRs 0009 a 0012 e nos requisitos RF15, RNF10 e RNF11. O histórico de conversas com título gerado pelo LLM local (RF16, [#45](https://github.com/moonshinerd/trokim/issues/44)) está planejado.
+Redesenho da identidade visual do app e do MkDocs, centralizado no PR #43: paleta Champagne, Tidewater e Fortuna Gold com tema claro/escuro pelo sistema ([#38](https://github.com/moonshinerd/trokim/issues/38)), aba de Ajustes ([#39](https://github.com/moonshinerd/trokim/issues/39)), abertura com moeda 3D e mascote onça-pintada ([#40](https://github.com/moonshinerd/trokim/issues/40)), rolagem sem esticar e toolchain Android ([#41](https://github.com/moonshinerd/trokim/issues/41)) e MkDocs repaginado ([#42](https://github.com/moonshinerd/trokim/issues/42)). Registradas nas ADRs 0009 a 0012 e nos requisitos RF15, RNF10 e RNF11. O histórico de conversas com título gerado pelo LLM local (RF16, [#44](https://github.com/moonshinerd/trokim/issues/44)) foi implementado na sequência.
 
 ---
 
@@ -340,15 +340,15 @@ Cada issue exige a atualização do MkDocs **no mesmo PR** (regra do `AGENTS.md`
 
 **Armazenamento no aparelho e API sem estado (já em `main`):** o aparelho guarda a biblioteca cifrada e a API a mantém só em memória ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md), [#104](https://github.com/moonshinerd/trokim/issues/104)).
 
-**Encaminhado para a Semana 6** (milestone "Semana 6 — Integração Completa"): as pendências herdadas da Semana 4, que são redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados ([#105](https://github.com/moonshinerd/trokim/issues/105)).
+**Encaminhado para a Semana 6 e herdado pela Semana 7:** as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados ([#105](https://github.com/moonshinerd/trokim/issues/105)) — passaram a integrar a milestone da Semana 7.
 
 ### Revisão da captura de documentos (#91)
 
-A PR #110 implementa o fluxo com repositório falso e revisão humana. A revisão
-acrescenta validação única para o formulário e a confirmação, tratamento de
+A PR #110 implementou o fluxo inicial com repositório falso e revisão humana. A revisão
+acrescentou validação única para o formulário e a confirmação, tratamento de
 respostas após fechar a tela, acesso pelo fluxo de importação e testes de
-regressão. Confirmar ainda não cria lançamentos: extração e persistência reais
-continuam na integração #97.
+regressão. A extração e a confirmação reais na API foram concluídas depois na
+integração [#97](https://github.com/moonshinerd/trokim/issues/97) (seção 7.4).
 
 A integração da PR #110 com o catálogo de bancos da `main` preserva os sete
 bancos, seus tutoriais e o pedido de suporte, junto ao acesso à revisão de
@@ -474,3 +474,121 @@ esclarecimentos sem modelo, validação de números pessoais e prompt agregado. 
 As dependências na tabela acima descrevem a ordem planejada; a #94 já foi integrada.
 A integração visual (#97), o benchmark ampliado (#98) e a homologação (#100) seguiram separados
 (a homologação está na seção 7.5).
+
+---
+
+## 8. Semana 6 — Integração Completa (Concluída)
+
+O entregável oficial da **Semana 6 (30/11 a 04/12)** é a *aplicação funcional ponta a ponta*
+(Flutter + FastAPI + RAG + Banco Vetorial + Multiagente + Multimodal). A integração completa foi
+consolidada em `main` ao longo do fechamento da Semana 5 (PRs #121, #122 e #123) e encerrada na
+milestone **"Semana 6 — Integração Completa"** com o fechamento da issue
+[#104](https://github.com/moonshinerd/trokim/issues/104) (armazenamento cifrado no aparelho e API
+sem estado, [ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)).
+
+### Checklist de Cobertura da Entrega 6
+
+- [x] **Aplicação integrada ponta a ponta:** aplicativo Flutter conectado à API FastAPI com importação multi-conta (OFX, PDF e CSV), captura e revisão documental (OCR local e visão opcional), chat multiagente com contexto de contas e dívidas, busca híbrida no SQLite-Vec e histórico de conversas.
+- [x] **Armazenamento cifrado no aparelho ([#104](https://github.com/moonshinerd/trokim/issues/104)):** biblioteca financeira cifrada com AES-256-GCM e chave no armazenamento seguro do sistema, restaurada à API ao abrir o app ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)), somada ao backup `.trokim` cifrado por senha ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)).
+- [x] **CI verde nos quatro jobs na `main`:** `api` (825 passados, 4 pulados), `research` (271 passados, 1 pulado), `mobile` (319 passados) e `docs` (`make docs-build --strict`).
+
+As pendências de pesquisa herdadas da Semana 4 ([#105](https://github.com/moonshinerd/trokim/issues/105))
+e a homologação em aparelho Android físico passaram para a Semana 7.
+
+---
+
+## 9. Semana 7 — Testes e Refinamento (Entrega Final)
+
+O entregável oficial da **Semana 7 (07/12 a 11/12)** é **Testes e refinamento: relatório final +
+apresentação**. O objetivo é deixar o **Trokim** pronto para uso real sem publicação em loja (APK
+de release + API com subida simples + modo demonstração), validar ponta a ponta, auditar segurança
+e LGPD e consolidar o relatório final e a apresentação com evidências reproduzíveis.
+
+Todas as tarefas estão na milestone **"Semana 7 — Testes e Refinamento (Entrega Final)"**, sob o
+épico [#125](https://github.com/moonshinerd/trokim/issues/125), conduzido por **@moonshinerd** e
+**@gabrielcrzojo**. A equipe planejou deixar o código e os documentos prontos na **sexta-feira,
+04/12/2026**, mantendo a janela oficial até **11/12/2026** como margem para ensaio e conferência da
+apresentação final.
+
+### 9.1 Cronograma
+
+| Quando | O que | Issues |
+|---|---|---|
+| **Fase 1 (paralelo)** | Testes ponta a ponta, segurança/LGPD, cenários, infraestrutura/API, homologação Android real, avaliação final, onboarding, modo demonstração e pendência herdada | [#126](https://github.com/moonshinerd/trokim/issues/126), [#127](https://github.com/moonshinerd/trokim/issues/127), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129), [#130](https://github.com/moonshinerd/trokim/issues/130), [#131](https://github.com/moonshinerd/trokim/issues/131), [#132](https://github.com/moonshinerd/trokim/issues/132), [#133](https://github.com/moonshinerd/trokim/issues/133), [#105](https://github.com/moonshinerd/trokim/issues/105) |
+| **Fase 2 (bloqueadas)** | Relatório final, apresentação com plano B, revisão geral do MkDocs, congelamento e release `v1.0.0` | [#134](https://github.com/moonshinerd/trokim/issues/134), [#135](https://github.com/moonshinerd/trokim/issues/135), [#136](https://github.com/moonshinerd/trokim/issues/136), [#137](https://github.com/moonshinerd/trokim/issues/137) |
+| **07/12 a 11/12** | Margem de segurança: ensaio da apresentação, conferência do plano B offline e entrega final | — |
+
+```mermaid
+flowchart TD
+    subgraph "Fase 1: entregas independentes em paralelo"
+        S126["#126 Suíte ponta a ponta e desempenho<br/><b>@moonshinerd</b>"]
+        S127["#127 Android real, polimento e APK<br/><b>@gabrielcrzojo</b>"]
+        S128["#128 Avaliação final consolidada<br/><b>@gabrielcrzojo</b>"]
+        S129["#129 Segurança, LGPD e matriz de riscos<br/><b>@moonshinerd</b>"]
+        S130["#130 Simulação de cenários (RF08)<br/><b>@moonshinerd</b>"]
+        S131["#131 Onboarding, conexão e estado offline<br/><b>@gabrielcrzojo</b>"]
+        S132["#132 Subida com make up, health e modo degradado<br/><b>@moonshinerd</b>"]
+        S133["#133 Modo demonstração e instalação sem loja<br/><b>@gabrielcrzojo</b>"]
+        S105["#105 Paráfrase, C27 e revisão humana (herdada)<br/><b>@gabrielcrzojo</b>"]
+    end
+    subgraph "Fase 2: consolidação e release (bloqueadas)"
+        S134["#134 Relatório final<br/><b>@moonshinerd + @gabrielcrzojo</b>"]
+        S135["#135 Apresentação final e plano B<br/><b>@gabrielcrzojo</b>"]
+        S136["#136 Revisão geral do MkDocs e README<br/><b>@moonshinerd</b>"]
+        S137["#137 Congelamento, clone limpo e release v1.0.0<br/><b>@moonshinerd + @gabrielcrzojo</b>"]
+    end
+    S126 -->|bloqueia| S134
+    S126 -->|bloqueia| S136
+    S128 -->|bloqueia| S134
+    S128 -->|bloqueia| S135
+    S129 -->|bloqueia| S134
+    S129 -->|bloqueia| S137
+    S130 -->|bloqueia| S136
+    S131 -->|bloqueia| S136
+    S132 -->|bloqueia| S134
+    S132 -->|bloqueia| S136
+    S133 -->|bloqueia| S135
+    S133 -->|bloqueia| S136
+    S127 -->|bloqueia| S135
+    S127 -->|bloqueia| S137
+    S134 -->|bloqueia| S137
+    S135 -->|bloqueia| S137
+    S136 -->|bloqueia| S137
+```
+
+### 9.2 Matriz de tarefas e responsabilidades
+
+| Issue | Escopo | Responsável | Fase | Precedência |
+|:---:|---|:---:|:---:|---|
+| [#126](https://github.com/moonshinerd/trokim/issues/126) | API: suíte ponta a ponta, casos de borda e medição de desempenho do fluxo completo | @moonshinerd | 1 | **Não-bloqueante** |
+| [#127](https://github.com/moonshinerd/trokim/issues/127) | Mobile: homologação em aparelho Android real, polimento de telas e APK de release | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#128](https://github.com/moonshinerd/trokim/issues/128) | Research: avaliação final consolidada (tabela única de métricas × metas, execuções e gráficos) | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#129](https://github.com/moonshinerd/trokim/issues/129) | Chore: revisão de segurança, privacidade (LGPD), dependências e matriz de riscos final | @moonshinerd | 1 | **Não-bloqueante** |
+| [#130](https://github.com/moonshinerd/trokim/issues/130) | API e mobile: simulação e comparação de cenários orçamentários (RF08) ponta a ponta | @moonshinerd | 1 | **Não-bloqueante** |
+| [#131](https://github.com/moonshinerd/trokim/issues/131) | Mobile: onboarding de primeira abertura, teste de conexão com a API e estado offline | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#132](https://github.com/moonshinerd/trokim/issues/132) | API: subida com um comando (`make up`), health detalhado e modo degradado sem LLM | @moonshinerd | 1 | **Não-bloqueante** |
+| [#133](https://github.com/moonshinerd/trokim/issues/133) | Mobile e docs: modo demonstração com dados sintéticos e guia de instalação sem loja | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#105](https://github.com/moonshinerd/trokim/issues/105) | Research (herdada): paráfrase verificada, recusa de previsão de preço e revisão humana | @gabrielcrzojo | 1 | **Não-bloqueante** (P2) |
+| [#134](https://github.com/moonshinerd/trokim/issues/134) | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129) e [#132](https://github.com/moonshinerd/trokim/issues/132)** |
+| [#135](https://github.com/moonshinerd/trokim/issues/135) | Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B | @gabrielcrzojo | 2 | **Bloqueada por [#127](https://github.com/moonshinerd/trokim/issues/127), [#128](https://github.com/moonshinerd/trokim/issues/128) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
+| [#136](https://github.com/moonshinerd/trokim/issues/136) | Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final | @moonshinerd | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#130](https://github.com/moonshinerd/trokim/issues/130), [#131](https://github.com/moonshinerd/trokim/issues/131), [#132](https://github.com/moonshinerd/trokim/issues/132) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
+| [#137](https://github.com/moonshinerd/trokim/issues/137) | Chore: congelamento, clone limpo e release `v1.0.0` | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por todas as demais da Semana 7** |
+
+### 9.3 MkDocs sempre atualizado
+
+Mantendo a regra do `AGENTS.md`, cada entrega da Semana 7 atualiza suas páginas no mesmo PR:
+
+| Issue | Páginas do MkDocs que ela atualiza |
+|:---:|---|
+| [#126](https://github.com/moonshinerd/trokim/issues/126) | [Histórico de Resultados](pesquisa/resultados.md) (desempenho ponta a ponta), [Requisitos](requisitos.md) |
+| [#127](https://github.com/moonshinerd/trokim/issues/127) | [Planejamento](planejamento.md) (homologação em aparelho físico), `mobile/README.md` |
+| [#128](https://github.com/moonshinerd/trokim/issues/128) | [Histórico de Resultados](pesquisa/resultados.md) (tabela consolidada e gráficos) |
+| [#129](https://github.com/moonshinerd/trokim/issues/129) | [Segurança, Privacidade e Riscos](seguranca-e-riscos.md) (nova), [Matrizes de Risco](pesquisa/matrizes.md) |
+| [#130](https://github.com/moonshinerd/trokim/issues/130) | [Requisitos](requisitos.md), [Guia de Uso](guia-de-uso.md), nova ADR |
+| [#131](https://github.com/moonshinerd/trokim/issues/131) | [Guia de Uso](guia-de-uso.md), [Protótipo](prototipo.md) |
+| [#132](https://github.com/moonshinerd/trokim/issues/132) | [Guia de Uso](guia-de-uso.md), [Mapa do Sistema](arquitetura/mapa-do-sistema.md), [Communication Agent](agentes/communication-agent.md), nova ADR |
+| [#133](https://github.com/moonshinerd/trokim/issues/133) | [Guia de Uso](guia-de-uso.md), [Apresentação](apresentacao.md) |
+| [#134](https://github.com/moonshinerd/trokim/issues/134) | Relatório final no MkDocs |
+| [#135](https://github.com/moonshinerd/trokim/issues/135) | [Apresentação](apresentacao.md) (roteiro final e plano B) |
+| [#136](https://github.com/moonshinerd/trokim/issues/136) | **Varredura final de todo o MkDocs:** [Requisitos](requisitos.md), [Planejamento](planejamento.md), [Início](index.md), [Apresentação](apresentacao.md), [Guia de Uso](guia-de-uso.md) e `README.md` |
+| [#137](https://github.com/moonshinerd/trokim/issues/137) | Conferência final em clone limpo e tag `v1.0.0` |

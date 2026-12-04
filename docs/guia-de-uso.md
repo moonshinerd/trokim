@@ -20,7 +20,7 @@ Clone o repositório e execute a automação inicial:
 # Prepara a aplicação: dependências (uv) e índice CNPJ descomprimido
 make build
 
-# Executa a bateria de testes automatizados (826 da API e 271 de pesquisa)
+# Executa a bateria de testes automatizados (825 passados na API e 271 em pesquisa)
 make test
 
 # Lint (ruff) e build estrito da documentação
@@ -39,20 +39,35 @@ A API estará disponível em:
 
 ### Backend em Docker (com OCR)
 
-O `deploy/` empacota só o **backend**, com o OCR local e o modelo de embeddings já baixados (a
-API roda sem internet depois da construção). O app Flutter não entra no contêiner: ele é
-instalado no aparelho e aponta para este endereço em **Ajustes > Conexão**.
+O `deploy/` empacota o **backend**, com o OCR local e o modelo de embeddings já baixados (a API
+roda sem internet depois da construção), além de um serviço opcional **Ollama** ativado por perfil.
+O app Flutter não entra no contêiner: ele é instalado no aparelho e aponta para este endereço em
+**Ajustes > Conexão**.
 
 ```bash
-docker compose -f deploy/docker-compose.yml up --build -d   # sobe em 127.0.0.1:8000
-docker compose -f deploy/docker-compose.yml down            # para; os dados ficam no volume
-docker compose -f deploy/docker-compose.yml down -v         # para e APAGA os dados do usuário
+make up                                                     # cria deploy/.env (se faltar) e sobe em 127.0.0.1:8000
+make down                                                   # para os contêineres; os dados ficam nos volumes
+docker compose -f deploy/docker-compose.yml down -v         # para e APAGA os volumes de dados
 ```
 
-Os dados (SQLite e índice vetorial) ficam no volume `trokim-data`, nunca na imagem. O Ollama
-(texto e visão) roda na sua máquina e o contêiner o encontra por `host.docker.internal:11434`.
-Para o celular acessar, publique a porta na rede local editando `ports` (por exemplo
-`"0.0.0.0:8000:8000"`) e use o IP do computador; por padrão só a própria máquina alcança a API.
+Os dados da API (SQLite e índice vetorial) ficam no volume `trokim-data`, nunca na imagem, e o
+contêiner expõe `healthcheck` em `GET /v1/health`. Na primeira execução, `make up` copia
+`deploy/.env.example` para `deploy/.env` (ignorado pelo `.gitignore` e sem segredos).
+
+Por padrão, o Ollama (texto e visão) roda na sua máquina e o contêiner o alcança em
+`http://host.docker.internal:11434`. Para subir o **Ollama em contêiner** junto com a API (com
+persistência de modelos no volume `ollama-data`), ative o perfil `ollama` e aponte `LLM_API_BASE`
+para `http://ollama:11434`:
+
+```bash
+COMPOSE_PROFILES=ollama LLM_API_BASE=http://ollama:11434 make up
+docker compose -f deploy/docker-compose.yml exec ollama ollama pull qwen2.5:1.5b
+```
+
+Você também pode fixar `COMPOSE_PROFILES=ollama`, `LLM_API_BASE=http://ollama:11434` e
+`VISION_API_BASE=http://ollama:11434` em `deploy/.env`. Para o celular acessar pela rede local,
+defina `API_BIND=0.0.0.0` em `deploy/.env` e use o IP do computador no app; por padrão
+(`API_BIND=127.0.0.1`) só a própria máquina alcança a API.
 
 ### Leitura de imagem: OCR e modelo de visão
 
@@ -78,6 +93,14 @@ Leitura de documentos**. Sem isso a API responde `403 REMOTE_CONSENT_REQUIRED`. 
 CNPJ, agência e conta são tarjados nas posições lidas pelo OCR. Só material sintético vai à nuvem
 nos testes do projeto.
 
+### Sem o modelo de linguagem (modo degradado)
+
+Se o Ollama não está rodando, o chat **não dá erro**: responde só com os trechos das fontes
+oficiais, os cálculos e as premissas, com o aviso "Modo sem modelo de linguagem" (`degraded: true`
+em `POST /v1/agents/ask`). `GET /v1/health` mostra `language_model: unavailable`. Só quando não há
+nada recuperado nem calculado a API devolve 503. Detalhes na
+[ADR 0027](adr/0027-cenarios-health-e-modo-degradado.md).
+
 ### Referência rápida da API
 
 Todos os caminhos começam em `/v1`. O contrato completo e interativo fica no Swagger (`/docs`).
@@ -87,6 +110,7 @@ Todos os caminhos começam em `/v1`. O contrato completo e interativo fica no Sw
 | Saúde | `GET /health` | Confere se a API está no ar |
 | Chat | `POST /chat/ask`, `POST /chat/generate`, `POST /chat/title` | Busca extrativa, síntese fundamentada e título da conversa |
 | Multiagente | `POST /agents/ask` | Pergunta pelo sistema de quatro agentes, com a trilha (filtros `account_id`, `owner`, `period`, `document_uid`) |
+| Bancos | `GET /banks` | Lista bancos suportados e níveis de suporte (`Validado` ou `Experimental`) |
 | Documentos | `GET /documents/engines`, `POST /documents/extract`, `POST /documents/confirm` | Motores de leitura disponíveis, leitura de foto/PDF (campos `engine` e `allow_remote`) e confirmação dos campos revisados (com `origin`) |
 | Lançamentos | `POST /transactions/inspect`, `POST /transactions/upload` | Inspeciona (sem gravar) e importa OFX ou PDF |
 | Lançamentos | `GET /transactions`, `GET /transactions/summary` | Lista e resumo (filtros `owner` e `view`) |
@@ -96,7 +120,9 @@ Todos os caminhos começam em `/v1`. O contrato completo e interativo fica no Sw
 | Biblioteca | `GET /statements`, `PATCH /statements/{id}` | Arquivos importados e situação do período |
 | Biblioteca | `GET /installments` | Parcelamentos agrupados |
 | Biblioteca | `GET /transfers`, `GET /transfers/suggestions`, `POST /transfers/{confirm,reject,unmark,undo}` | Transferências entre contas próprias |
-| Cenários | `POST /budgets/compare` | Compara dois cenários de orçamento |
+| Cenários | `POST /scenarios/compare` | Compara a média dos últimos meses importados (A) com cortes por categoria, variação de renda e meta de reserva (B); estimativa, sem prever preço nem rendimento |
+| Cenários | `POST /budgets/compare` | Compara dois cenários de orçamento informados à mão |
+| Saúde | `GET /health` | Estado de `api`, `database`, `vector_store`, `language_model`, `ocr` e `vision`, e `degraded` quando o modelo está fora |
 | Biblioteca no aparelho | `GET` e `PUT /library/snapshot` | O app lê o retrato para guardá-lo cifrado e o devolve à API ao abrir |
 | Backup | `POST /backup/export`, `POST /backup/import` | Exporta e restaura a biblioteca em arquivo `.trokim` criptografado |
 

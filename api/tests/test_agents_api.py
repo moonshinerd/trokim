@@ -227,7 +227,7 @@ def test_rejeicao_segura_quando_mock_inventa_numero(test_setup, tmp_path):
     assert "segurança" in data["answer"].lower()
 
 
-def test_erro_503_quando_modelo_indisponivel(test_setup):
+def test_modelo_indisponivel_responde_em_modo_degradado(test_setup):
     client, rag_service, _ = test_setup
 
     def failing_orchestrator():
@@ -244,6 +244,37 @@ def test_erro_503_quando_modelo_indisponivel(test_setup):
         "/v1/agents/ask",
         json={"message": "Como montar uma reserva de emergência?"},
     )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["degraded"] is True
+    assert data["status"] == MultiAgentStatus.ANSWERED
+    assert data["answer"].startswith("Modo sem modelo de linguagem")
+    assert data["evidences"]
+
+
+def test_erro_503_quando_modelo_indisponivel_e_sem_conteudo(test_setup):
+    client, rag_service, _ = test_setup
+
+    from app.domain.agents import AgentName, AgentStep, StepStatus
+
+    class SemEvidencias(ResearchAgent):
+        """Research que não recupera nada: sem evidência, cálculo nem premissa."""
+
+        async def run(self, ctx):
+            ctx.evidences = []
+            return AgentStep(agent=AgentName.RESEARCH, status=StepStatus.OK, summary="vazio")
+
+    def failing_orchestrator():
+        return Orchestrator(
+            research=SemEvidencias(rag_service=rag_service),
+            analysis=AnalysisAgent(),
+            communication=CommunicationAgent(llm_provider=FailingMockLLM()),
+            validation=ValidationAgent(),
+        )
+
+    app.dependency_overrides[get_orchestrator] = failing_orchestrator
+
+    resp = client.post("/v1/agents/ask", json={"message": "Como montar uma reserva?"})
     assert resp.status_code == 503
     assert "indisponível" in resp.json()["detail"].lower()
 

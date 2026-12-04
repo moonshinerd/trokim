@@ -72,12 +72,14 @@ async def ask_multiagent_system(
             detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
         ) from exc
 
-    # Se a etapa de comunicação falhou por indisponibilidade do modelo
-    for step in response.steps:
-        if step.agent == "communication" and step.status == "failed":
-            raise HTTPException(
-                status_code=503,
-                detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
-            )
+    # Sem modelo e sem nada recuperado ou calculado, não há o que mostrar (503). Com conteúdo,
+    # o orquestrador já devolveu a resposta extrativa em modo degradado.
+    if not response.degraded:
+        for step in response.steps:
+            if step.agent == "communication" and step.status == "failed":
+                raise HTTPException(
+                    status_code=503,
+                    detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
+                )
 
     return response

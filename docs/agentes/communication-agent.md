@@ -76,6 +76,14 @@ em cada tentativa, a resposta original do modelo (`llm_responses`) e o rascunho 
 Validation (`drafts`), o que permite ver o que foi trocado. Aceitar paráfrase com citação
 verificada é o próximo passo ([Histórico de resultados](../pesquisa/resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao)).
 
+## Modelo indisponível (modo degradado)
+
+Se o provedor de linguagem falha, o Orchestrator não devolve erro quando já há conteúdo: usa
+`CommunicationAgent.degraded_draft`, que reúne só trechos literais citados, resultados
+determinísticos e premissas (o mesmo conteúdo do rascunho seguro). O Validation roda normalmente,
+a resposta ganha o aviso "Modo sem modelo de linguagem" e `degraded: true`. Sem evidência, cálculo
+nem premissa, a API mantém o 503. Decisão na [ADR 0027](../adr/0027-cenarios-health-e-modo-degradado.md).
+
 ## Limitações
 
 Um modelo pequeno pode inventar conteúdo, parafrasear, omitir citações ou alterar números apesar do prompt. A checagem reduz esse risco ao rejeitar formatos que não consegue validar literalmente, mas pode produzir respostas pouco naturais ou incompletas. Os trechos usados na execução são resumos editoriais da base de conhecimento; consulte as fontes originais no [catálogo do RAG](../rag/catalogo.md).

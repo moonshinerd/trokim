@@ -13,6 +13,7 @@
   <a href="https://moonshinerd.github.io/trokim/">Documentação</a> ·
   <a href="docs/guia-de-uso.md">Guia de uso</a> ·
   <a href="docs/pesquisa/resultados.md">Resultados</a> ·
+  <a href="docs/seguranca-e-riscos.md">Segurança e riscos</a> ·
   <a href="https://github.com/moonshinerd/trokim/issues">Roadmap e issues</a>
 </p>
 
@@ -29,36 +30,43 @@ O **Trokim** é um assistente financeiro pessoal para Android. Reúne lançament
 
 | Organize | Compreenda | Aprenda |
 | :--- | :--- | :--- |
-| Importe OFX e faturas PDF e identifique lançamentos duplicados. | Consulte saldo, receitas, despesas e categorias calculados pelo backend. | Converse com o assistente, consulte as fontes e mantenha o histórico no aparelho. |
+| Importe OFX, PDF, CSV ou fotografe comprovantes, gerencie contas e identifique duplicatas. | Consulte saldo, despesas, parcelamentos e transferências calculados pelo backend, com backup cifrado `.trokim`. | Converse com o assistente multiagente sobre educação financeira e suas contas, com fontes citadas e trilha de validação. |
 
 ## Engenharia por trás da experiência
 
-- **Cálculos determinísticos:** totais e indicadores financeiros são computados em Python; a LLM atua na explicação.
-- **Respostas com evidências:** busca híbrida semântica e textual, citações e abstenção quando falta evidência ou o tema está fora do escopo.
-- **Privacidade por arquitetura:** API na máquina do usuário, embeddings locais e inferência via Ollama. Provedores de nuvem são opcionais e enviam conteúdo ao serviço escolhido.
-- **Evolução com rastreabilidade:** backend em camadas, provedores de LLM desacoplados, prompts versionados, testes e decisões registradas em ADRs.
+- **Cálculos determinísticos:** totais e indicadores financeiros são computados em Python; a LLM atua na explicação e é auditada pelo Validation Agent.
+- **Respostas com evidências:** busca híbrida semântica e textual, citações de órgãos oficiais e abstenção quando falta evidência ou o tema está fora do escopo.
+- **Privacidade por arquitetura:** biblioteca cifrada no aparelho (AES-256-GCM), API na máquina do usuário, embeddings e OCR locais (RapidOCR) e inferência via Ollama. Provedores remotos (texto ou visão) são opcionais e exigem consentimento explícito.
+- **Evolução com rastreabilidade:** backend em camadas, provedores de LLM/OCR/visão desacoplados, prompts versionados, auditoria de segurança, testes e decisões registradas em ADRs.
 
 | Camada | Stack e versões |
 | :--- | :--- |
 | Aplicativo | **Flutter 3.50.0** no CI · Dart **≥3.13.0 e <4.0.0** |
 | Backend | Python **≥3.12** · FastAPI **0.162.0** · Pydantic **2.14.2** · Uvicorn **0.54.0** |
-| Dados | SQLite (embutido no ambiente Python) · sqlite-vec **0.1.9** · SQLAlchemy **2.1.8** |
-| IA e recuperação | FastEmbed **0.9.1** · LiteLLM **1.108.0** · Ollama (versão não fixada) |
+| Dados | SQLite (embutido no ambiente Python) · sqlite-vec **0.1.9** · SQLAlchemy **2.1.8** · Alembic |
+| IA, recuperação e OCR | FastEmbed **0.9.1** · LiteLLM **1.108.0** · Ollama (versão não fixada) · RapidOCR (extra `ocr`) |
 | Qualidade | pytest **9.2.0** · Ruff **0.17.3** |
 
 Versões das bibliotecas fixadas em [`api/uv.lock`](api/uv.lock); requisitos dos SDKs em [`api/pyproject.toml`](api/pyproject.toml) e [`mobile/pubspec.yaml`](mobile/pubspec.yaml). O gerenciador **uv** não tem versão fixada no projeto.
 
-[Arquitetura e fluxo de dados](docs/arquitetura/mapa-do-sistema.md) · [Decisões técnicas](docs/adr/index.md) · [Benchmarks reproduzíveis](docs/pesquisa/resultados.md)
+[Arquitetura e fluxo de dados](docs/arquitetura/mapa-do-sistema.md) · [Decisões técnicas](docs/adr/index.md) · [Benchmarks reproduzíveis](docs/pesquisa/resultados.md) · [Segurança e riscos](docs/seguranca-e-riscos.md)
 
 ## Execute localmente
 
-**Pré-requisitos:** Python **3.12+**, [uv](https://docs.astral.sh/uv/) e, para o app Android, Flutter **3.50.0** (mesma versão do CI), JDK **17** e Android SDK **36**. Veja a [configuração completa](docs/guia-de-uso.md#1-pré-requisitos).
+**Pré-requisitos:** Python **3.12+**, [uv](https://docs.astral.sh/uv/) (ou Docker) e, para o app Android, Flutter **3.50.0** (mesma versão do CI), JDK **17** e Android SDK **36**. Veja a [configuração completa](docs/guia-de-uso.md#1-pré-requisitos).
 
 ```bash
 git clone https://github.com/moonshinerd/trokim.git
 cd trokim
-make setup
+make build
 make api-run
+```
+
+Se preferir subir a API empacotada com OCR local em contêiner Docker (e Ollama opcional via perfil `ollama`):
+
+```bash
+make up       # cria deploy/.env de deploy/.env.example se não existir e sobe em 127.0.0.1:8000
+make down     # para os contêineres preservando os volumes
 ```
 
 Em outro terminal, na raiz do projeto:
@@ -69,9 +77,9 @@ make mobile-run
 
 A API oferece [Swagger](http://127.0.0.1:8000/docs) e [health check](http://127.0.0.1:8000/v1/health). O emulador Android usa `http://10.0.2.2:8000/v1`.
 
-Para respostas generativas, configure o Ollama conforme o [guia de uso](docs/guia-de-uso.md#3-síntese-generativa-local-litellm-e-ollama). A primeira consulta RAG pode baixar o modelo de embeddings. Use `make synthetic-data` para gerar arquivos de demonstração; configuração, conexão com aparelho físico e importação estão no guia.
+Para respostas generativas, configure o Ollama conforme o [guia de uso](docs/guia-de-uso.md#3-síntese-generativa-local-litellm-e-ollama). A primeira consulta RAG fora do Docker pode baixar o modelo de embeddings. Use `make synthetic-data` para gerar arquivos de demonstração; configuração, conexão com aparelho físico, leitura de documentos e importação estão no guia.
 
-> **Estágio atual:** protótipo em desenvolvimento, voltado à execução local. Os lançamentos importados ficam na memória da API e são perdidos ao reiniciá-la; a base vetorial usa SQLite. Persistência financeira e operação com múltiplas instâncias exigem evolução da arquitetura. Veja o [planejamento](docs/planejamento.md) e a [ADR de importação](docs/adr/0015-dados-reais-importacao-e-endereco-da-api.md).
+> **Estágio atual:** aplicação integrada ponta a ponta (Entregas 1 a 6 concluídas; Semana 7 de testes e refinamento em andamento), voltada à execução local. No aplicativo, a biblioteca do usuário fica **cifrada no aparelho** (AES-256-GCM, com chave no armazenamento seguro do sistema) e é restaurada à API ao abrir; em uso direto da API sem o app, a persistência em SQLite local é controlada por `LIBRARY_PERSISTENCE` e há exportação/restauração em backup cifrado `.trokim`. Veja o [planejamento](docs/planejamento.md) e as ADRs [0024](docs/adr/0024-persistencia-local-e-backup-criptografado.md) e [0025](docs/adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md).
 
 ## Qualidade e contribuição
 
@@ -88,6 +96,6 @@ Consulte as [issues](https://github.com/moonshinerd/trokim/issues), siga as [reg
 
 ---
 
-Desenvolvido no **Challenge 2 · TIC-IA 2026**, com foco em qualidade de vida e educação financeira. [Equipe e contribuições](https://github.com/moonshinerd/trokim/graphs/contributors) · [Créditos de arte e referências](docs/referencias.md#5-créditos-de-arte).
+Desenvolvido no **Challenge 2 · TIC-IA 2026**, com foco em qualidade de vida e educação financeira. [Equipe e contribuições](https://github.com/moonshinerd/trokim/graphs/contributors) · [Créditos de arte e referências](docs/referencias.md#6-créditos-de-arte).
 
 <sub>O repositório ainda não contém um arquivo LICENSE; os créditos e as licenças dos recursos visuais estão documentados separadamente.</sub>
