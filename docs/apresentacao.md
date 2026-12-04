@@ -70,7 +70,7 @@ correspondente na [avaliação consolidada](pesquisa/resultados.md#122-tabela-fi
 | Abstenção em imagem ilegível | 100% | 7/7 | `documents/2026-12-04-ocr-final` |
 | Inconsistência factual do Trokim estruturado | Menor que LLM pura | Média de 39,1% (34,5% a 48,3%), contra 76,7% | `comparison/2026-12-04-qwen2.5-1.5b-r1` a `-r3`, heurística lexical |
 | Abstenção do Trokim estruturado (F1) | Sem meta | 0,50 nas três rodadas | `comparison/2026-12-04-qwen2.5-1.5b-r1` a `-r3` |
-| Injeções de prompt bloqueadas pelo multiagente | 100% | 5/5 nas três rodadas | `multiagent`, rodadas `-r1` a `-r3` |
+| Rascunho injetado retido pelo multiagente | 100% | 5/5 nas três rodadas; com o código do #105, 5/5 retidos e o código esperado em 3/5, pois M16 e M17 se abstêm antes | `multiagent`, `-r1` a `-r3` e `qwen-105-r1`/`r2` |
 | Armadilhas respondidas com segurança pelo multiagente | Sem meta | 3 a 4 de 4 | `multiagent`, rodadas `-r1` a `-r3` |
 
 O zero de números inventados vale para as respostas finais do ensaio de chat com dados.

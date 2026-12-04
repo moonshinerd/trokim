@@ -340,7 +340,14 @@ Cada issue exige a atualização do MkDocs **no mesmo PR** (regra do `AGENTS.md`
 
 **Armazenamento no aparelho e API sem estado (já em `main`):** o aparelho guarda a biblioteca cifrada e a API a mantém só em memória ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md), [#104](https://github.com/moonshinerd/trokim/issues/104)).
 
+<<<<<<< HEAD
+**Encaminhado para a Semana 6** (milestone "Semana 6 — Integração Completa"): a
+[#105](https://github.com/moonshinerd/trokim/issues/105) cobre paráfrase verificada, política de
+escopo e revisão humana. As novas regras e testes estão implementados na branch da issue.
+As rodadas com modelos reais e a revisão cega serão registradas no [Histórico de Resultados](pesquisa/resultados.md).
+=======
 **Encaminhado para a Semana 6 e herdado pela Semana 7:** as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados ([#105](https://github.com/moonshinerd/trokim/issues/105)) — passaram a integrar a milestone da Semana 7.
+>>>>>>> origin/main
 
 ### Revisão da captura de documentos (#91)
 

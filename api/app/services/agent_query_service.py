@@ -23,6 +23,7 @@ from app.domain.models import (
     TransactionOrigin,
     TransactionType,
 )
+from app.domain.scope_policy import FinancialAbstention, evaluate_scope
 from app.services.agents.orchestrator import REJECTION_MESSAGE, Orchestrator
 from app.services.calculation_service import CalculationService
 from app.services.financial_chat_resolution import resolve_chat_selection
@@ -95,14 +96,20 @@ class AgentQueryService:
     ) -> MultiAgentResponse:
         started = time.perf_counter()
         transactions = library.transactions if library is not None else transactions
-        selected = _select_transactions(question, transactions, document_uid)
+        outside_scope, abstain_reason = evaluate_scope(question)
+        financial_reason = abstain_reason if abstain_reason in tuple(FinancialAbstention) else None
+        selected = (
+            None if financial_reason else _select_transactions(question, transactions, document_uid)
+        )
         if selected is None:
-            return await self.orchestrator.run(
-                question,
-                transactions=transactions,
-                library=library,
-                filters=filters,
-            )
+            kwargs: dict[str, object] = {
+                "transactions": transactions,
+                "library": library,
+                "filters": filters,
+            }
+            if financial_reason:
+                kwargs["scope_result"] = (outside_scope, abstain_reason)
+            return await self.orchestrator.run(question, **kwargs)
         if filters and any(filters.model_dump().values()):
             snapshot = library or Library(transactions=list(transactions))
             selection = resolve_chat_selection(

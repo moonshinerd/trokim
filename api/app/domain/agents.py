@@ -78,6 +78,7 @@ class AgentContext(BaseModel):
     calculations: list[CalculationResult] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     draft_answer: str | None = None
+    draft_form: Literal["literal", "paraphrase"] | None = None
     model: str | None = None
     issues: list[ValidationIssue] = Field(default_factory=list)
     attempt: int = 0

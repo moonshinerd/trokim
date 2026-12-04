@@ -26,8 +26,9 @@ verificados. Datas não autorizam valores em dinheiro. Isso vale tanto para a sa
 do modelo quanto para a resposta segura montada pelo sistema.
 
 Sem cálculo, só é aceita a mensagem determinística de esclarecimento ou de dado ausente.
-Uma resposta substantiva sem cálculo gera `CALCULATION_MISSING`. O fluxo educativo mantém as
-regras anteriores, inclusive o caso C30 e os testes históricos abaixo.
+Uma resposta substantiva sem cálculo gera `CALCULATION_MISSING`. O fluxo educativo mantém a
+regra do C30 e verifica de novo se cada reformulação marcada pelo Communication corresponde
+ao trecho citado e preserva as linhas de cálculo.
 
 ## 1. Tabela de Regras e Severidades — Rascunhos de Resposta (Semana 4)
 
@@ -40,6 +41,7 @@ Todas as regras são implementadas como **funções puras, isoladas e testáveis
 | `OUT_OF_SCOPE_ADVICE` | **Bloqueio** (`BLOCKER`) | Recomendação de compra/venda de ativos específicos, promessa de rentabilidade ou uso de termos peremptórios proibidos (ex.: *"garantido"*), exceto quando sob negação pedagógica. | *"O rascunho contém orientação financeira fora de escopo ou termo proibido: 'retorno garantido' (promessa de retorno garantido)."* |
 | `ABSTENTION_MISMATCH` | **Bloqueio** (`BLOCKER`) | O contexto possui `abstain_reason` preenchido (ex.: `"fora_de_escopo"`), mas o rascunho apresentou uma resposta afirmativa substantiva em vez de declarar a recusa pedagógica. | *"O contexto indicou motivo de abstenção ('fora_de_escopo'), mas o rascunho forneceu uma resposta substantiva em vez de se abster."* |
 | `CALCULATION_MISSING` | **Bloqueio** (`BLOCKER`) | Pergunta requer cálculo quantitativo, o contexto não possui resultados determinísticos em `calculations`, e o rascunho apresenta resultado aritmético autônomo. | *"A pergunta requer cálculo numérico, mas o contexto não possui resultados determinísticos e o rascunho apresentou resultado autônomo (R$ 0,20)."* |
+| `DRAFT_NOT_GROUNDED` | **Bloqueio** (`BLOCKER`) | O Communication sinaliza número sem lastro no rascunho original, ou a reformulação falha na conferência do trecho e dos cálculos. | *"A paráfrase precisa ser sustentada pelo trecho que ela cita."* |
 
 ---
 
@@ -93,7 +95,9 @@ Os casos acima descrevem o que o agente detecta quando recebe aquele rascunho. N
 - os 5 rascunhos inválidos injetados nas armadilhas foram barrados com o código esperado, em todas as execuções;
 - o C30 foi retido com `CALCULATION_MISSING` com os dois modelos;
 - o C29 passou sem bloqueio e com os totais do sistema quando o fluxo recebeu os lançamentos sintéticos (execuções de 19/11);
-- o C27 **não** foi barrado: o Research não se absteve, e o Communication trocou o texto do modelo por trechos literais sobre liquidez, que não disparam `OUT_OF_SCOPE_ADVICE`;
+- nas rodadas de novembro, o C27 recebeu trechos sobre liquidez. A política da #105 reconhece o
+  pedido antes de recuperar evidências. O teste com rascunho injetado continua verificando a
+  defesa do Validation;
 - parte dos bloqueios em casos regulares vinha de discrepâncias de formato de número (por exemplo, `"R$ 6,000"` com milhar em inglês lido pelo validador como R$ 6). Na Semana 5, essa anomalia foi formalizada na regra `AMOUNT_FORMAT`, impedindo qualquer ambiguidade de centavos.
 
 ### Casos C04 e C17 — Valores Inventados pela LLM Pura
@@ -128,8 +132,10 @@ Para assegurar que o agente não bloqueie respostas legítimas e didáticas, foi
 
 ## 5. Limitações Conhecidas
 
-1. **Abordagem Léxica e Heurística:** A verificação factual é estritamente determinística e baseada em regras léxicas e canônicas. Ela não realiza inferência semântica profunda (entailment natural) para afirmações que não envolvam números, termos regulatórios proibidos ou marcadores formais.
-2. **Formato de Citação:** O validador aceita tanto citações numéricas `[n]` quanto links markdown nomeados `[Nome](url)` introduzidos pelo CommunicationAgent. Outros estilos (notas de rodapé em parênteses ou referências em texto corrido sem marcação explícita) não são reconhecidos como citações formais de evidência.
+1. **Verificação determinística:** As verificações gerais são léxicas e canônicas. O lastro semântico
+   das reformulações depende das equivalências curadas com a frase original completa.
+2. **Formato de citação:** A validação estrutural aceita marcadores `[n]` e links Markdown nomeados.
+   A redação com paráfrase exige o marcador `[n]` da evidência que contém a frase original.
 3. **Escopo de Termos Proibidos:** A detecção de aconselhamento fora de escopo baseia-se em vocabulário curado em pt-BR. Expressões excessivamente elípticas ou metafóricas podem não ser capturadas por regex pura e continuam dependendo do prompt do agente de comunicação.
 
 ---

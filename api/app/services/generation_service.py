@@ -12,17 +12,11 @@ from pydantic import BaseModel, Field
 
 from app.clients.llm_factory import get_llm_provider
 from app.domain.models import EvidenceChunk
+from app.domain.scope_policy import ABSTENTION_MESSAGE, abstention_message, evaluate_scope
 from app.models.llm_provider import LLMProvider
 from app.services.rag_service import RAGService
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
-
-ABSTENTION_MESSAGE = (
-    "O Trokim não possui evidências suficientes nas diretrizes oficiais "
-    "(Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta "
-    "com segurança. Para sua proteção financeira, recomendamos consultar "
-    "canais oficiais regulamentados."
-)
 
 
 NO_CALCULATION_RESULTS = "Nenhum resultado determinístico fornecido."
@@ -97,13 +91,14 @@ class GenerationService:
 
         # 1. Modo Grounded (Padrão de Produção do Trokim):
         if mode == "grounded":
-            if self.rag_service._outside_scope(clean_query):
+            outside_scope, reason = evaluate_scope(clean_query)
+            if outside_scope:
                 return GenerationResult(
                     query=clean_query,
                     answered=False,
                     status="abstained",
                     mode=mode,
-                    answer=ABSTENTION_MESSAGE,
+                    answer=abstention_message(reason),
                     model=provider_name,
                     evidences=[],
                 )

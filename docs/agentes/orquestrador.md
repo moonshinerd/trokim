@@ -26,7 +26,7 @@ consultas locais de estabelecimentos identificados em documentos confirmados. Es
 tem cálculo determinístico e validação independente, sem pesquisa institucional nem LLM;
 veja a [ADR 0026](../adr/0026-confirmacao-e-consulta-de-documentos.md).
 
-1. **Research Agent (Primeira Linha de Defesa):** Recupera evidências institucionais. Se `abstain_reason` for preenchido (fora de escopo ou sem evidência suficiente), o orquestrador encerra a execução com status `abstained` e devolve a mensagem fixa de abstenção imediatamente, sem acionar o LLM.
+1. **Research Agent (Primeira Linha de Defesa):** Aplica a política de escopo e recupera evidências institucionais. Se houver motivo de abstenção, o orquestrador encerra com `abstained` e a mensagem correspondente. A previsão de preço, a garantia de retorno e o rendimento sem premissas acionam o Research mesmo quando a pergunta inclui uma consulta pessoal.
 2. **Analysis Agent (Cálculo Determinístico):** É executado somente se a pergunta demandar números ou raciocínio orçamentário sobre extratos (`needs_analysis`). Caso contrário, o passo é marcado como `skipped`.
 3. **Communication Agent (Redação em pt-BR):** Elabora o rascunho de resposta (`draft_answer`) ancorando-se estritamente nas evidências numeradas e nos cálculos realizados.
 4. **Validation Agent (Guarda Defensivo):** Audita o rascunho. Caso encontre problemas com severidade `blocker` e ainda haja tentativas disponíveis (`max_revisions = 1`), o orquestrador reenvia o contexto para revisão do Communication Agent. Caso o bloqueio persista ou se esgotem as revisões, encerra com status `rejected` e uma mensagem fixa de segurança, sem inventar conteúdo.

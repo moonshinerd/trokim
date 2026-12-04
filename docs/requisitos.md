@@ -195,3 +195,13 @@ RF19 e RF20; GQ05, GQ07 e GQ09; [ADR 0023](adr/0023-contexto-do-usuario-no-chat.
 Na #97 (27/11/2026), a interface mobile ganhou os seletores de contexto (conta/dono e período),
 os cartões de cálculo com link para os lançamentos de origem, as perguntas sugeridas pelos dados
 importados e o estado vazio que direciona à importação; a avaliação ampliada da #98 está no [Histórico de resultados, seção 11](pesquisa/resultados.md#11-semana-5-motores-de-leitura-e-chat-com-os-dados-do-usuario).
+
+### Abstenção e paráfrase fundamentada no multiagente
+
+A [#105](https://github.com/moonshinerd/trokim/issues/105) liga RF18 e GQ10 à trilha que registra
+recusas explícitas de previsão de preço e de retorno garantido. RF19, GQ05 e GQ11 são verificados
+pelos testes do endpoint multiagente, que exercitam a correspondência da paráfrase com o trecho
+citado, o suporte numérico e a saída segura diante de dados ausentes. A
+[ADR 0016](adr/0016-arquitetura-multiagente.md) documenta a política de escopo e a verificação
+determinística. O [Histórico de resultados da #105](pesquisa/resultados.md#14-semana-6-abstencao-explicita-e-parafrase-verificada)
+descreve a repetição do benchmark e a revisão humana que complementam as métricas de RNF09.

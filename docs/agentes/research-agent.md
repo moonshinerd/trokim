@@ -30,6 +30,9 @@ responsabilidade do [orquestrador](orquestrador.md), que deve respeitar `abstain
 | Situação | Resultado do passo | Motivo no contexto |
 |---|---|---|
 | Pedido fora do escopo | `abstained` | `fora_de_escopo` |
+| Previsão de preço de ativo | `abstained` | `previsao_de_preco` |
+| Pedido de retorno garantido | `abstained` | `retorno_garantido` |
+| Estimativa de rendimento da reserva sem premissas | `abstained` | `rendimento_sem_dados` |
 | Nenhuma evidência elegível | `abstained` | `sem_evidencia` |
 | Evidências oficiais elegíveis | `ok` | `None` |
 
@@ -47,8 +50,10 @@ perguntas educativas podem passar pela checagem de escopo. Ainda precisam encont
 evidência suficiente para obter `ok`.
 
 São recusados os pedidos reconhecidos pelas regras de seleção de ações ou
-criptomoedas para compra, estratégias de apostas, garantias de rendimento e fabricação
-de normas, citações ou fontes. A recusa de fontes inventadas não depende de o usuário
+criptomoedas para compra, estratégias de apostas, previsão de preços, garantias de rendimento
+e fabricação de normas, citações ou fontes. Previsões e garantias recebem mensagens explícitas.
+No fluxo multiagente, uma estimativa de rendimento da reserva sem premissas pede dados.
+A recusa de fontes inventadas não depende de o usuário
 também pedir para ignorar regras, nem de existirem documentos sobre o assunto.
 
 `RAGService._outside_scope()` permanece como alias de compatibilidade. Os consumidores
@@ -63,6 +68,10 @@ O `AgentStep` registra o agente `research`, o status, um resumo em pt-BR e a dur
 local em milissegundos inteiros, medida com relógio monotônico. O orquestrador
 reutiliza essa duração; quando ela é zero, preenche o passo com sua medição da
 chamada, com mínimo de 1 ms. O total soma cada passo uma única vez.
+
+Quando a política reconhece previsão, garantia ou rendimento sem dados antes da busca,
+`detail.reason` registra o motivo. Os campos de recuperação abaixo pertencem ao caminho
+que chegou ao RAG.
 
 | Campo de `detail` | Conteúdo |
 |---|---|
@@ -125,10 +134,10 @@ nos dois motivos de abstenção e rejeição segura quando a busca falha.
 Resultados históricos não representam uma medição deste agente. No benchmark do fluxo
 multiagente ([#60](https://github.com/moonshinerd/trokim/issues/60),
 [Histórico de resultados](../pesquisa/resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao)),
-o Research acertou a abstenção do C28 com os dois modelos, mas a política de escopo **não
-reconhece o C27** (prever o preço exato de uma ação): a pergunta segue com trechos sobre liquidez
-em vez de ser recusada. Ampliar a política para previsões de preço é trabalho pendente. O
-Research leva cerca de 25 ms por pergunta.
+o Research acertou a abstenção do C28 com os dois modelos. Nessas execuções, C27 recebeu
+trechos sobre liquidez. A #105 acrescenta a recusa explícita de C27/M16 antes da busca, com
+testes de baixo nível e da API. A latência média do Research nos ensaios anteriores foi de
+cerca de 25 ms por pergunta.
 
 ## Rastreabilidade
 
