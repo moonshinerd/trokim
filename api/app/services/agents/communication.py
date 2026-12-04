@@ -163,6 +163,17 @@ class CommunicationAgent:
             return "Não recebi evidências, cálculos ou premissas suficientes para responder."
         return "\n".join(parts)
 
+    @classmethod
+    def degraded_draft(cls, ctx: AgentContext) -> str | None:
+        """Resposta extrativa para quando o modelo está fora do ar (ADR 0027).
+
+        Só usa trechos literais citados, resultados determinísticos e premissas já presentes
+        no contexto. Sem nenhum deles não há o que dizer e devolve ``None``.
+        """
+        if not (ctx.evidences or ctx.calculations or ctx.assumptions):
+            return None
+        return cls._safe_draft(ctx)
+
     @staticmethod
     def _numeric_values(text: str) -> set[str]:
         """Compara representações literais, preservando sinal, precisão e unidade."""

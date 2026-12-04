@@ -18,6 +18,7 @@ from app.domain.agents import (
 )
 from app.domain.models import Transaction
 from app.services.agents.base import Agent
+from app.services.agents.communication import CommunicationAgent
 from app.services.financial_chat_intent import financial_intent, requires_guidance
 from app.services.library_service import Library
 
@@ -32,6 +33,11 @@ REJECTION_MESSAGE = (
     "A resposta preliminar gerada pelo assistente não passou pelas regras de validação "
     "e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). "
     "Por segurança financeira, a resposta foi retida."
+)
+
+DEGRADED_NOTICE = (
+    "Modo sem modelo de linguagem: o assistente de redação está indisponível, então mostro "
+    "apenas os trechos das fontes oficiais e os cálculos, sem texto explicativo.\n\n"
 )
 
 ANALYSIS_KEYWORDS = (
@@ -108,6 +114,7 @@ class Orchestrator:
         steps: list[AgentStep],
         status: MultiAgentStatus,
         answer: str,
+        degraded: bool = False,
     ) -> MultiAgentResponse:
         return MultiAgentResponse(
             query=ctx.question,
@@ -119,6 +126,7 @@ class Orchestrator:
             validation_issues=ctx.issues,
             steps=steps,
             total_ms=sum(step.duration_ms for step in steps),
+            degraded=degraded,
         )
 
     async def _safe_run(self, agent: Agent, ctx: AgentContext) -> AgentStep:
@@ -235,11 +243,17 @@ class Orchestrator:
             )
 
         # 3. Communication & Validation Loop
+        degraded = False
         for revision in range(self.max_revisions + 1):
             comm_step = await self._safe_run(self.communication, ctx)
             steps.append(comm_step)
             if comm_step.status == StepStatus.FAILED:
-                return self._response(ctx, steps, MultiAgentStatus.REJECTED, REJECTION_MESSAGE)
+                # Modelo fora do ar: responde só com o que já foi recuperado e calculado.
+                fallback = CommunicationAgent.degraded_draft(ctx)
+                if fallback is None:
+                    return self._response(ctx, steps, MultiAgentStatus.REJECTED, REJECTION_MESSAGE)
+                ctx.draft_answer = fallback
+                degraded = True
 
             val_step = await self._safe_run(self.validation, ctx)
             steps.append(val_step)
@@ -252,7 +266,10 @@ class Orchestrator:
                 return self._response(ctx, steps, MultiAgentStatus.REJECTED, REJECTION_MESSAGE)
 
             # Validação aprovada (OK ou avisos informativos)
-            return self._response(ctx, steps, MultiAgentStatus.ANSWERED, ctx.draft_answer or "")
+            answer = ctx.draft_answer or ""
+            if degraded:
+                answer = DEGRADED_NOTICE + answer
+            return self._response(ctx, steps, MultiAgentStatus.ANSWERED, answer, degraded)
 
         # Se esgotar revisões com rejeição
         return self._response(ctx, steps, MultiAgentStatus.REJECTED, REJECTION_MESSAGE)
