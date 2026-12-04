@@ -25,7 +25,7 @@ graph TD
     end
 
     subgraph "Serviço Backend Local (Python / FastAPI)"
-        APIEntry["Routers v1<br/>(/transactions, /accounts, /statements, /installments,<br/>/transfers, /backup, /chat, /budgets, /health, /agents)"]
+        APIEntry["Routers v1<br/>(/transactions, /accounts, /statements, /installments,<br/>/transfers, /backup, /chat, /budgets, /health por componente, /agents)"]
         AgentAsk["POST /v1/agents/ask<br/>(MultiAgentResponse)"]
         
         Vision["Portas de leitura de imagem<br/>(OcrProvider: RapidOCR local;<br/>VisionProvider: LiteLLM, opcional)"]
@@ -336,6 +336,18 @@ sequenceDiagram
     Mobile-->>User: Exibe resposta com botão "Como cheguei a essa resposta"
 ```
 
+
+### 6.1. Modo degradado sem modelo de linguagem
+
+Se o provedor de linguagem falha (Ollama desligado, modelo não baixado ou prazo esgotado), o
+orquestrador não devolve erro: o **Communication Agent** monta uma resposta **extrativa** só com
+os trechos literais das fontes citadas, os cálculos determinísticos e as premissas, o Validation
+Agent a confere como qualquer outra e a resposta sai com `degraded: true` e o aviso de que a
+redação por modelo está fora. Uma resposta rejeitada pelo Validation não repete a chamada ao modelo.
+Sem nenhuma evidência, cálculo ou premissa, a API responde **503** com mensagem clara. O
+`GET /v1/health` informa o estado de cada componente (`api`, `database`, `vector_store`,
+`language_model`, `ocr` e `vision`), e o app usa isso no teste de conexão e no banner de aviso
+([ADR 0027](../adr/0027-cenarios-health-e-modo-degradado.md), RF33 e RF34).
 
 ## Leitura de documento (componente da #88)
 
