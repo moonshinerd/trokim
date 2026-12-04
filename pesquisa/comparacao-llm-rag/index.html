@@ -3300,6 +3300,7 @@ prompt exigia respeitar a ausência de dados (C29 e C30).</p>
   melhoria de qualidade de vida.</li>
 </ul>
 <h2 id="7-limitacoes">7. Limitações<a class="headerlink" href="#7-limitacoes" title="Permanent link">&para;</a></h2>
+<p>As limitações abaixo se referem à execução publicada em 13/11.</p>
 <ol>
 <li><strong>Amostra:</strong> 30 casos curados, de desenvolvimento, não um teste cego.</li>
 <li><strong>Modelo:</strong> só o de 1,5 B foi avaliado; modelos maiores podem aderir melhor aos prompts.</li>
@@ -3322,6 +3323,13 @@ prompt exigia respeitar a ausência de dados (C29 e C30).</p>
 </span></code></pre></div>
 <p>Cada execução fica em uma pasta própria, sem sobrescrever as anteriores; o passo a passo
 completo, com o <code>run.json</code>, está em <a href="../resultados/#6-como-registrar-uma-nova-execucao">Histórico de resultados</a>.</p>
+<p>Na série da Semana 7, falhas técnicas em casos que exigem recusa reduzem o F1 de abstenção.
+O campo <code>model_failures</code> registra os casos afetados, inclusive chamadas ao provedor que falham
+e respostas vazias das abordagens diretas. A inconsistência factual automática orienta
+a revisão humana. Quando uma abordagem não dá resposta em nenhum caso, a taxa de inconsistência
+fica sem valor, representado por um travessão no gráfico. Os critérios de repetição e de
+confirmação da alucinação estão na
+<a href="../resultados/#12-semana-7-avaliacao-final-consolidada">avaliação consolidada</a>.</p>
 <p>O benchmark usa a mesma camada de modelos do app (ADR 0009), então aceita qualquer modelo
 do LiteLLM por <code>--model</code>. Os resultados de outro modelo ou de outra execução <strong>não</strong> são
 equivalentes aos desta página.</p>

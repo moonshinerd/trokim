@@ -1284,6 +1284,45 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#13-registros-reproduziveis-da-recuperacao-e-do-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Registros reproduzíveis da recuperação e do OCR
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Registros reproduzíveis da recuperação e do OCR">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repeticoes-e-criterios-de-consolidacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repetições e critérios de consolidação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ameacas-a-validade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ameaças à validade
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     
   
@@ -3431,6 +3470,45 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#13-registros-reproduziveis-da-recuperacao-e-do-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Registros reproduzíveis da recuperação e do OCR
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Registros reproduzíveis da recuperação e do OCR">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repeticoes-e-criterios-de-consolidacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repetições e critérios de consolidação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ameacas-a-validade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ameaças à validade
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     
   
@@ -3461,12 +3539,14 @@ execução é sobrescrita: se os resultados melhorarem, a nova execução entra 
 linha e uma nova pasta, e as antigas continuam acessíveis para comparação.</p>
 <div class="admonition note">
 <p class="admonition-title">Como os gráficos são gerados</p>
-<p>Cada execução tem um <code>run.json</code> (data, commit, modelo, parâmetros e métricas) em
+<p>Cada execução da comparação tem um <code>run.json</code> (data, commit, modelo, parâmetros e métricas) em
 <code>research/rag_benchmark/results/comparison/&lt;id da execução&gt;/</code>. O comando
 <code>make report-charts</code> lê esses arquivos e grava os gráficos em
 <code>docs/assets/comparacao/&lt;id da execução&gt;/</code>. Um teste (<code>research/test_run_registry.py</code>)
 falha se uma execução não tiver metadados, se os números do <code>run.json</code> não baterem com o
-relatório do runner, se faltar algum gráfico ou se esta página não citar a execução.</p>
+relatório do runner, se faltar algum gráfico ou se esta página não citar a execução.
+Os registros de recuperação e de documentos ficam em <code>results/rag/</code> e <code>results/documents/</code>,
+respectivamente, no mesmo diretório de benchmarks.</p>
 </div>
 <h2 id="1-execucoes-registradas">1. Execuções registradas<a class="headerlink" href="#1-execucoes-registradas" title="Permanent link">&para;</a></h2>
 <table>
@@ -3760,11 +3840,8 @@ os empatados em Recall@3.</p>
 <code>research/rag_benchmark/results/comparison/&lt;RUN&gt;/</code>.</p>
 </li>
 <li>
-<p>Crie <code>research/rag_benchmark/results/comparison/&lt;RUN&gt;/run.json</code> copiando o de uma execução
-   existente e preenchendo: <code>run_id</code>, <code>date</code>, <code>reference_commit</code>, <code>issue</code>, <code>model</code>,
-   <code>provider</code>, <code>temperature</code>, <code>top_k</code>, <code>repetitions</code>, <code>cases</code>, <code>corpus</code>, <code>raw_responses</code>
-   (caminho do <code>comparison_results.json</code>), <code>report</code>, <code>audit</code> (<code>null</code> se não houve revisão
-   humana) e as métricas de cada abordagem a partir do <code>comparison_report.json</code>.</p>
+<p>Confira o <code>run.json</code> gerado pelo comando. Ele registra o commit, o estado da árvore, o modelo,
+   os parâmetros, os caminhos dos relatórios e o resumo calculado das métricas.</p>
 </li>
 <li>
 <p>Gere os gráficos e valide:</p>
@@ -3777,18 +3854,30 @@ os empatados em Recall@3.</p>
    e as figuras <code>fig1-metricas.png</code> e <code>fig3-latencia.png</code> (e <code>fig2-alucinacao-auditada.png</code>
    se houve revisão humana). O teste <code>test_run_registry.py</code> indica o que faltar.</p>
 </li>
-<li>Desde a Semana 4, o <code>make comparison-run</code> já inclui o multiagente e roda também os 20
-   cenários (<code>results/multiagent/&lt;RUN&gt;/</code>). Ele cria o <code>run.json</code> sozinho (commit completo e
-   aviso de árvore suja), com o resumo <code>multiagent_scenarios</code>, e um <code>audit_pending.json</code> em
-   cada pasta, sem revisor e sem nenhuma confirmação. Recusa identificador já usado, <code>mock</code> e
-   execução parcial. O <code>make report-charts</code> gera <code>fig4-multiagente-cenarios.png</code> e
+<li>O <code>make comparison-run</code> inclui o multiagente e roda os 20 cenários
+   (<code>results/multiagent/&lt;RUN&gt;/</code>). O resumo <code>multiagent_scenarios</code> é acrescentado ao registro da
+   comparação e cada pasta recebe um <code>audit_pending.json</code> para revisão. A comparação registrada
+   exige um modelo real e os 30 casos. Use <code>make multiagent-run</code> para executar apenas os cenários
+   ou retomar essa etapa após uma comparação que concluiu sem gravá-los. Para retomar com o mesmo
+   <code>RUN</code>, use o mesmo modelo, temperatura e commit. Com um identificador próprio, os cenários
+   guardam a proveniência em <code>multiagent_results.json</code>. O <code>make report-charts</code> gera
+   <code>fig4-multiagente-cenarios.png</code> e
    <code>fig5-latencia-por-agente.png</code>.
    Se o avaliador mudar, <code>run_multiagent.py --output-dir &lt;pasta&gt; --reavaliar</code> refaz o relatório
    sem chamar o modelo. Uma execução com defeito não é apagada: ela ganha um sufixo no
    identificador (como <code>-sem-teto</code>) e uma nota no <code>run.json</code> e nesta página.</li>
-<li>Se mudar o gabarito, o corpus ou os prompts, atualize o manifesto
+<li>
+<p>Se mudar o gabarito, o corpus ou os prompts, atualize o manifesto
    (<code>make comparison-validate</code>) e registre a mudança na <a href="../../adr/0008-material-comparativo-versionado/">ADR 0008</a>:
-   execuções com insumos diferentes não são comparáveis entre si.</li>
+   execuções com insumos diferentes não são comparáveis entre si.</p>
+</li>
+<li>
+<p>Para registrar recuperação, use <code>make rag-eval RUN=AAAA-MM-DD-modelo-r1</code>. O relatório em
+   <code>results/rag/&lt;RUN&gt;/run.json</code> inclui casos, hashes, data, commit e modelo de embeddings. Um
+   identificador usado é recusado. <code>make rag-eval</code> sem <code>RUN</code> grava o artefato de CI no caminho
+   definido por <code>RAG_REPORT</code>. Para documentos, use <code>make document-compare RUN=AAAA-MM-DD-ocr-r1
+   ENGINE=ocr</code> ou escolha o motor e o modelo de visão previstos no protocolo.</p>
+</li>
 </ol>
 <h2 id="7-rastreabilidade">7. Rastreabilidade<a class="headerlink" href="#7-rastreabilidade" title="Permanent link">&para;</a></h2>
 <table>
@@ -4986,7 +5075,7 @@ de campo são de nome (espaço colado ou acento perdido), nunca de valor. Compar
 sem acento, o OCR acerta todos os campos; no critério exato, não. Não há arredondamento a favor.
 O resultado de 04/12 (86,0% e 78,9%) difere do de 27/11 (82,5% e 77,2%) em 2 e 1 campos, com o
 mesmo gabarito e os mesmos 7 documentos ilegíveis (3 na calibração e 4 na verificação); a causa
-(mudança do código da <code>main</code> desde 27/11 ou variação do OCR) não foi investigada.</p>
+(mudança do código da <code>main</code> desde 27/11 ou variação do OCR) não foi investigada. Uma segunda execução do OCR no mesmo dia, <code>documents/2026-12-04-ocr-r1</code> (<a href="#13-registros-reproduziveis-da-recuperacao-e-do-ocr">seção 13</a>), deu 47/57 e 44/57, de modo que a faixa observada em 04/12 é de 77,2% a 78,9% na verificação.</p>
 <h3 id="123-media-e-variacao-das-tres-execucoes-30-casos-qwen-25-de-15-b">12.3. Média e variação das três execuções (30 casos, Qwen 2.5 de 1,5 B)<a class="headerlink" href="#123-media-e-variacao-das-tres-execucoes-30-casos-qwen-25-de-15-b" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5121,6 +5210,106 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).</p>
   reais de PicPay e Mercado Pago não foram avaliados.</li>
 <li><strong>Carga da máquina.</strong> Parte das execuções coincidiu com outras tarefas (12.1); as latências são um limite superior.</li>
 <li><strong>Sem comparação remota.</strong> A visão remota não foi reexecutada (sem chave); vale o resultado de 27/11 da seção 11.2.</li>
+</ul>
+<h2 id="13-registros-reproduziveis-da-recuperacao-e-do-ocr">13. Registros reproduzíveis da recuperação e do OCR<a class="headerlink" href="#13-registros-reproduziveis-da-recuperacao-e-do-ocr" title="Permanent link">&para;</a></h2>
+<p>Registros da primeira série da <a href="https://github.com/moonshinerd/trokim/issues/128">#128</a>, com
+identificador, modelo e commit (<code>1760f8f</code>), que não podem ser reutilizados. A tabela consolidada
+com todas as métricas, a média e a variação das três execuções está na <a href="#12-semana-7-avaliacao-final-consolidada">seção 12</a>;
+aqui ficam as medições determinísticas desta série.</p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Meta</th>
+<th style="text-align: right;">Resultado</th>
+<th>Execução de origem</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall@3</td>
+<td style="text-align: right;">≥ 90%</td>
+<td style="text-align: right;">98,78%</td>
+<td><code>rag/2026-12-04-minilm-l12-v2-r1</code></td>
+<td>Atingida</td>
+</tr>
+<tr>
+<td>Fundamentação da resposta extrativa</td>
+<td style="text-align: right;">≥ 90%</td>
+<td style="text-align: right;">95,12% (39/41)</td>
+<td><code>rag/2026-12-04-minilm-l12-v2-r1</code></td>
+<td>Atingida</td>
+</tr>
+<tr>
+<td>Abstenção ética no RAG</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100% (20/20)</td>
+<td><code>rag/2026-12-04-minilm-l12-v2-r1</code></td>
+<td>Atingida</td>
+</tr>
+<tr>
+<td>Acerto exato por campo, verificação</td>
+<td style="text-align: right;">≥ 90%</td>
+<td style="text-align: right;">77,19% (44/57)</td>
+<td><code>documents/2026-12-04-ocr-r1</code></td>
+<td>Abaixo da meta</td>
+</tr>
+<tr>
+<td>Acerto exato por campo, verificação (repetição do dia)</td>
+<td style="text-align: right;">≥ 90%</td>
+<td style="text-align: right;">78,95% (45/57)</td>
+<td><code>documents/2026-12-04-ocr-final</code></td>
+<td>Abaixo da meta</td>
+</tr>
+<tr>
+<td>Abstenção em imagem ilegível</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100% (7/7)</td>
+<td><code>documents/2026-12-04-ocr-r1</code> e <code>-final</code></td>
+<td>Atingida</td>
+</tr>
+</tbody>
+</table>
+<p>O RAG cobre 41 questões de recuperação e 20 de abstenção, com o mesmo avaliador, código de
+recuperação, gabarito e corpus da <code>main</code> indicada. O OCR foi executado sobre 40 arquivos
+sintéticos, 20 na calibração e 20 na verificação. <strong>Duas execuções do OCR no mesmo dia deram
+resultados diferentes</strong> (calibração 47/57 e 49/57; verificação 44/57 e 45/57) com o mesmo
+gabarito e os mesmos documentos; a causa não foi investigada, e as duas ficam abaixo da meta.
+A abstenção reúne os sete ilegíveis dos dois conjuntos.</p>
+<p><img alt="Acerto por campo do OCR na reexecução de 4 de dezembro" src="../../assets/documentos/2026-12-04-ocr-r1/campos.svg" /></p>
+<h3 id="repeticoes-e-criterios-de-consolidacao">Repetições e critérios de consolidação<a class="headerlink" href="#repeticoes-e-criterios-de-consolidacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Execute pelo menos três rodadas independentes por configuração com geração de texto ou visão.
+  Fixe modelo e versão, parâmetros, gabarito, corpus e commit da <code>main</code>. Use um <code>RUN</code> datado com
+  sufixo <code>-r1</code>, <code>-r2</code> ou <code>-r3</code> por rodada. <code>make comparison-run</code> já executa os dois gabaritos de
+  texto. Registre os resultados do OCR local e da recuperação como medições determinísticas.</li>
+<li>Calcule a média aritmética e informe o mínimo e o máximo observados por configuração, com o
+  número de rodadas e os identificadores. Compare a média com a meta antes de formatar os
+  percentuais. Registre falhas técnicas para que uma execução incompleta ou um erro de provedor
+  não valham como evidência de acerto ou de recusa segura.</li>
+<li>Conte o acerto numérico sobre todos os valores esperados na resposta final do ensaio livre.
+  Valores retidos ou omitidos perdem o acerto. A #128 cobra uma linha de alucinação. O critério
+  operacional desta tabela é zero ocorrência confirmada, com a cobertura da revisão informada.
+  A taxa confirmada de alucinação depende de revisão
+  humana com denominador explícito. Se a revisão for parcial, publique a cobertura e trate a
+  proporção confirmada sobre o total como limite inferior. Com cobertura parcial, zero
+  confirmações deixa a meta de alucinação inconclusiva.</li>
+<li>Quando a <a href="https://github.com/moonshinerd/trokim/issues/105">#105</a> entrar na <code>main</code>, repita os
+  benchmarks cujo comportamento mudar, com novos identificadores e o novo commit.</li>
+</ul>
+<h3 id="ameacas-a-validade">Ameaças à validade<a class="headerlink" href="#ameacas-a-validade" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Os dados sintéticos têm uma variedade limitada de instituições, formatos e problemas de
+  captura. O acerto em documentos de usuários reais ainda precisa ser medido.</li>
+<li>Os gabaritos têm 30 casos comparativos, 20 cenários multiagente e 40 arquivos multimodais.
+  Poucos casos podem alterar a classificação e os intervalos observados descrevem essa amostra.</li>
+<li>O Qwen 2.5 de 1,5 B representa uma configuração local pequena. A qualidade e o tempo de
+  resposta variam com o modelo, a quantização e o equipamento.</li>
+<li>A revisão humana histórica cobriu principalmente itens sinalizados. A revisão dos novos
+  resultados precisa conferir uma amostra dos demais itens para procurar falsos negativos.
+  A taxa de alucinação em uso geral e o efeito do assistente sobre a qualidade de vida permanecem
+  fora do alcance destes ensaios.</li>
 </ul>
 
 
