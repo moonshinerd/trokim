@@ -226,7 +226,7 @@ class _PrivacyBanner extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Aceita OFX, faturas em PDF e CSV (C6). O arquivo é lido pela API na sua máquina '
-                    'e os lançamentos ficam na memória dela até ser reiniciada.',
+                    'e os lançamentos ficam cifrados neste aparelho.',
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.4,

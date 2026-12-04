@@ -337,6 +337,14 @@ sequenceDiagram
 ```
 
 
+### 6.0. Cenários orçamentários (`POST /v1/scenarios/compare`)
+
+O `ScenarioService` calcula, em `Decimal` e sem modelo de linguagem, a média dos últimos N meses
+completos (2 a 12, padrão 3; o mês parcial atual fica de fora), aplica o corte por categoria e
+devolve renda, despesas e sobra de cada lado, o acumulado em 6 e 12 meses e os meses até a meta
+de reserva. Com menos de 2 meses completos, devolve `insufficient_history` e nenhum número
+([ADR 0027](../adr/0027-cenarios-health-e-modo-degradado.md), RF08).
+
 ### 6.1. Modo degradado sem modelo de linguagem
 
 Se o provedor de linguagem falha (Ollama desligado, modelo não baixado ou prazo esgotado), o
