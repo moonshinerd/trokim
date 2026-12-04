@@ -1410,6 +1410,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Fluxo Multiagente (POST &#x2f;v1&#x2f;agents&#x2f;ask)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-modo-degradado-sem-modelo-de-linguagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1. Modo degradado sem modelo de linguagem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2808,6 +2825,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Fluxo Multiagente (POST &#x2f;v1&#x2f;agents&#x2f;ask)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-modo-degradado-sem-modelo-de-linguagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1. Modo degradado sem modelo de linguagem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2864,7 +2898,7 @@
     end
 
     subgraph "Serviço Backend Local (Python / FastAPI)"
-        APIEntry["Routers v1&lt;br/&gt;(/transactions, /accounts, /statements, /installments,&lt;br/&gt;/transfers, /backup, /chat, /budgets, /health, /agents)"]
+        APIEntry["Routers v1&lt;br/&gt;(/transactions, /accounts, /statements, /installments,&lt;br/&gt;/transfers, /backup, /chat, /budgets, /health por componente, /agents)"]
         AgentAsk["POST /v1/agents/ask&lt;br/&gt;(MultiAgentResponse)"]
 
         Vision["Portas de leitura de imagem&lt;br/&gt;(OcrProvider: RapidOCR local;&lt;br/&gt;VisionProvider: LiteLLM, opcional)"]
@@ -3145,6 +3179,16 @@ documentos. Apenas resultados agregados chegam ao modelo, conforme a
     Orch--&gt;&gt;API: MultiAgentResponse (status: answered, answer, steps, durações)
     API--&gt;&gt;Mobile: Resposta auditada com trilha dos agentes
     Mobile--&gt;&gt;User: Exibe resposta com botão "Como cheguei a essa resposta"</code></pre>
+<h3 id="61-modo-degradado-sem-modelo-de-linguagem">6.1. Modo degradado sem modelo de linguagem<a class="headerlink" href="#61-modo-degradado-sem-modelo-de-linguagem" title="Permanent link">&para;</a></h3>
+<p>Se o provedor de linguagem falha (Ollama desligado, modelo não baixado ou prazo esgotado), o
+orquestrador não devolve erro: o <strong>Communication Agent</strong> monta uma resposta <strong>extrativa</strong> só com
+os trechos literais das fontes citadas, os cálculos determinísticos e as premissas, o Validation
+Agent a confere como qualquer outra e a resposta sai com <code>degraded: true</code> e o aviso de que a
+redação por modelo está fora. Uma resposta rejeitada pelo Validation não repete a chamada ao modelo.
+Sem nenhuma evidência, cálculo ou premissa, a API responde <strong>503</strong> com mensagem clara. O
+<code>GET /v1/health</code> informa o estado de cada componente (<code>api</code>, <code>database</code>, <code>vector_store</code>,
+<code>language_model</code>, <code>ocr</code> e <code>vision</code>), e o app usa isso no teste de conexão e no banner de aviso
+(<a href="../../adr/0027-cenarios-health-e-modo-degradado/">ADR 0027</a>, RF33 e RF34).</p>
 <h2 id="leitura-de-documento-componente-da-88">Leitura de documento (componente da #88)<a class="headerlink" href="#leitura-de-documento-componente-da-88" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
     D["Arquivo em memória"] --&gt; T{"Texto útil?"}
