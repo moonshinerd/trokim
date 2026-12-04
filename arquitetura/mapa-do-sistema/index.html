@@ -1456,6 +1456,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#60-cenarios-orcamentarios-post-v1scenarioscompare" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.0. Cenários orçamentários (<code>POST /v1/scenarios/compare</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#61-modo-degradado-sem-modelo-de-linguagem" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2871,6 +2882,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#60-cenarios-orcamentarios-post-v1scenarioscompare" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.0. Cenários orçamentários (<code>POST /v1/scenarios/compare</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#61-modo-degradado-sem-modelo-de-linguagem" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3221,6 +3243,12 @@ documentos. Apenas resultados agregados chegam ao modelo, conforme a
     Orch--&gt;&gt;API: MultiAgentResponse (status: answered, answer, steps, durações)
     API--&gt;&gt;Mobile: Resposta auditada com trilha dos agentes
     Mobile--&gt;&gt;User: Exibe resposta com botão "Como cheguei a essa resposta"</code></pre>
+<h3 id="60-cenarios-orcamentarios-post-v1scenarioscompare">6.0. Cenários orçamentários (<code>POST /v1/scenarios/compare</code>)<a class="headerlink" href="#60-cenarios-orcamentarios-post-v1scenarioscompare" title="Permanent link">&para;</a></h3>
+<p>O <code>ScenarioService</code> calcula, em <code>Decimal</code> e sem modelo de linguagem, a média dos últimos N meses
+completos (2 a 12, padrão 3; o mês parcial atual fica de fora), aplica o corte por categoria e
+devolve renda, despesas e sobra de cada lado, o acumulado em 6 e 12 meses e os meses até a meta
+de reserva. Com menos de 2 meses completos, devolve <code>insufficient_history</code> e nenhum número
+(<a href="../../adr/0027-cenarios-health-e-modo-degradado/">ADR 0027</a>, RF08).</p>
 <h3 id="61-modo-degradado-sem-modelo-de-linguagem">6.1. Modo degradado sem modelo de linguagem<a class="headerlink" href="#61-modo-degradado-sem-modelo-de-linguagem" title="Permanent link">&para;</a></h3>
 <p>Se o provedor de linguagem falha (Ollama desligado, modelo não baixado ou prazo esgotado), o
 orquestrador não devolve erro: o <strong>Communication Agent</strong> monta uma resposta <strong>extrativa</strong> só com

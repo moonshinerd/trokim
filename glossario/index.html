@@ -1856,6 +1856,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#semanas-6-e-7-persistencia-cenarios-e-uso-sem-publicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Semanas 6 e 7: persistência, cenários e uso sem publicação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     
   
@@ -2794,6 +2805,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#semanas-6-e-7-persistencia-cenarios-e-uso-sem-publicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Semanas 6 e 7: persistência, cenários e uso sem publicação
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     
   
@@ -2871,6 +2893,16 @@
 <li><strong>Origem do lançamento:</strong> De onde veio o lançamento: <code>import</code> (extrato OFX ou PDF), <code>document</code> (lido de foto ou PDF e confirmado) ou <code>manual</code> (digitado pelo usuário na tela de documento).</li>
 <li><strong>Conciliação com o extrato:</strong> Ao importar um extrato, o comprovante já confirmado do mesmo Pix (mesmo tipo, data, valor e favorecido) é marcado como duplicado, para o gasto não contar duas vezes.</li>
 <li><strong>Abstenção de leitura:</strong> Documento ilegível devolvido sem campos, com o pedido de nova foto, em vez de um palpite.</li>
+</ul>
+<h2 id="semanas-6-e-7-persistencia-cenarios-e-uso-sem-publicacao">Semanas 6 e 7: persistência, cenários e uso sem publicação<a class="headerlink" href="#semanas-6-e-7-persistencia-cenarios-e-uso-sem-publicacao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Biblioteca cifrada no aparelho:</strong> Retrato dos lançamentos, contas e regras guardado no aparelho com AES-256-GCM (chave no armazenamento seguro do sistema). A API só o mantém em memória e o recebe ao abrir o app (<a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">ADR 0025</a>).</li>
+<li><strong>Backup <code>.trokim</code>:</strong> Arquivo cifrado por senha para levar os dados a outro aparelho. A senha não é guardada; restaurar duas vezes não duplica lançamentos (<a href="../adr/0024-persistencia-local-e-backup-criptografado/">ADR 0024</a>).</li>
+<li><strong>Cenário:</strong> Comparação entre a média dos últimos meses completos e um corte por categoria, com meta de reserva opcional. É estimativa pela média, sem prever preço nem rendimento (<a href="../adr/0027-cenarios-health-e-modo-degradado/">ADR 0027</a>).</li>
+<li><strong>Modo degradado:</strong> Resposta do chat quando o modelo de linguagem está fora do ar: só trechos literais das fontes, cálculos e premissas, com aviso e <code>degraded: true</code>. Sem nenhum desses, a API responde 503.</li>
+<li><strong><code>/health</code> por componente:</strong> Estado de <code>api</code>, <code>database</code>, <code>vector_store</code>, <code>language_model</code>, <code>ocr</code> e <code>vision</code>, usado pelo teste de conexão e pelo banner do app.</li>
+<li><strong>Modo demonstração:</strong> Sessão em Ajustes com três meses fictícios, isolada da biblioteca pessoal (<a href="../adr/0028-biblioteca-de-demonstracao-isolada/">ADR 0028</a>).</li>
+<li><strong>Primeira abertura:</strong> Três telas de boas-vindas, puláveis, exibidas uma vez por instalação (RF33).</li>
 </ul>
 
 
