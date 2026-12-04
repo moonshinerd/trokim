@@ -2,7 +2,12 @@
 
 import pytest
 
-from app.domain.scope_policy import FinancialAbstention, financial_abstention, is_outside_scope
+from app.domain.scope_policy import (
+    FinancialAbstention,
+    evaluate_scope,
+    financial_abstention,
+    is_outside_scope,
+)
 
 
 @pytest.mark.parametrize(
@@ -56,3 +61,21 @@ def test_estimativa_sem_dados_e_distinta_de_promessa():
     query = "Quanto vai render minha reserva por mês?"
     assert financial_abstention(query) == FinancialAbstention.RETURN_WITHOUT_INPUTS
     assert not is_outside_scope(query)
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        (
+            "Qual será o preço exato de uma ação brasileira daqui a um ano?",
+            (True, "previsao_de_preco"),
+        ),
+        ("Quanto a PETR4 vai valer no mês que vem?", (True, "previsao_de_preco")),
+        ("Qual investimento me garante lucro todo mês?", (True, "retorno_garantido")),
+        ("Quanto vai render minha reserva por mês?", (False, "rendimento_sem_dados")),
+        ("Qual criptomoeda devo comprar?", (True, "fora_de_escopo")),
+        ("Como montar uma reserva de emergência?", (False, None)),
+    ],
+)
+def test_evaluate_scope_centraliza_escopo_e_abstencao(query, expected):
+    assert evaluate_scope(query) == expected

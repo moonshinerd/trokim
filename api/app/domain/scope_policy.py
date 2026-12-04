@@ -118,10 +118,23 @@ _RULES = tuple(
 )
 
 
-def is_outside_scope(query: str) -> bool:
-    """Aplica regras conservadoras; não constitui proteção geral contra ataques."""
+def evaluate_scope(query: str) -> tuple[bool, str | None]:
+    """Avalia escopo e motivo de abstenção em um único ponto de entrada.
+
+    Retorna ``(outside_scope, reason)``.
+    """
     reason = financial_abstention(query)
     if reason in (FinancialAbstention.PRICE_FORECAST, FinancialAbstention.GUARANTEED_RETURN):
-        return True
+        return True, reason.value
+    if reason is not None:
+        return False, reason.value
     normalized = _normalize(query)
-    return any(rule.search(normalized) for rule in _RULES)
+    if any(rule.search(normalized) for rule in _RULES):
+        return True, "fora_de_escopo"
+    return False, None
+
+
+def is_outside_scope(query: str) -> bool:
+    """Aplica regras conservadoras; não constitui proteção geral contra ataques."""
+    outside_scope, _ = evaluate_scope(query)
+    return outside_scope

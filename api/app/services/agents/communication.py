@@ -69,21 +69,20 @@ class CommunicationAgent:
 
     @staticmethod
     def _format_evidences(
-        evidences: Sequence[EvidenceChunk], *, allow_paraphrase: bool = False
+        evidences: Sequence[EvidenceChunk], *, allow_paraphrase: bool = True
     ) -> str:
+        del allow_paraphrase
         if not evidences:
             return "Nenhuma evidência documental necessária ou recuperada."
         lines = []
         for idx, ev in enumerate(evidences, 1):
             source_url = ev.source_url or "URL não fornecida"
-            forms = evidence_forms(ev, idx, allow_paraphrase=allow_paraphrase)
-            quoted_content = " ".join(line for line, form in forms.items() if form == "literal")
-            alternatives = " ".join(line for line, form in forms.items() if form == "paraphrase")
+            forms = evidence_forms(ev, idx)
+            quoted_content = " ".join(forms)
             lines.append(
                 f"[{idx}] Órgão/Fonte: {ev.source_name} | Documento: {ev.document_title} | "
                 f"Seção: {ev.section} | Link oficial: {source_url}\n"
                 f"Conteúdo: {quoted_content}"
-                + (f"\nReformulações disponíveis: {alternatives}" if alternatives else "")
             )
         return "\n\n".join(lines)
 
@@ -95,12 +94,7 @@ class CommunicationAgent:
 
     @classmethod
     def _draft_form(cls, draft: str, ctx: AgentContext) -> DraftForm | None:
-        if ctx.financial:
-            safe_draft = cls._safe_draft(ctx)
-            return "literal" if draft.split() == safe_draft.split() else None
-        if ctx.assumptions:
-            return None
-        return grounded_draft_form(draft, ctx.evidences, ctx.calculations)
+        return grounded_draft_form(draft, ctx.evidences, ctx.calculations, ctx.assumptions)
 
     @classmethod
     def _safe_draft(cls, ctx: AgentContext) -> str:
@@ -169,9 +163,7 @@ class CommunicationAgent:
         t0 = time.perf_counter()
 
         prompt = self.template.format(
-            evidences=self._format_evidences(
-                ctx.evidences, allow_paraphrase=not (ctx.financial or ctx.assumptions)
-            ),
+            evidences=self._format_evidences(ctx.evidences),
             calculations=self._format_calculations(ctx.calculations),
             assumptions=self._format_assumptions(ctx.assumptions),
             revision_notes=self._format_revision_notes(ctx.issues, ctx.attempt),
@@ -206,18 +198,28 @@ class CommunicationAgent:
 
         duration = max(1, int(round((time.perf_counter() - t0) * 1000)))
         generated_answer = response.content.strip()
-        ctx.draft_form = self._draft_form(generated_answer, ctx)
-        answer_supported = ctx.draft_form is not None
+        financial_issues = (
+            check_financial_numbers(generated_answer, ctx.calculations, ctx.assumptions)
+            if ctx.financial
+            else []
+        )
+        has_financial_blocker = any(
+            issue.severity == IssueSeverity.BLOCKER for issue in financial_issues
+        )
+        has_unsupported_edu_numbers = not ctx.financial and self._has_unsupported_numbers(
+            generated_answer, ctx
+        )
+        draft_form = self._draft_form(generated_answer, ctx)
+        answer_supported = (
+            draft_form is not None and not has_financial_blocker and not has_unsupported_edu_numbers
+        )
+        ctx.draft_form = draft_form if answer_supported else None
         ctx.draft_answer = generated_answer if answer_supported else self._safe_draft(ctx)
         replaced_codes = {DRAFT_NOT_GROUNDED_CODE}
         if ctx.financial:
             replaced_codes.add("NUMBER_NOT_SUPPORTED")
         ctx.issues = [issue for issue in ctx.issues if issue.code not in replaced_codes]
-        if (
-            not ctx.financial
-            and not answer_supported
-            and self._has_unsupported_numbers(generated_answer, ctx)
-        ):
+        if not ctx.financial and not answer_supported and has_unsupported_edu_numbers:
             ctx.issues.append(
                 ValidationIssue(
                     code=DRAFT_NOT_GROUNDED_CODE,
@@ -229,9 +231,7 @@ class CommunicationAgent:
                 )
             )
         if ctx.financial:
-            ctx.issues.extend(
-                check_financial_numbers(generated_answer, ctx.calculations, ctx.assumptions)
-            )
+            ctx.issues.extend(financial_issues)
         ctx.model = response.model
         ctx.attempt += 1
 

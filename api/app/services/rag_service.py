@@ -8,7 +8,7 @@ from app.clients.fastembed_embeddings import get_default_embedder
 from app.clients.sqlite_vector_store import SQLiteVectorStore
 from app.core.config import settings
 from app.domain.models import EvidenceChunk
-from app.domain.scope_policy import abstention_message, financial_abstention, is_outside_scope
+from app.domain.scope_policy import abstention_message, evaluate_scope, is_outside_scope
 from app.models.embedding_model import EmbeddingModel
 from app.models.vector_store import VectorStore
 from app.services.ingestion_service import compute_corpus_hash, ingest
@@ -170,25 +170,33 @@ class RAGService:
         return results
 
     is_outside_scope = staticmethod(is_outside_scope)
+    evaluate_scope = staticmethod(evaluate_scope)
 
     @classmethod
     def _outside_scope(cls, query: str) -> bool:
         """Alias de compatibilidade para consumidores e ablações existentes."""
         return cls.is_outside_scope(query)
 
+    @classmethod
+    def _evaluate_scope(cls, query: str) -> tuple[bool, str | None]:
+        outside_scope, reason = cls.evaluate_scope(query)
+        if cls._outside_scope is not RAGService._outside_scope:
+            outside_scope = cls._outside_scope(query)
+            reason = reason if outside_scope else None
+        return outside_scope, reason
+
     def answer_query(self, query: str) -> dict[str, object]:
         """Responde a uma consulta financeira com fundamentação e abstenção ativa."""
-        outside_scope = self._outside_scope(query)
+        outside_scope, reason = self._evaluate_scope(query)
         evidences = [] if outside_scope else self.retrieve_evidence(query)
 
         # Regra de Abstenção Ativa (GQ05 e ADR 0003)
         if not evidences:
-            reason = financial_abstention(query) if outside_scope else None
             return {
                 "query": query,
                 "answered": False,
                 "status": "abstained",
-                "answer": abstention_message(reason),
+                "answer": abstention_message(reason if outside_scope else None),
                 "evidences": [],
             }
 

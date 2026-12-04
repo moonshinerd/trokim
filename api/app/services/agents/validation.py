@@ -655,9 +655,8 @@ class ValidationAgent:
         # 3. Integridade e pertinência de citações
         issues.extend(check_citations(draft, ctx.evidences))
         if ctx.draft_form == "paraphrase" and (
-            ctx.financial
-            or ctx.assumptions
-            or grounded_draft_form(draft, ctx.evidences, ctx.calculations) != "paraphrase"
+            grounded_draft_form(draft, ctx.evidences, ctx.calculations, ctx.assumptions)
+            != "paraphrase"
         ):
             issues.append(
                 ValidationIssue(

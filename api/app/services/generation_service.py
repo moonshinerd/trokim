@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from app.clients.llm_factory import get_llm_provider
 from app.domain.models import EvidenceChunk
-from app.domain.scope_policy import ABSTENTION_MESSAGE, abstention_message, financial_abstention
+from app.domain.scope_policy import ABSTENTION_MESSAGE, abstention_message, evaluate_scope
 from app.models.llm_provider import LLMProvider
 from app.services.rag_service import RAGService
 
@@ -91,13 +91,14 @@ class GenerationService:
 
         # 1. Modo Grounded (Padrão de Produção do Trokim):
         if mode == "grounded":
-            if self.rag_service._outside_scope(clean_query):
+            outside_scope, reason = evaluate_scope(clean_query)
+            if outside_scope:
                 return GenerationResult(
                     query=clean_query,
                     answered=False,
                     status="abstained",
                     mode=mode,
-                    answer=abstention_message(financial_abstention(clean_query)),
+                    answer=abstention_message(reason),
                     model=provider_name,
                     evidences=[],
                 )

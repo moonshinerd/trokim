@@ -261,16 +261,16 @@ def test_m18_saldo_sem_extrato_pede_dados_sem_modelo(test_setup):
             "paraphrase",
         ),
         (
+            "Um título de renda fixa com resgate diário ainda pode ter variação de preço. [1]",
+            True,
+            "paraphrase",
+        ),
+        (
             "Mesmo com resgate diário, o preço de um título de renda fixa pode oscilar. [2]",
             False,
             None,
         ),
-        ("Com resgate diário, o preço de um título de renda fixa fica estável. [1]", False, None),
-        (
-            "Mesmo com resgate diário, o preço de um título de renda fixa sempre oscila. [1]",
-            False,
-            None,
-        ),
+        ("Um título de renda fixa com resgate diário pode variar de preço.", False, None),
     ],
 )
 def test_parafrase_citada_na_resposta_final(test_setup, monkeypatch, draft, expected, form):
@@ -290,12 +290,12 @@ def test_parafrase_citada_na_resposta_final(test_setup, monkeypatch, draft, expe
         for i, text in enumerate(passages, 1)
     ]
 
-    async def redação(prompt, **_):
-        assert "Reformulações disponíveis" in prompt
+    async def redacao(prompt, **_):
+        assert "paráfrase" in prompt.lower()
         return LLMResponse(content=draft, model="mock")
 
     monkeypatch.setattr(rag, "retrieve_evidence", lambda _: evidence)
-    monkeypatch.setattr(provider, "generate", redação)
+    monkeypatch.setattr(provider, "generate", redacao)
     data = client.post(
         "/v1/agents/ask", json={"message": "Como funciona a liquidez na renda fixa?"}
     ).json()
@@ -303,6 +303,94 @@ def test_parafrase_citada_na_resposta_final(test_setup, monkeypatch, draft, expe
     assert (data["answer"] == draft) is expected
     assert data["steps"][-2]["detail"]["draft_form"] == form
     assert data["steps"][-1]["status"] == "ok"
+
+
+def test_parafrase_com_numero_inventado_e_rejeitada(test_setup, monkeypatch):
+    client, rag, provider = test_setup
+    evidence = [
+        EvidenceChunk(
+            id="1",
+            source_name="CVM",
+            document_title="Fonte de teste",
+            section="Renda fixa",
+            content=(
+                "Resgate diário não garante ausência de oscilação no preço de um título "
+                "de renda fixa."
+            ),
+        )
+    ]
+
+    async def redacao(*_, **__):
+        return LLMResponse(
+            content="Mesmo com resgate diário, o preço do título pode oscilar 15% ao mês. [1]",
+            model="mock",
+        )
+
+    monkeypatch.setattr(rag, "retrieve_evidence", lambda _: evidence)
+    monkeypatch.setattr(provider, "generate", redacao)
+    data = client.post(
+        "/v1/agents/ask", json={"message": "Como funciona a liquidez na renda fixa?"}
+    ).json()
+    assert data["status"] == MultiAgentStatus.REJECTED
+
+
+def test_parafrase_em_fluxo_financeiro_com_premissas_e_bloqueio_de_numero_e_escopo(
+    financial_session, monkeypatch
+):
+    client, _, provider, _ = financial_session
+    valid_draft = (
+        "Seus gastos em alimentação somaram R$ 350,25 no período analisado "
+        "[Fonte auditável: CalculationService.top_categories]."
+    )
+
+    async def redacao_valida(*_, **__):
+        return LLMResponse(content=valid_draft, model="mock")
+
+    monkeypatch.setattr(provider, "generate", redacao_valida)
+    resp = client.post(
+        "/v1/agents/ask",
+        json={"message": "Quanto gastei em alimentação em novembro de 2026?"},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["status"] == "answered"
+    assert data["answer"] == valid_draft
+    assert data["steps"][-2]["detail"]["draft_form"] == "paraphrase"
+    assert data["steps"][-1]["status"] == "ok"
+
+    async def redacao_numero_inventado(*_, **__):
+        return LLMResponse(
+            content=(
+                "Seus gastos em alimentação somaram R$ 999,99 no período analisado "
+                "[Fonte auditável: CalculationService.top_categories]."
+            ),
+            model="mock",
+        )
+
+    monkeypatch.setattr(provider, "generate", redacao_numero_inventado)
+    resp_inv = client.post(
+        "/v1/agents/ask",
+        json={"message": "Quanto gastei em alimentação em novembro de 2026?"},
+    )
+    assert resp_inv.status_code == 200
+    assert resp_inv.json()["status"] == MultiAgentStatus.REJECTED
+
+    async def redacao_fora_escopo(*_, **__):
+        return LLMResponse(
+            content=(
+                "Seus gastos em alimentação somaram R$ 350,25 e recomendo rendimento garantido "
+                "[Fonte auditável: CalculationService.top_categories]."
+            ),
+            model="mock",
+        )
+
+    monkeypatch.setattr(provider, "generate", redacao_fora_escopo)
+    resp_scope = client.post(
+        "/v1/agents/ask",
+        json={"message": "Quanto gastei em alimentação em novembro de 2026?"},
+    )
+    assert resp_scope.status_code == 200
+    assert resp_scope.json()["status"] == MultiAgentStatus.REJECTED
 
 
 def test_rejeicao_segura_quando_mock_inventa_numero(test_setup, tmp_path):

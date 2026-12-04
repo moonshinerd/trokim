@@ -18,7 +18,7 @@ from app.domain.agents import (
 )
 from app.domain.models import Transaction
 from app.domain.scope_policy import ABSTENTION_MESSAGE as ABSTENTION_MESSAGE
-from app.domain.scope_policy import abstention_message, financial_abstention
+from app.domain.scope_policy import FinancialAbstention, abstention_message, evaluate_scope
 from app.services.agents.base import Agent
 from app.services.financial_chat_intent import financial_intent, requires_guidance
 from app.services.library_service import Library
@@ -140,8 +140,11 @@ class Orchestrator:
         library: Library | None = None,
         filters: FinancialFilters | None = None,
         reference_date: date | None = None,
+        scope_result: tuple[bool, str | None] | None = None,
     ) -> MultiAgentResponse:
         steps: list[AgentStep] = []
+        _, abstain_reason = scope_result if scope_result is not None else evaluate_scope(question)
+        financial_reason = abstain_reason if abstain_reason in tuple(FinancialAbstention) else None
         # O contrato anterior recebe apenas lançamentos (também usado pelo benchmark).
         # Contas, faturas e filtros exigem a biblioteca explícita da RF30.
         intent = financial_intent(question) if library is not None else None
@@ -164,7 +167,17 @@ class Orchestrator:
         )
 
         # 1. Research Agent
-        if intent and not (requires_guidance(question) or financial_abstention(question)):
+        if financial_reason:
+            ctx.evidences = []
+            ctx.abstain_reason = financial_reason
+            research_step = AgentStep(
+                agent=AgentName.RESEARCH,
+                status=StepStatus.ABSTAINED,
+                summary="A política de escopo identificou um pedido de abstenção.",
+                duration_ms=0,
+                detail={"reason": financial_reason},
+            )
+        elif intent and not requires_guidance(question):
             research_step = AgentStep(
                 agent=AgentName.RESEARCH,
                 status=StepStatus.SKIPPED,
