@@ -15,7 +15,7 @@ help:
 	@echo "  make docs-build          - Compila a documentação estrita (--strict)"
 	@echo "  make api-run             - Inicia o servidor backend FastAPI (:8000)"
 	@echo "  make mobile-run          - Inicia o aplicativo Flutter no emulador/dispositivo Android"
-	@echo "  make rag-eval            - Executa benchmark e avaliação da base RAG (Semana 2)"
+	@echo "  make rag-eval [RUN=<id>] - Avalia a base RAG e, com RUN, preserva a execução no histórico"
 	@echo "  make ingest              - Ingere a base de conhecimento no banco vetorial local"
 	@echo "  make synthetic-data      - Gera extratos OFX e faturas sintéticas para testes LGPD"
 	@echo "  make document-images     - Recria os 40 documentos e o manifesto multimodal (#90)"
@@ -92,7 +92,11 @@ down:
 	docker compose -f deploy/docker-compose.yml down
 
 rag-eval:
+ifneq ($(strip $(RUN)),)
+	cd api && uv run python ../research/rag_benchmark/run_rag.py --run-id "$(RUN)"
+else
 	cd api && uv run python ../research/rag_benchmark/eval_rag.py --output "$(abspath $(RAG_REPORT))"
+endif
 
 ingest:
 	cd api && uv run python -m app.services.ingestion_service
