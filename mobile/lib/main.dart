@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'core/network/api_client.dart';
+import 'core/network/connection_monitor.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/sharing/shared_file_listener.dart';
 import 'core/sharing/shared_file_receiver.dart';
@@ -10,12 +11,14 @@ import 'core/storage/local_library_store.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_motion.dart';
 import 'core/widgets/coin.dart';
+import 'core/widgets/connection_banner.dart';
 import 'core/widgets/mascot.dart';
 import 'features/budget_scenarios/presentation/scenarios_screen.dart';
 import 'features/chat_assistant/presentation/chat_screen.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
 import 'features/finance/data/finance_repository.dart';
 import 'features/finance/presentation/finance_controller.dart';
+import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'features/settings/presentation/settings_screen.dart';
 import 'features/transactions/presentation/transactions_screen.dart';
 
@@ -41,6 +44,7 @@ Future<void> main() async {
         controller: finance,
         child: TrokimApp(
           firstLoad: firstLoad,
+          monitor: _monitorFor(settings),
           sharedFiles: SharedFileReceiver(),
         ),
       ),
@@ -48,8 +52,26 @@ Future<void> main() async {
   );
 }
 
+/// Acompanha a API e confere de novo assim que o endereço muda em Ajustes.
+ConnectionMonitor _monitorFor(SettingsController settings) {
+  final monitor = ConnectionMonitor(
+    baseUrl: () => settings.apiBaseUrl,
+    interval: const Duration(seconds: 30),
+  )..start();
+  var url = settings.apiBaseUrl;
+  settings.addListener(() {
+    if (settings.apiBaseUrl == url) return;
+    url = settings.apiBaseUrl;
+    monitor.check();
+  });
+  return monitor;
+}
+
 class TrokimApp extends StatelessWidget {
-  const TrokimApp({super.key, this.firstLoad, this.sharedFiles});
+  const TrokimApp({super.key, this.firstLoad, this.sharedFiles, this.monitor});
+
+  /// Acompanha se a API responde; com ele, o app mostra o banner de aviso.
+  final ConnectionMonitor? monitor;
 
   /// Carregamento inicial dos dados; a abertura só termina quando ele acaba
   /// (ou depois de um tempo máximo, se a API não responder).
@@ -84,14 +106,58 @@ class TrokimApp extends StatelessWidget {
       },
       home: SplashGate(
         ready: firstLoad,
-        child: MainNavigationScreen(sharedFiles: sharedFiles),
+        child: _OnboardingGate(
+          builder: (startIndex) => MainNavigationScreen(
+            sharedFiles: sharedFiles,
+            monitor: monitor,
+            initialIndex: startIndex,
+          ),
+        ),
       ),
     );
   }
 }
 
+/// Mostra as boas-vindas uma única vez; depois, o app (na aba Extratos se o
+/// usuário escolheu importar o primeiro extrato).
+class _OnboardingGate extends StatefulWidget {
+  const _OnboardingGate({required this.builder});
+
+  final Widget Function(int startIndex) builder;
+
+  @override
+  State<_OnboardingGate> createState() => _OnboardingGateState();
+}
+
+class _OnboardingGateState extends State<_OnboardingGate> {
+  int _startIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsScope.of(context);
+    if (settings.onboardingDone) return widget.builder(_startIndex);
+    return OnboardingScreen(
+      onFinished: ({required importFirst}) {
+        _startIndex = importFirst ? 1 : 0;
+        settings.setOnboardingDone(true);
+      },
+    );
+  }
+}
+
 class MainNavigationScreen extends StatefulWidget {
-  const MainNavigationScreen({super.key, this.sharedFiles});
+  const MainNavigationScreen({
+    super.key,
+    this.sharedFiles,
+    this.monitor,
+    this.initialIndex = 0,
+  });
+
+  /// Aba aberta ao entrar (0 = Resumo, 1 = Extratos).
+  final int initialIndex;
+
+  /// Com um monitor, o app avisa quando a API ou o modelo estão fora do ar.
+  final ConnectionMonitor? monitor;
 
   /// Com um receptor, um extrato compartilhado abre a aba Extratos e o fluxo de importação.
   final SharedFileReceiver? sharedFiles;
@@ -102,7 +168,7 @@ class MainNavigationScreen extends StatefulWidget {
 
 class _MainNavigationScreenState extends State<MainNavigationScreen>
     with SingleTickerProviderStateMixin {
-  int _currentIndex = 0;
+  late int _currentIndex = widget.initialIndex;
   int _direction = 1;
   late final AnimationController _transition = AnimationController(
     vsync: this,
@@ -164,16 +230,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
       parent: _transition,
       curve: Motion.emphasized,
     );
+    final monitor = widget.monitor;
     final scaffold = Scaffold(
-      body: FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: Offset(0.06 * _direction, 0),
-            end: Offset.zero,
-          ).animate(curved),
-          child: IndexedStack(index: _currentIndex, children: _screens),
-        ),
+      body: Column(
+        children: [
+          if (monitor != null)
+            ConnectionBanner(monitor: monitor, onSettings: () => _select(4)),
+          Expanded(child: _tabs(curved)),
+        ],
       ),
       bottomNavigationBar: _FloatingNavBar(
         index: _currentIndex,
@@ -189,6 +253,17 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
       child: scaffold,
     );
   }
+
+  Widget _tabs(Animation<double> curved) => FadeTransition(
+    opacity: curved,
+    child: SlideTransition(
+      position: Tween<Offset>(
+        begin: Offset(0.06 * _direction, 0),
+        end: Offset.zero,
+      ).animate(curved),
+      child: IndexedStack(index: _currentIndex, children: _screens),
+    ),
+  );
 }
 
 class _Destination {

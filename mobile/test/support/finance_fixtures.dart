@@ -86,6 +86,9 @@ class FakeFinanceApi {
   /// Resumo conforme os filtros pedidos (`owner`, `view`); `null` usa [summary].
   Object? Function(http.Request request)? onSummary;
 
+  /// Resposta à simulação de cenário (`POST /scenarios/compare`).
+  http.Response Function(http.Request request)? onScenarios;
+
   /// Resposta à correção de categoria (`PATCH /transactions/{uid}/category`).
   http.Response Function(http.Request request)? onCategory;
 
@@ -115,6 +118,9 @@ class FakeFinanceApi {
             'has_conflict': false,
             'needs_owner': false,
           });
+    }
+    if (request.method == 'POST' && path.endsWith('/scenarios/compare')) {
+      return onScenarios?.call(request) ?? http.Response('não encontrado', 404);
     }
     if (request.method == 'GET' && path.endsWith('/statements')) {
       return jsonResponse(statements);

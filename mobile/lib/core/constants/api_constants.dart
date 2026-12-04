@@ -44,4 +44,5 @@ class ApiConstants {
   static const String documentsExtractEndpoint = '/documents/extract';
   static const String documentsConfirmEndpoint = '/documents/confirm';
   static const String budgetsCompareEndpoint = '/budgets/compare';
+  static const String scenariosCompareEndpoint = '/scenarios/compare';
 }

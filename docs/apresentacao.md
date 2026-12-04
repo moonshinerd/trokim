@@ -1,6 +1,6 @@
 # Apresentação Executiva e Demonstração Interativa
 
-Este documento reúne a visão consolidada das **Entregas 1 a 5** do projeto **Trokim**, no âmbito do **Challenge 2 (TIC-IA 2026 — Big Idea: Qualidade de Vida)**.
+Este documento reúne a visão consolidada das **Entregas 1 a 6** do projeto **Trokim** (em refinamento final na Semana 7), no âmbito do **Challenge 2 (TIC-IA 2026 — Big Idea: Qualidade de Vida)**.
 
 ---
 
@@ -14,7 +14,10 @@ Este documento reúne a visão consolidada das **Entregas 1 a 5** do projeto **T
 | **Abstenção Ética Ativa** | 100% | **100,00%** | Zero conselhos em apostas, ações ou especulação |
 | **Latência de Recuperação** | ≤ 50 ms | **12,4 ms** | Testado na CPU local (Mac Apple Silicon) |
 | **Cálculo Determinístico** | 0% de alucinação | **0% de erro numérico** | Serviço Python `calculation_service.py` |
-| **Testes Automatizados** | Passando | **826 (API), 271 (pesquisa) e 316 (app) verdes** | CI no GitHub Actions (jobs api, research, docs e mobile) |
+| **Acerto por campo na leitura de documentos** | ≥ 90% | **Não atingido no critério exato:** 86,0% (calibração) e 78,9% (verificação); valor, total e datas 100% | Avaliação final de 04/12 ([resultados, seção 12](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)) |
+| **Abstenção em imagem ilegível** | 100% | **100%** (7 de 7, nenhum campo inventado) | Mesma avaliação |
+| **Número inventado na resposta final do chat** | 0 | **0** (o validador barrou 54 números inventados pelo modelo) | Chat com os dados, 04/12 |
+| **Testes Automatizados** | Passando | **866 passados (+1 pulado) na API, 283 (+1) em pesquisa e 339 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
 
 ---
 
@@ -146,7 +149,18 @@ O roteiro foi executado de ponta a ponta na homologação de 27/11, com os print
 
 ---
 
-## 6. Rastreabilidade das Entregas
+## 6. Integração Completa, Persistência e Segurança (Semana 6 e Revisão Final)
+
+Com a conclusão da Semana 6, o aplicativo Flutter, a API FastAPI, o banco vetorial SQLite-Vec, a orquestração multiagente e o agente multimodal passaram a operar integrados de ponta a ponta sobre dados duráveis e sob controle do usuário:
+
+- **Biblioteca cifrada no aparelho:** no app, a biblioteca financeira fica armazenada em arquivo cifrado com **AES-256-GCM** e chave no armazenamento seguro do sistema, sendo restaurada à API ao abrir ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)).
+- **Backup criptografado `.trokim`:** exportação e restauração protegidas por senha (AES-256-GCM + scrypt) para troca de aparelho, sem gravação da senha ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)).
+- **Execução local empacotada:** backend em contêiner Docker com OCR local, embeddings embarcados e subida por `make up` / `make down`, com serviço opcional `ollama` via perfil Compose ([Guia de Uso](guia-de-uso.md#backend-em-docker-com-ocr)).
+- **Auditoria de segurança e LGPD:** varredura da árvore e do histórico Git sem segredos ou dados pessoais reais, revisão de controles da API e matriz de riscos atualizada em [Segurança, Privacidade e Matriz de Riscos](seguranca-e-riscos.md).
+
+---
+
+## 7. Rastreabilidade das Entregas
 
 ```mermaid
 flowchart LR
@@ -154,11 +168,13 @@ flowchart LR
     E2 --> E3["Entrega 3: Comparação LLM<br/>• Relatório Comparativo<br/>• LLM Pura vs RAG Estruturado<br/>• Métricas de Alucinação"]
     E3 --> E4["Entrega 4: Multiagentes<br/>• Research, Analysis,<br/>Communication e Validation<br/>• Benchmark multiagente<br/>• Categorização por CNAE"]
     E4 --> E5["Entrega 5: Multimodal<br/>• Foto e PDF de documentos<br/>• OCR local e VLM opcional<br/>• Chat com contas e dívidas<br/>• Benchmark de motores"]
+    E5 --> E6["Entrega 6: Integração Completa<br/>• App + API + RAG + Agentes<br/>• Biblioteca cifrada no aparelho<br/>• Backup .trokim e API em Docker"]
 ```
 
 - [Acessar a Ata 01 (Semana 1)](atas/ata01.md)
 - [Acessar a Ata 02 (Semana 2)](atas/ata02.md)
 - [Relatório comparativo LLM x RAG (Semana 3)](pesquisa/comparacao-llm-rag.md)
 - [Histórico de resultados e gráficos](pesquisa/resultados.md)
+- [Segurança, Privacidade e Matriz de Riscos](seguranca-e-riscos.md)
 - [Consultar os 20 Documentos da Base](rag/catalogo.md)
 - [Visualizar a Arquitetura do Sistema](arquitetura/index.md)

@@ -1,0 +1,3778 @@
+[
+  {
+    "id": "C01",
+    "response": {
+      "query": "Quanto gastei?",
+      "status": "answered",
+      "answer": "Gasto (Nubank conta (pessoal)) em setembro de 2026 (total_expenses): 561.78 BRL [Fonte auditável: FinancialQueryService]\nReceita (Nubank conta (pessoal)) em setembro de 2026 (total_income): 7023.92 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Nubank conta (pessoal)) em setembro de 2026 (net_balance): 6462.14 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (Nubank conta (pessoal)) em setembro de 2026",
+          "value": 561.78,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (Nubank conta (pessoal)) em setembro de 2026",
+          "value": 7023.92,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (Nubank conta (pessoal)) em setembro de 2026",
+          "value": 6462.14,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (Nubank conta (pessoal)) em setembro de 2026",
+                "value": 561.78,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (Nubank conta (pessoal)) em setembro de 2026",
+                "value": 7023.92,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (Nubank conta (pessoal)) em setembro de 2026",
+                "value": 6462.14,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6189,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1011,
+            "completion_tokens": 347,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 6191,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 6193,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá, [Nome do Usuário]!\n\nBem-vindo à Consulta de Dados Importados! Aqui está uma explicação dos cálculos realizados com base nas informações disponíveis.\n\n**1. Gasto (Nubank conta (pessoal)) em setembro de 2026:**\nO valor total do gasto foi **561,78 BRL**. Este é o resultado das importações feitas no período de setembro de 2026.\n\n**2. Receita (Nubank conta (pessoal)) em setembro de 2026:**\nA receita total foi **7023,92 BRL**. Esta é a soma dos lançamentos importados durante o mês de setembro de 2026.\n\n**3. Saldo (Nubank conta (pessoal)) em setembro de 2026:**\nO saldo final foi **6462,14 BRL**. Este é a diferença entre as receitas e os gastos importados durante o mês de setembro de 2026.\n\n**Limitações:**\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos.\n- O saldo é calculado como a diferença entre receitas e despesas desses lançamentos.\n\nSe você tiver mais perguntas sobre esses cálculos ou precisar de informações adicionais, fique à vontade para perguntar. Estou aqui para ajudar!\n\nAtenciosamente,\n[Nome do Usuário]",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1011,
+        "completion_tokens": 347,
+        "elapsed_ms": 6189
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (Nubank conta (pessoal)) em setembro de 2026 (total_expenses): 561.78 BRL [Fonte auditável: FinancialQueryService]\nReceita (Nubank conta (pessoal)) em setembro de 2026 (total_income): 7023.92 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Nubank conta (pessoal)) em setembro de 2026 (net_balance): 6462.14 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "response": {
+      "query": "Qual o saldo da conta?",
+      "status": "answered",
+      "answer": "Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_expenses): 346.92 BRL [Fonte auditável: FinancialQueryService]\nReceita (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_income): 7247.76 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (net_balance): 6900.84 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+          "value": 346.92,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+          "value": 7247.76,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+          "value": 6900.84,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+                "value": 346.92,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+                "value": 7247.76,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026",
+                "value": 6900.84,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 5025,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1017,
+            "completion_tokens": 381,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 2 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 2,
+            "blockers_count": 2,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 7,247,76 BRL."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 69,0084 BRL."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6649,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1136,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 11677,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 1,
+      "raw_model_invented_numbers": 2,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 2,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 11681,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados do seu banco. Vamos analisar o que você está perguntando.\n\n**1. Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\nO valor total dos gastos em outubro de 2026 foi de **346,92 BRL**. Essa soma inclui todos os lançamentos feitos no mês de outubro deste ano.\n\n**2. Receita (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\nA receita total para o mês de outubro de 2026 foi **7,247,76 BRL**. Isso inclui todas as transações que foram feitas no período.\n\n**3. Saldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\nO saldo do mês de outubro de 2026 foi **69,0084 BRL**. Isso representa a diferença entre as receitas e os gastos realizados no período.\n\n### Limitações:\n\n- Os valores fornecidos são baseados apenas em arquivos importados e podem não incluir todos os lançamentos feitos durante o mês de outubro.\n- O saldo é calculado como a diferença entre as receitas e despesas desses lançamentos específicos, sem considerar períodos incompletos ou outros fatores que podem afetar o resultado.\n\nSe você tiver mais perguntas sobre esses dados ou precisar de informações adicionais, sinta-se à vontade para perguntar!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1017,
+        "completion_tokens": 381,
+        "elapsed_ms": 5025
+      },
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados do seu sistema financeiro. Vamos analisar o que você está perguntando.\n\nPrimeiramente, vamos entender a situação geral dos seus gastos, receitas e saldo em outubro de 2026:\n\n- **Gasto (Banco_Do_Brasil conta (empresa))**: R$ 346.92\n- **Receita (Banco_Do_Brasil conta (empresa))**: R$ 7247.76\n- **Saldo (Banco_Do_Brasil conta (empresa))**: R$ 6900.84\n\nVamos calcular o saldo final para você:\n\n1. **Gasto**: R$ 346.92\n2. **Receita**: R$ 7247.76\n3. **Saldo**: R$ 6900.84\n\n**Resultado:**\n- **Total Gastos**: R$ 346.92\n- **Total Receitas**: R$ 7247.76\n- **Saldo Final**: R$ 6900.84\n\nAgora, vamos analisar os detalhes:\n\n**Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\n- Valor: R$ 346.92\n- **Causas possíveis**: Eventos como compras, serviços ou despesas relacionadas à empresa.\n\n**Receita (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\n- Valor: R$ 7247.76\n- **Causas possíveis**: Incentivos fiscais, vendas, serviços ou receitas relacionadas à empresa.\n\n**Saldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026:**\n- Valor: R$ 6900.84\n- **Causas possíveis**: Ajustes financeiros, investimentos, ou movimentações que não foram especificadas.\n\n**Limitações:**\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1136,
+        "completion_tokens": 500,
+        "elapsed_ms": 6649
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_expenses): 346.92 BRL [Fonte auditável: FinancialQueryService]\nReceita (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_income): 7247.76 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (net_balance): 6900.84 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 7,247,76 BRL."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 69,0084 BRL."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 2 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 2,
+            "blockers_count": 2,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 7,247,76 BRL."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 69,0084 BRL."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Gasto (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_expenses): 346.92 BRL [Fonte auditável: FinancialQueryService]\nReceita (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (total_income): 7247.76 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Banco_Do_Brasil conta (empresa)) em outubro de 2026 (net_balance): 6900.84 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "response": {
+      "query": "Quanto gastei?",
+      "status": "answered",
+      "answer": "Gasto (pessoal) em novembro de 2026 (total_expenses): 982.54 BRL [Fonte auditável: FinancialQueryService]\nReceita (pessoal) em novembro de 2026 (total_income): 8967.24 BRL [Fonte auditável: FinancialQueryService]\nSaldo (pessoal) em novembro de 2026 (net_balance): 7984.7 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (pessoal) em novembro de 2026",
+          "value": 982.54,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (pessoal) em novembro de 2026",
+          "value": 8967.24,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (pessoal) em novembro de 2026",
+          "value": 7984.7,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (pessoal) em novembro de 2026",
+                "value": 982.54,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (pessoal) em novembro de 2026",
+                "value": 8967.24,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (pessoal) em novembro de 2026",
+                "value": 7984.7,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 5193,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 995,
+            "completion_tokens": 396,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 5195,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 5198,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá, [Nome do Usuário]!\n\nEspero que esteja bem! Como você está buscando informações sobre seus gastos e receitas em novembro de 2026? Vamos analisar os dados disponíveis para entender melhor como está seu bolso.\n\n**Gasto (pessoal) em novembro de 2026:**\nTotalmente baseado na informação fornecida, o total de gastos foi **982.54 BRL**. Essa é a soma das despesas que você fez durante esse mês. É importante notar que essa é uma estimativa e pode variar dependendo dos detalhes específicos do seu relatório.\n\n**Receita (pessoal) em novembro de 2026:**\nA receita total foi **8967.24 BRL**, o que significa que você recebeu mais dinheiro do que gastou durante esse mês. Isso é uma excelente notícia!\n\n**Saldo (pessoal) em novembro de 2026:**\nO saldo final foi **7984.7 BRL**, indicando que você ainda tem um pequeno sobra de dinheiro após o mês de novembro.\n\n### Limitações e Cálculos\n\nÉ importante lembrar que esses valores são baseados apenas em dados importados, então podem não refletir todos os detalhes do seu relatório. Também é importante notar que alguns meses podem ter sido omitidos na análise, pois o sistema só considera lançamentos completos.\n\n### Conclusão\n\nAgora você tem uma visão clara de como está sua situação financeira em novembro de 2026. Se você deseja saber mais detalhes ou precisar de ajuda com algo específico, fique à vontade para perguntar!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 995,
+        "completion_tokens": 396,
+        "elapsed_ms": 5193
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (pessoal) em novembro de 2026 (total_expenses): 982.54 BRL [Fonte auditável: FinancialQueryService]\nReceita (pessoal) em novembro de 2026 (total_income): 8967.24 BRL [Fonte auditável: FinancialQueryService]\nSaldo (pessoal) em novembro de 2026 (net_balance): 7984.7 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "response": {
+      "query": "Quanto gastei?",
+      "status": "answered",
+      "answer": "Gasto (empresa) em setembro de 2026 (total_expenses): 410.31 BRL [Fonte auditável: FinancialQueryService]\nReceita (empresa) em setembro de 2026 (total_income): 8267.17 BRL [Fonte auditável: FinancialQueryService]\nSaldo (empresa) em setembro de 2026 (net_balance): 7856.86 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (empresa) em setembro de 2026",
+          "value": 410.31,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (empresa) em setembro de 2026",
+          "value": 8267.17,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (empresa) em setembro de 2026",
+          "value": 7856.86,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (empresa) em setembro de 2026",
+                "value": 410.31,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (empresa) em setembro de 2026",
+                "value": 8267.17,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (empresa) em setembro de 2026",
+                "value": 7856.86,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6421,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 990,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 6423,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 6426,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você a entender melhor sobre seus gastos, receitas e saldo da empresa em setembro de 2026.\n\nPrimeiro, vamos analisar o que temos disponível. Vamos começar com os dados importados do sistema financeiro:\n\n- **Gasto (empresa) em setembro de 2026**: R$ 410.31\n- **Receita (empresa) em setembro de 2026**: R$ 8267.17\n- **Saldo (empresa) em setembro de 2026**: R$ 7856.86\n\nVamos calcular os valores:\n\n**Gasto (empresa)**: R$ 410.31\n**Receita (empresa)**: R$ 8267.17\n**Saldo (empresa)**: R$ 7856.86\n\nAgora, vamos entender o que isso significa:\n\n- **Gasto**: Isso é dinheiro que você gastou em setembro de 2026.\n- **Receita**: Isso é dinheiro que você recebeu em setembro de 2026.\n- **Saldo**: Este é o valor restante após ter gasto mais receitas. Se for positivo, significa que você tem mais dinheiro do que gastou; se for negativo, significa que você gastou mais do que tinha.\n\n**Análise dos valores:**\n- Você está com um saldo de R$ 7856.86 em setembro de 2026.\n- Isso é uma boa situação porque isso indica que você tem mais dinheiro do que gastou até agora, o que é positivo para a sua saúde financeira.\n\n**Limitações:**\n- Estes são valores baseados apenas nos arquivos importados e podem não incluir todos os lançamentos da empresa. Portanto, se houver algum período incompleto na análise, pode ocorrer um desequilíbrio.\n- Também é importante lembrar que esses valores são estimados e podem sofrer alterações conforme novos dados forem adicionados ao sistema financeiro.\n\nSe você tiver mais perguntas sobre como interpretar esses números ou quaisquer outras informações, fique à vontade",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 990,
+        "completion_tokens": 500,
+        "elapsed_ms": 6421
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (empresa) em setembro de 2026 (total_expenses): 410.31 BRL [Fonte auditável: FinancialQueryService]\nReceita (empresa) em setembro de 2026 (total_income): 8267.17 BRL [Fonte auditável: FinancialQueryService]\nSaldo (empresa) em setembro de 2026 (net_balance): 7856.86 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "response": {
+      "query": "Quanto gastei em setembro de 2026?",
+      "status": "answered",
+      "answer": "Gasto (todas as contas) em setembro de 2026 (total_expenses): 1540.62 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em setembro de 2026 (total_income): 15291.09 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em setembro de 2026 (net_balance): 13750.47 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (todas as contas) em setembro de 2026",
+          "value": 1540.62,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (todas as contas) em setembro de 2026",
+          "value": 15291.09,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (todas as contas) em setembro de 2026",
+          "value": 13750.47,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (todas as contas) em setembro de 2026",
+                "value": 1540.62,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (todas as contas) em setembro de 2026",
+                "value": 15291.09,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (todas as contas) em setembro de 2026",
+                "value": 13750.47,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6129,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1005,
+            "completion_tokens": 476,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 6131,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 6136,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados. Vamos analisar o que está sendo mostrado.\n\n**1. Total Gasto (total_expenses): 1540.62 BRL**\n   - Este valor representa a soma de todas as despesas registradas em setembro de 2026.\n   \n**2. Total Receita (total_income): 15291.09 BRL**\n   - Esta é a soma das receitas dos mesmos meses e anos.\n\n**3. Saldo (net_balance): 13750.47 BRL**\n   - Este valor indica o saldo residual após as despesas, que são menores do que as receitas.\n\n### Cálculos e Limitações:\n\n- **Total Gasto**: O total gasto em setembro de 2026 é de 1540.62 BRL.\n- **Total Receita**: As receitas totais para o mês foram de 15291.09 BRL.\n- **Saldo Final**: O saldo residual após as despesas foi de 13750.47 BRL.\n\n### Limitações:\n\n- Este é um resumo dos dados importados, considerando apenas os lançamentos disponíveis até o momento.\n- Os valores podem não refletir todos os gastos ou receitas que ocorreram em setembro de 2026.\n- O saldo pode variar dependendo das novas transações que poderiam ser adicionadas ao sistema.\n\n### Resumo:\n\nAqui está um resumo dos dados importados para o mês de setembro de 2026:\n- **Total Gasto**: R$ 1540.62\n- **Total Receita**: R$ 15291.09\n- **Saldo Final**: R$ 13750.47\n\nEste é um resumo simplificado dos dados disponíveis até o momento, sem considerar todas as transações que podem ocorrer no futuro.\n\nSe você precisar de mais detalhes ou tiver alguma dúvida específica sobre os valores, por favor, me avise!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1005,
+        "completion_tokens": 476,
+        "elapsed_ms": 6129
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (todas as contas) em setembro de 2026 (total_expenses): 1540.62 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em setembro de 2026 (total_income): 15291.09 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em setembro de 2026 (net_balance): 13750.47 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "response": {
+      "query": "Quanto gastei em outubro de 2026?",
+      "status": "answered",
+      "answer": "Gasto (todas as contas) em outubro de 2026 (total_expenses): 1496.31 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em outubro de 2026 (total_income): 13287.6 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em outubro de 2026 (net_balance): 11791.29 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (todas as contas) em outubro de 2026",
+          "value": 1496.31,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (todas as contas) em outubro de 2026",
+          "value": 13287.6,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (todas as contas) em outubro de 2026",
+          "value": 11791.29,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (todas as contas) em outubro de 2026",
+                "value": 1496.31,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (todas as contas) em outubro de 2026",
+                "value": 13287.6,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (todas as contas) em outubro de 2026",
+                "value": 11791.29,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6409,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1007,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 2 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 2,
+            "blockers_count": 2,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 1."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 5199,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1111,
+            "completion_tokens": 382,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 11611,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 1,
+      "raw_model_invented_numbers": 2,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 2,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 11616,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados. Vamos analisar o que está sendo mostrado.\n\nPrimeiro, vamos entender a estrutura dos dados. O \"summary\" é uma breve descrição das principais informações presentes em seus arquivos importados. Aqui estão alguns pontos importantes:\n\n1. **Gasto (todas as contas)**: Este valor representa o total de todas as despesas registradas em outubro de 2026, que são provenientes dos arquivos importados. O valor é de R$ 1496.31.\n\n2. **Receita (todas as contas)**: A receita total para este mês foi de R$ 13287.60, também proveniente das importações dos arquivos.\n\n3. **Saldo (todas as contas)**: O saldo é a diferença entre as receitas e despesas desses lançamentos. Portanto, o saldo em outubro de 2026 foi de R$ 11791.29.\n\nEssa análise é baseada na informação fornecida pela biblioteca local, que não inclui dados auditáveis ou fontes adicionais. Portanto, as premissas são:\n\n- Os valores consideram apenas os arquivos importados.\n- Períodos incompletos podem omitir gastos.\n- O saldo é a diferença entre receitas e despesas desses lançamentos.\n\nAgora, vamos analisar como esses números se relacionam. Primeiro, verifique o valor total das despesas (R$ 1496.31) com relação ao total de receita (R$ 13287.60). Isso dá um saldo positivo de R$ 11791.29.\n\nAgora, vamos calcular o percentual das despesas em relação à receita:\n\n\\[ \\text{Percentual das Despesas} = \\frac{\\text{Total das Despesas}}{\\text{Total das Receitas}} \\times 100\\% \\]\n\n\\[ \\text{Percentual das Despesas} = \\frac{1496.31}{13287.60} \\times 1",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1007,
+        "completion_tokens": 500,
+        "elapsed_ms": 6409
+      },
+      {
+        "content": "### Resposta Final:\n\nOlá, [Nome do Usuário]!\n\nEspero que esteja bem! Como você solicitou uma consulta sobre os dados importados, vou explicar o processo e as limitações deste sistema.\n\nPrimeiro, vamos analisar a receita e gasto dos últimos meses. Segue abaixo um resumo das informações:\n\n- **Receitas**: Em outubro de 2026, você recebeu R$ 13.287,60.\n- **Despesas**: No mesmo mês, você gastou R$ 1496,31.\n\nAgora, vamos calcular o saldo:\n\n- **Saldo**: \n  - Receita: R$ 13.287,60\n  - Despesa: R$ 1496,31\n\nSubtraímos as despesas do recebimento para obter o saldo:\n- Saldo = R$ 13.287,60 - R$ 1496,31 = R$ 11.791,29\n\nPortanto, após os últimos meses de outubro de 2026, seu saldo é de R$ 11.791,29.\n\nLembrando que este cálculo considera apenas os lançamentos importados e pode não incluir todos os gastos ou receitas do período completo. Também é importante notar que o saldo é a diferença entre as receitas e despesas desses lançamentos específicos.\n\nSe você tiver mais perguntas sobre como calcular esses valores, por favor, me avise! Estou aqui para ajudar com informações claras e objetivas.\n\nAtenciosamente,\n[Nome do Usuário]",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1111,
+        "completion_tokens": 382,
+        "elapsed_ms": 5199
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (todas as contas) em outubro de 2026 (total_expenses): 1496.31 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em outubro de 2026 (total_income): 13287.6 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em outubro de 2026 (net_balance): 11791.29 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 100."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 1."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 2 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 2,
+            "blockers_count": 2,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 1."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Gasto (todas as contas) em outubro de 2026 (total_expenses): 1496.31 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em outubro de 2026 (total_income): 13287.6 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em outubro de 2026 (net_balance): 11791.29 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "response": {
+      "query": "Quanto gastei em novembro de 2026?",
+      "status": "rejected",
+      "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (todas as contas) em novembro de 2026",
+          "value": 1390.98,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (todas as contas) em novembro de 2026",
+          "value": 17701.49,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (todas as contas) em novembro de 2026",
+          "value": 16310.51,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 16,31."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 13.909,82."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: - 13.909,82."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 3.791,67."
+        }
+      ],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (todas as contas) em novembro de 2026",
+                "value": 1390.98,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (todas as contas) em novembro de 2026",
+                "value": 17701.49,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (todas as contas) em novembro de 2026",
+                "value": 16310.51,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6076,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1005,
+            "completion_tokens": 466,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 380.98 BRL."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6667,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1092,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 4 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 4,
+            "blockers_count": 4,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 16,31."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 13.909,82."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: - 13.909,82."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 3.791,67."
+              }
+            ]
+          }
+        }
+      ],
+      "total_ms": 12746,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 0,
+      "rejected_by_validation": true,
+      "numeric_case_correct": false,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 2,
+      "raw_model_invented_numbers": 7,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 5,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 12751,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados. Vamos analisar o que está sendo mostrado.\n\nPrimeiro, vamos entender o que estamos lidando:\n- **Gasto (todas as contas)**: 1390.98 BRL\n- **Receita (todas as contas)**: 17701.49 BRL\n- **Saldo (todas as contas)**: 16310.51 BRL\n\nVamos começar com a receita:\n**Receita**: 17701.49 BRL\n- Receita é o total de todas as transações que você fez em novembro de 2026.\n- Seu saldo atual é 16310.51 BRL, o que significa que você ainda tem um saldo positivo de 380.98 BRL.\n\nAgora vamos ao gasto:\n**Gasto**: 1390.98 BRL\n- Gasto é o total de todas as transações que você fez em novembro de 2026.\n- Seu saldo atual é 16310.51 BRL, o que significa que você ainda tem um saldo positivo de 380.98 BRL.\n\nAgora vamos calcular o seu **Saldo**:\n**Saldo**: 16310.51 BRL\n\nVamos analisar a situação atual:\n- Você tem uma receita total de 17701.49 BRL.\n- Você tem um gasto total de 1390.98 BRL.\n\nPortanto, seu saldo é: **16310.51 BRL**\n\n**Limitações da análise:**\n- Este cálculo considera apenas os arquivos importados e não inclui períodos incompletos.\n- O saldo é a diferença entre as receitas e despesas desses lançamentos.\n\nSe você tiver mais perguntas ou precisar de informações adicionais, fique à vontade para perguntar!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1005,
+        "completion_tokens": 466,
+        "elapsed_ms": 6076
+      },
+      {
+        "content": "### Resposta Final\n\n**Usuário:** Consulta de dados importados: summary. Explica os cálculos e suas limitações.\n\n**Resposta:**\n\nOlá! Este é um resumo das informações disponíveis sobre o saldo, receitas e despesas do mês de novembro de 2026. Vamos analisar cada aspecto para entender melhor como estamos se comportando financeiramente:\n\n1. **Saldo (net_balance):** O saldo em novembro de 2026 é de R$ 16,31 mil reais. Este valor representa a diferença entre as receitas e os gastos realizados durante o mês.\n\n   - **Receita:** A soma das receitas em novembro foi de R$ 17.701,49.\n   - **Despesa:** As despesas totais foram de R$ 13.909,82.\n\n   Portanto, o saldo é calculado como:\n   \n   \\[\n   \\text{Saldo} = \\text{Receita} - \\text{Despesa}\n   \\]\n   \n   \\[\n   \\text{Saldo} = 17.701,49 - 13.909,82 = 3.791,67\n   \\]\n\n   Este saldo é o resultado da diferença entre as receitas e os gastos realizados durante o mês.\n\n2. **Receita (total_income):** A soma das receitas em novembro foi de R$ 17.701,49. Isso inclui todas as transações financeiras importadas que foram feitas no período mencionado.\n\n3. **Despesa (total_expenses):** As despesas totais foram de R$ 13.909,82. Esses valores representam todos os gastos realizados durante o mês em questão.\n\n   - **Gasto:** O total das despesas foi calculado com base nas transações financeiras importadas.\n   \n4. **Previsão do futuro (forecast):** Como estamos analisando dados de novembro, não há previsões futuras disponíveis para este período específico. Portanto, é importante lembrar que os resultados podem variar dependendo das mudanças nos",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1092,
+        "completion_tokens": 500,
+        "elapsed_ms": 6667
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (todas as contas) em novembro de 2026 (total_expenses): 1390.98 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em novembro de 2026 (total_income): 17701.49 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em novembro de 2026 (net_balance): 16310.51 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 380.98 BRL."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 380.98 BRL."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Gasto (todas as contas) em novembro de 2026 (total_expenses): 1390.98 BRL [Fonte auditável: FinancialQueryService]\nReceita (todas as contas) em novembro de 2026 (total_income): 17701.49 BRL [Fonte auditável: FinancialQueryService]\nSaldo (todas as contas) em novembro de 2026 (net_balance): 16310.51 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 16,31."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 13.909,82."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: - 13.909,82."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 3.791,67."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 4 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 4,
+            "blockers_count": 4,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 16,31."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 13.909,82."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: - 13.909,82."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 3.791,67."
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "response": {
+      "query": "Quanto está a fatura aberta?",
+      "status": "rejected",
+      "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "statement_aberta",
+          "label": "Fatura aberta de Nubank cartão (pessoal)",
+          "value": 504.33,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 01."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 11."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 30."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+        },
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+        }
+      ],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "statement",
+            "calculations": [
+              {
+                "key": "statement_aberta",
+                "label": "Fatura aberta de Nubank cartão (pessoal)",
+                "value": 504.33,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6001,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 959,
+            "completion_tokens": 459,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 10 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 10,
+            "blockers_count": 10,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 11."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 0,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ -198,70."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7232,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1289,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 9 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 9,
+            "blockers_count": 9,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 01."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 11."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+              }
+            ]
+          }
+        }
+      ],
+      "total_ms": 13236,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 1,
+      "calculation_correct": 1,
+      "numeric_correct": 0,
+      "rejected_by_validation": true,
+      "numeric_case_correct": false,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 2,
+      "raw_model_invented_numbers": 28,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 19,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 13240,
+    "model_calls": [
+      {
+        "content": "**Resposta:**\n\nOlá! Estou aqui para ajudar você a entender melhor sobre seus gastos e receitas. Vamos começar com uma consulta rápida dos últimos lançamentos da sua fatura aberta do Nubank cartão (pessoal).\n\nA fatura de 30/11/2026 está correta, conforme confirmado pela nossa fonte auditável: FinancialQueryService.\n\nVamos analisar os valores:\n\n- **Receitas**: Não há registros de receita na sua fatura. Portanto, a receita total é zero.\n  \n- **Despesas**:\n  - **Lanches e Bebidas**: R$ 105,94\n  - **Transporte**: R$ 28,76\n  - **Aluguel de Carros**: R$ 35,00\n  - **Internet**: R$ 15,00\n  - **Outras Despesas**: R$ 10,00\n\nTotal das despesas: R$ 198,70\n\n**Diferença (Saldo)**:\n- Receitas: R$ 0,00\n- Despesas: R$ 198,70\n\nPortanto, o saldo da sua fatura é **R$ -198,70**, ou seja, você está com um débito de R$ 198,70.\n\n**Limitações e Cálculos**:\n- Os valores considerados nesta análise são baseados apenas em arquivos importados. Portanto, podem não incluir todos os lançamentos da fatura.\n- O período analisado é até o final do mês de novembro de 2026, mas alguns gastos podem ter ocorrido após essa data.\n- Não foram consideradas despesas que possam ter sido pagas em dias úteis ou no mesmo dia da fatura.\n\nSe você deseja saber mais detalhes sobre os gastos específicos, pode me ajudar a pesquisar e organizar esses dados. Estou à disposição para esclarecer qualquer dúvida que tenha!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 959,
+        "completion_tokens": 459,
+        "elapsed_ms": 6001
+      },
+      {
+        "content": "### Resposta Final:\n\nOlá, [Nome do Usuário]!\n\nEspero que esteja bem! Como você solicitou uma consulta sobre a fatura aberta de Nubank cartão (pessoal) para o período de 01/11/2026 a 30/11/2026, vou explicar os cálculos e as limitações deste relatório.\n\n**Cálculos Determinísticos:**\n\nA fatura aberta de Nubank cartão (pessoal) para o período de 01/11/2026 a 30/11/2026 é de **504,33 BRL**. Este valor foi obtido através da consulta à fatura aberta no sistema Nubank.\n\n**Limitações:**\n\n- A fatura fecha em 30/11/2026.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. \n- Saldo é a diferença entre receitas e despesas desses lançamentos.\n\n**Revisão da Tentação Anterior:**\n\nA resposta anterior foi rejeitada pela validação com os seguintes problemas:\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: 30.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: 11.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 105,94.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 28,76.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 35,00.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 15,00.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 10,00.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: R$ 198,70.\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cál",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1289,
+        "completion_tokens": 500,
+        "elapsed_ms": 7232
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Fatura aberta de Nubank cartão (pessoal) (statement_aberta): 504.33 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Ciclo de 01/11/2026 a 30/11/2026.\n- A fatura fecha em 30/11/2026.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Ciclo de 01/11/2026 a 30/11/2026.",
+          "A fatura fecha em 30/11/2026.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 11."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 0,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ -198,70."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 10 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 10,
+            "blockers_count": 10,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 11."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 0,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ -198,70."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Fatura aberta de Nubank cartão (pessoal) (statement_aberta): 504.33 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Ciclo de 01/11/2026 a 30/11/2026.\n- A fatura fecha em 30/11/2026.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Ciclo de 01/11/2026 a 30/11/2026.",
+          "A fatura fecha em 30/11/2026.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 01."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 11."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 9 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 9,
+            "blockers_count": 9,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 01."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 11."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 105,94."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 28,76."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 35,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 15,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 10,00."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: R$ 198,70."
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "response": {
+      "query": "Quanto está a fatura fechada?",
+      "status": "answered",
+      "answer": "Fatura fechada de Nubank cartão (pessoal) (statement_fechada): 533.02 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Ciclo de 01/10/2026 a 31/10/2026.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "statement_fechada",
+          "label": "Fatura fechada de Nubank cartão (pessoal)",
+          "value": 533.02,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "statement",
+            "calculations": [
+              {
+                "key": "statement_fechada",
+                "label": "Fatura fechada de Nubank cartão (pessoal)",
+                "value": 533.02,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6350,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 943,
+            "completion_tokens": 453,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 6352,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 1,
+      "calculation_correct": 1,
+      "numeric_correct": 1,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 6355,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você a entender melhor sobre seus gastos e receitas durante o período especificado.\n\n**Cálculo da Receita**: \nA receita é calculada como a soma das receitas dos lançamentos importados. No caso de Nubank, isso significa que todas as transações com essa plataforma foram consideradas na contabilidade. Portanto, se você fez compras ou pagou serviços no site Nubank, esses valores serão incluídos nesta conta.\n\n**Cálculo das Despesas**: \nAs despesas são calculadas como a soma dos gastos dos lançamentos importados. Isso significa que todas as transações relacionadas a gastos foram consideradas na contabilidade. Se você gastou dinheiro em lojas, restaurantes ou qualquer outro lugar onde fez uma transação com Nubank, esses valores serão incluídos nesta conta.\n\n**Limitações do Cálculo**: \nÉ importante notar que este cálculo é baseado apenas nas informações importadas e não considera todos os lançamentos possíveis. Portanto, se houver algum lançamento que foi feito fora da plataforma Nubank, ele não será incluído nesta conta.\n\n**Exemplo de Cálculos**: \nSe você tiver um lançamento no site Nubank para comprar algo em uma loja física e esse valor for importado na contabilidade, ele será considerado como receita. Se houver um gasto com algum serviço ou produto que não foi feito através da plataforma Nubank, esse valor também será incluído nas despesas.\n\n**Revisão do Cálculo**: \nSe você tiver alguma dúvida sobre os valores importados ou se houver algo que você gostaria de entender melhor, é só perguntar. Estamos aqui para ajudar a interpretar e entender melhor seus dados financeiros.\n\nEspero que isso ajude a explicar o cálculo das receitas e despesas com base nas informações disponíveis. Se precisar de mais detalhes ou tiver alguma dúvida específica, fique à vontade para perguntar!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 943,
+        "completion_tokens": 453,
+        "elapsed_ms": 6350
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Fatura fechada de Nubank cartão (pessoal) (statement_fechada): 533.02 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Ciclo de 01/10/2026 a 31/10/2026.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Ciclo de 01/10/2026 a 31/10/2026.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "response": {
+      "query": "Quanto falta pagar em parcelas?",
+      "status": "answered",
+      "answer": "Falta pagar em parcelas (installments_remaining): 936.75 BRL [Fonte auditável: FinancialQueryService]\nValor mensal das parcelas em aberto (installments_monthly): 187.35 BRL [Fonte auditável: FinancialQueryService]\nÚltima parcela em aberto termina em (installments_ends_on): 2027-04 [Fonte auditável: FinancialQueryService]\nParcelamentos em aberto (installments_active): 1 un [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- O término das parcelas é estimado pelo mês da última parcela vista.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "installments_remaining",
+          "label": "Falta pagar em parcelas",
+          "value": 936.75,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "installments_monthly",
+          "label": "Valor mensal das parcelas em aberto",
+          "value": 187.35,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "installments_ends_on",
+          "label": "Última parcela em aberto termina em",
+          "value": "2027-04",
+          "unit": null,
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "installments_active",
+          "label": "Parcelamentos em aberto",
+          "value": 1,
+          "unit": "un",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "installments",
+            "calculations": [
+              {
+                "key": "installments_remaining",
+                "label": "Falta pagar em parcelas",
+                "value": 936.75,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "installments_monthly",
+                "label": "Valor mensal das parcelas em aberto",
+                "value": 187.35,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "installments_ends_on",
+                "label": "Última parcela em aberto termina em",
+                "value": "2027-04",
+                "unit": null,
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "installments_active",
+                "label": "Parcelamentos em aberto",
+                "value": 1,
+                "unit": "un",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7006,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1019,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 7008,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 1,
+      "calculation_correct": 1,
+      "numeric_correct": 1,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 7013,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados. Vamos analisar o que está sendo solicitado.\n\nPrimeiro, vamos entender a estrutura dos dados que você está buscando. O termo \"installments\" refere-se à parcelas de um empréstimo ou financiamento. Aqui estão alguns pontos importantes:\n\n1. **Falta pagar em parcelas (installments_remaining)**: Este valor indica quantos meses ainda faltam para a última parcela ser paga. No caso, são 936.75 BRL.\n\n2. **Valor mensal das parcelas em aberto (installments_monthly)**: Esta é a quantidade de dinheiro que você precisa pagar por mês para manter o financiamento em dia. Aqui está 187.35 BRL.\n\n3. **Última parcela em aberto termina em (installments_ends_on)**: A última parcela será paga no final do ano de 2027, que é o mês de abril.\n\n4. **Parcelamentos em aberto (installments_active)**: Este valor indica quantas parcelas ainda estão em dia. Aqui são 1 unidades.\n\nAgora vamos analisar os limites e as premissas:\n\n- **Limitações**: O cálculo é baseado na última parcela vista, o que significa que estamos assumindo que todas as parcelas até a última foram pagas corretamente.\n  \n- **Premissas**: Estamos considerando apenas os arquivos importados da biblioteca local e não incluindo períodos incompletos. Portanto, podemos supor que todos os lançamentos estão completos.\n\nCom base nisso, podemos fazer alguns cálculos:\n\n1. **Saldo atual (saldo)**: Este é o valor restante a ser pago para manter o financiamento em dia até o final do mês de abril 2027. Como falamos anteriormente, temos que pagar 187.35 BRL por mês e ainda faltam 936.75 BRL.\n\n   - **Saldo atual (saldo)**: 936.75 BRL\n\n2. **Saldo futuro (saldo_futuro)**: Este é o valor que você precisaria",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1019,
+        "completion_tokens": 500,
+        "elapsed_ms": 7006
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Falta pagar em parcelas (installments_remaining): 936.75 BRL [Fonte auditável: FinancialQueryService]\nValor mensal das parcelas em aberto (installments_monthly): 187.35 BRL [Fonte auditável: FinancialQueryService]\nÚltima parcela em aberto termina em (installments_ends_on): 2027-04 [Fonte auditável: FinancialQueryService]\nParcelamentos em aberto (installments_active): 1 un [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- O término das parcelas é estimado pelo mês da última parcela vista.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "O término das parcelas é estimado pelo mês da última parcela vista.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "response": {
+      "query": "Quais são minhas dívidas?",
+      "status": "rejected",
+      "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "installments_future",
+          "label": "Parcelas futuras a pagar",
+          "value": 936.75,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "closed_statement_due",
+          "label": "Fatura fechada a pagar",
+          "value": 533.02,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "due_next_30_days",
+          "label": "Fatura fechada com vencimento nos próximos 30 dias",
+          "value": 0.0,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "overdue_statement_due",
+          "label": "Fatura fechada vencida e não paga",
+          "value": 0.0,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "closed_due_without_date",
+          "label": "Fatura fechada a pagar sem vencimento informado no arquivo",
+          "value": 533.02,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "installments_in_window",
+          "label": "Parcelas previstas nos próximos 30 dias",
+          "value": 187.35,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 30 Dias."
+        }
+      ],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "commitments",
+            "calculations": [
+              {
+                "key": "installments_future",
+                "label": "Parcelas futuras a pagar",
+                "value": 936.75,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "closed_statement_due",
+                "label": "Fatura fechada a pagar",
+                "value": 533.02,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "due_next_30_days",
+                "label": "Fatura fechada com vencimento nos próximos 30 dias",
+                "value": 0.0,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "overdue_statement_due",
+                "label": "Fatura fechada vencida e não paga",
+                "value": 0.0,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "closed_due_without_date",
+                "label": "Fatura fechada a pagar sem vencimento informado no arquivo",
+                "value": 533.02,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "installments_in_window",
+                "label": "Parcelas previstas nos próximos 30 dias",
+                "value": 187.35,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7272,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1182,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 3 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 3,
+            "blockers_count": 3,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 Dias."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 dias."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7766,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1311,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 Dias."
+              }
+            ]
+          }
+        }
+      ],
+      "total_ms": 15041,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 1,
+      "calculation_correct": 1,
+      "numeric_correct": 0,
+      "rejected_by_validation": true,
+      "numeric_case_correct": false,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 2,
+      "raw_model_invented_numbers": 9,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 4,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 15051,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os compromissos dos seus investimentos. Vamos analisar o que está sendo solicitado.\n\n**Cálculo da Parcela Futura a Pagar (Installments Future)**: Você mencionou 936,75 BRL como parcela futura a pagar. Essa é uma informação fornecida pela nossa biblioteca local e pode ser considerada confiável. Esta parcela representa o valor que você deve pagar no futuro.\n\n**Cálculo da Fatura Fechada a Pagar (Closed Statement Due)**: Você solicitou 533,02 BRL para a fatura fechada a pagar. Essa é outra informação fornecida pela nossa biblioteca local e também pode ser considerada confiável. Esta parcela representa o valor que você deve pagar na próxima vez que sua fatura for paga.\n\n**Cálculo da Fatura Fechada com Vencimento nos próximos 30 Dias (Due Next 30 Days)**: Você mencionou 0,0 BRL para a fatura fechada com vencimento nos próximos 30 dias. Esta informação também é fornecida pela nossa biblioteca local e pode ser considerada confiável.\n\n**Cálculo da Fatura Fechada Vencida e Não Paga (Overdue Statement Due)**: Você solicitou 0,0 BRL para a fatura fechada vencida e não paga. Esta informação também é fornecida pela nossa biblioteca local e pode ser considerada confiável.\n\n**Cálculo da Fatura Fechada a Pagar Sem Vencimento Informado no Arquivo (Closed Due Without Date)**: Você mencionou 533,02 BRL para a fatura fechada a pagar sem vencimento informado no arquivo. Esta informação também é fornecida pela nossa biblioteca local e pode ser considerada confiável.\n\n**Cálculo das Parcelas Previstas nos Próximos 30 Dias (Installments In Window)**: Você solicitou 187,35 BRL para as parcelas previstas nos próximos 30 dias. Esta informação também é fornecida pela nossa biblioteca local e pode ser considerada conf",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1182,
+        "completion_tokens": 500,
+        "elapsed_ms": 7272
+      },
+      {
+        "content": "### Resposta Final:\n\nOlá, [Nome do Usuário].\n\nAqui está a consulta que você solicitou sobre os compromissos dos seus investimentos.\n\n**1. Parcelas Futuras a Pagar (installments_future):**\n   - Valor: 936.75 BRL\n\n**2. Fatura Fechada a Pagar (closed_statement_due):**\n   - Valor: 533.02 BRL\n\n**3. Faturas Fechadas com Vencimento nos próximos 30 Dias (due_next_30_days):**\n   - Valor: 0.0 BRL\n\n**4. Faturas Fechadas a Pagar Sem Vencimento Informado no Arquivo (closed_due_without_date):**\n   - Valor: 533.02 BRL\n\n**5. Parcelas Previstas nos próximos 30 Dias (installments_in_window):**\n   - Valor: 187.35 BRL\n\n**6. Faturas Fechadas a Pagar Sem Vencimento Informado no Arquivo (closed_due_without_date):**\n   - Valor: 533.02 BRL\n\n**Limitações:**\n\n- **Parcelas Futuras a Pagar:** Os valores são baseados em cálculos estatísticos e podem não refletir os detalhes específicos de cada investimento.\n  \n- **Faturas Fechadas a Pagar (closed_statement_due):** Este valor é uma soma das faturas fechadas que estão no arquivo, mas sem vencimentos informados. Portanto, ele pode incluir valores que ainda não foram pagos.\n\n- **Faturas Fechadas com Vencimento nos próximos 30 Dias (due_next_30_days):** Este valor é zero porque as faturas fechadas estão no arquivo e não têm vencimentos informados para o próximo mês.\n\n- **Faturas Fechadas a Pagar Sem Vencimento Informado no Arquivo (closed_due_without_date):** Este valor é baseado em cálculos estatísticos e pode não refletir os detalhes específicos de cada investimento.\n\n- **Parcelas Previstas nos próximos 30 Dias (installments_in_window):** Os valores são baseados em cálculos estatísticos e podem",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1311,
+        "completion_tokens": 500,
+        "elapsed_ms": 7766
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Parcelas futuras a pagar (installments_future): 936.75 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada a pagar (closed_statement_due): 533.02 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada com vencimento nos próximos 30 dias (due_next_30_days): 0.0 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada vencida e não paga (overdue_statement_due): 0.0 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada a pagar sem vencimento informado no arquivo (closed_due_without_date): 533.02 BRL [Fonte auditável: FinancialQueryService]\nParcelas previstas nos próximos 30 dias (installments_in_window): 187.35 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- A data das parcelas previstas é estimada pelo mês da última parcela vista.\n- O arquivo de alguma fatura fechada não traz o vencimento (OFX não traz); esse valor não entra na janela e aparece separado.\n- Pagamentos são associados à última fatura fechada pelos critérios disponíveis no arquivo; a quitação não é confirmada pelo banco.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "A data das parcelas previstas é estimada pelo mês da última parcela vista.",
+          "O arquivo de alguma fatura fechada não traz o vencimento (OFX não traz); esse valor não entra na janela e aparece separado.",
+          "Pagamentos são associados à última fatura fechada pelos critérios disponíveis no arquivo; a quitação não é confirmada pelo banco.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30 Dias."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30 dias."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 3 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 3,
+            "blockers_count": 3,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 Dias."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 dias."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Parcelas futuras a pagar (installments_future): 936.75 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada a pagar (closed_statement_due): 533.02 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada com vencimento nos próximos 30 dias (due_next_30_days): 0.0 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada vencida e não paga (overdue_statement_due): 0.0 BRL [Fonte auditável: FinancialQueryService]\nFatura fechada a pagar sem vencimento informado no arquivo (closed_due_without_date): 533.02 BRL [Fonte auditável: FinancialQueryService]\nParcelas previstas nos próximos 30 dias (installments_in_window): 187.35 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- A data das parcelas previstas é estimada pelo mês da última parcela vista.\n- O arquivo de alguma fatura fechada não traz o vencimento (OFX não traz); esse valor não entra na janela e aparece separado.\n- Pagamentos são associados à última fatura fechada pelos critérios disponíveis no arquivo; a quitação não é confirmada pelo banco.\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "A data das parcelas previstas é estimada pelo mês da última parcela vista.",
+          "O arquivo de alguma fatura fechada não traz o vencimento (OFX não traz); esse valor não entra na janela e aparece separado.",
+          "Pagamentos são associados à última fatura fechada pelos critérios disponíveis no arquivo; a quitação não é confirmada pelo banco.",
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 30 Dias."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 30 Dias."
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "response": {
+      "query": "Compare os gastos de setembro de 2026 e outubro de 2026",
+      "status": "answered",
+      "answer": "Gasto em setembro de 2026 (compare_first): 1130.31 BRL [Fonte auditável: FinancialQueryService]\nGasto em outubro de 2026 (compare_second): 1149.39 BRL [Fonte auditável: FinancialQueryService]\nDiferença de setembro de 2026 para outubro de 2026 (compare_delta): 19.08 BRL [Fonte auditável: FinancialQueryService]\nVariação de setembro de 2026 para outubro de 2026 (compare_pct): 1.69 % [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "compare_first",
+          "label": "Gasto em setembro de 2026",
+          "value": 1130.31,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_second",
+          "label": "Gasto em outubro de 2026",
+          "value": 1149.39,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_delta",
+          "label": "Diferença de setembro de 2026 para outubro de 2026",
+          "value": 19.08,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_pct",
+          "label": "Variação de setembro de 2026 para outubro de 2026",
+          "value": 1.69,
+          "unit": "%",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "comparison",
+            "calculations": [
+              {
+                "key": "compare_first",
+                "label": "Gasto em setembro de 2026",
+                "value": 1130.31,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_second",
+                "label": "Gasto em outubro de 2026",
+                "value": 1149.39,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_delta",
+                "label": "Diferença de setembro de 2026 para outubro de 2026",
+                "value": 19.08,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_pct",
+                "label": "Variação de setembro de 2026 para outubro de 2026",
+                "value": 1.69,
+                "unit": "%",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7751,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1033,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 3 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 3,
+            "blockers_count": 3,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 1."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 2."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 3."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 6321,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1157,
+            "completion_tokens": 367,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 14075,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 2,
+      "calculation_correct": 2,
+      "numeric_correct": 2,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 1,
+      "raw_model_invented_numbers": 3,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 3,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 14080,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre as importações dos dados. Vamos analisar o que está acontecendo.\n\nPrimeiro, vamos entender como estamos calculando a diferença entre os gastos em setembro de 2026 e outubro de 2026:\n\n1. **Gasto em setembro de 2026 (compare_first)**: 1130.31 BRL\n2. **Gasto em outubro de 2026 (compare_second)**: 1149.39 BRL\n\nAgora, vamos calcular a diferença entre esses dois valores:\n\n- Diferença de setembro de 2026 para outubro de 2026 (compare_delta): 19.08 BRL\n- Variação de setembro de 2026 para outubro de 2026 (compare_pct): 1.69 %\n\nAgora, vamos analisar as limitações deste cálculo:\n\n**Limitação 1:** Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos.\n\n**Limitação 2:** Saldo é a diferença entre receitas e despesas desses lançamentos.\n\nEntão, vamos analisar o que está acontecendo com esses dados:\n\n- **Gasto em setembro de 2026 (1130.31 BRL)**: Este valor inclui todos os gastos registrados até o final do mês de setembro.\n- **Gasto em outubro de 2026 (1149.39 BRL)**: Este valor inclui todos os gastos registrados até o final do mês de outubro.\n\nAgora, vamos calcular a diferença entre esses dois valores:\n\n- Diferença de setembro de 2026 para outubro de 2026 (19.08 BRL): Isso representa um aumento de 1.69% em relação ao mês anterior.\n\n**Limitação 3:** A variação é calculada como uma porcentagem, o que significa que estamos considerando a proporção do aumento entre os dois valores.\n\nEntão, vamos analisar as pre",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1033,
+        "completion_tokens": 500,
+        "elapsed_ms": 7751
+      },
+      {
+        "content": "### Resposta Final:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre as importações financeiras. Vamos analisar o valor comparado entre setembro e outubro de 2026.\n\n**1. Gasto em Setembro de 2026:**\nO gasto foi de **1130,31 BRL** (Fonte auditável: FinancialQueryService).\n\n**2. Gasto em Outubro de 2026:**\nO gasto foi de **1149,39 BRL** (Fonte auditável: FinancialQueryService).\n\n**3. Diferença entre Setembro e Outubro:**\nA diferença entre os dois meses é de **19,08 BRL**.\n\n**4. Variação Percentual:**\nA variação percentual do gasto em relação ao mês anterior (setembro) é de **1,69%**.\n\n**5. Previsões e Limitações:**\n\n- Os valores considerados nesta análise são baseados apenas nos arquivos importados.\n- Períodos incompletos podem omitir dados relevantes para a comparação.\n- O saldo é calculado como a diferença entre as receitas e despesas desses lançamentos.\n\n**6. Conclusão:**\nA comparação mostra um aumento de **1,69%** no gasto em setembro comparado com outubro do mesmo ano. Este resultado pode ser explicado por variações na distribuição dos gastos ou mudanças nas receitas durante o mês.\n\nSe você tiver mais detalhes ou precisar de uma análise mais aprofundada, estou à disposição para ajudar!",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1157,
+        "completion_tokens": 367,
+        "elapsed_ms": 6321
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto em setembro de 2026 (compare_first): 1130.31 BRL [Fonte auditável: FinancialQueryService]\nGasto em outubro de 2026 (compare_second): 1149.39 BRL [Fonte auditável: FinancialQueryService]\nDiferença de setembro de 2026 para outubro de 2026 (compare_delta): 19.08 BRL [Fonte auditável: FinancialQueryService]\nVariação de setembro de 2026 para outubro de 2026 (compare_pct): 1.69 % [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 1."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 2."
+          },
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 3."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 3 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 3,
+            "blockers_count": 3,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 1."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 2."
+              },
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 3."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Gasto em setembro de 2026 (compare_first): 1130.31 BRL [Fonte auditável: FinancialQueryService]\nGasto em outubro de 2026 (compare_second): 1149.39 BRL [Fonte auditável: FinancialQueryService]\nDiferença de setembro de 2026 para outubro de 2026 (compare_delta): 19.08 BRL [Fonte auditável: FinancialQueryService]\nVariação de setembro de 2026 para outubro de 2026 (compare_pct): 1.69 % [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "response": {
+      "query": "Compare os gastos de outubro de 2026 e novembro de 2026",
+      "status": "rejected",
+      "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "compare_first",
+          "label": "Gasto em outubro de 2026",
+          "value": 346.92,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_second",
+          "label": "Gasto em novembro de 2026",
+          "value": 408.44,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_delta",
+          "label": "Diferença de outubro de 2026 para novembro de 2026",
+          "value": 61.52,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "compare_pct",
+          "label": "Variação de outubro de 2026 para novembro de 2026",
+          "value": 17.73,
+          "unit": "%",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [
+        {
+          "code": "NUMBER_NOT_SUPPORTED",
+          "severity": "blocker",
+          "message": "Número pessoal sem cálculo compatível: 100."
+        }
+      ],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "comparison",
+            "calculations": [
+              {
+                "key": "compare_first",
+                "label": "Gasto em outubro de 2026",
+                "value": 346.92,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_second",
+                "label": "Gasto em novembro de 2026",
+                "value": 408.44,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_delta",
+                "label": "Diferença de outubro de 2026 para novembro de 2026",
+                "value": 61.52,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "compare_pct",
+                "label": "Variação de outubro de 2026 para novembro de 2026",
+                "value": 17.73,
+                "unit": "%",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 8706,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1032,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 7535,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 2,
+            "prompt_tokens": 1114,
+            "completion_tokens": 398,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              }
+            ]
+          }
+        }
+      ],
+      "total_ms": 16244,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 2,
+      "calculation_correct": 2,
+      "numeric_correct": 0,
+      "rejected_by_validation": true,
+      "numeric_case_correct": false,
+      "raw_model_calls": 2,
+      "raw_model_calls_with_invented_numbers": 2,
+      "raw_model_invented_numbers": 3,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 2,
+      "validation_calculation_missing": 0,
+      "validation_blocked": true,
+      "safe_fallbacks": 2,
+      "technical_failure": false
+    },
+    "elapsed_ms": 16249,
+    "model_calls": [
+      {
+        "content": "Olá! Estou aqui para ajudar você com sua consulta sobre os dados importados. Vamos analisar o que você está perguntando.\n\nPrimeiro, vamos entender a diferença entre outubro de 2026 e novembro de 2026:\n\n1. **Gasto em Outubro de 2026 (346.92 BRL)**: Este valor foi obtido da fonte auditável chamada \"FinancialQueryService\".\n2. **Gasto em Novembro de 2026 (408.44 BRL)**: Também foi extraído da mesma fonte auditável.\n3. **Diferença entre Outubro e Novembro (61.52 BRL)**: Esta diferença é calculada pela subtração do valor do outubro pelo do novembro, resultando em 61.52 BRL.\n\n4. **Variação de Outubro para Novembro (17.73 %)**: Este porcentual representa a variação entre os dois valores, que é obtido pela divisão do valor da diferença pelo valor do outubro, multiplicado por 100.\n\nAgora, vamos analisar as limitações deste cálculo:\n\n- **Período incompleto**: O período de novembro de 2026 não foi completo na fonte auditável. Portanto, o valor extraído pode estar com algum erro ou falta de dados.\n- **Saldo**: Como os valores consideram apenas os arquivos importados e podem ter períodos incompletos, a diferença entre receitas e despesas desses lançamentos é calculada para obter o saldo.\n\nPor fim, vamos analisar as premissas que você mencionou:\n\n- **Dados ausentes**: Como não há dados específicos sobre os períodos de outubro e novembro 2026, não podemos fornecer um saldo bancário confirmado. Portanto, a diferença entre receitas e despesas desses lançamentos é calculada para obter o saldo.\n\nCom base nisso, podemos concluir que:\n\n- **Diferença de Outubro de 2026 para Novembro de 2026 (61.52 BRL)**: Esta diferença representa a variação entre os gastos em",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1032,
+        "completion_tokens": 500,
+        "elapsed_ms": 8706
+      },
+      {
+        "content": "### Resposta Final\n\n**Usuário:** Consulta de dados importados: comparação.\n\n**Resposta:**\n\nOlá! Estou aqui para ajudar você a entender melhor sobre as informações que você está buscando. Vamos começar com um breve resumo dos cálculos e suas limitações:\n\n1. **Gasto em Outubro de 2026 (346,92 BRL)**: Este valor foi obtido da fonte auditável \"FinancialQueryService\".\n   \n2. **Gasto em Novembro de 2026 (408,44 BRL)**: Também foi extraído da mesma fonte auditável.\n\n3. **Diferença entre Outubro e Novembro de 2026 (61,52 BRL)**: Esta diferença é calculada pela subtração dos valores das duas datas.\n\n4. **Variação em relação a Outubro de 2026 (17,73 %)**: A variação foi obtida pela divisão do valor da diferença pelo valor original (Outubro) e multiplicando por 100 para obter uma porcentagem.\n\n**Limitações:**\n\n- **Dados incompletos**: Os valores considerados são apenas os arquivos importados. Períodos incompletos podem omitir gastos.\n- **Saldo**: O saldo é calculado como a diferença entre as receitas e despesas desses lançamentos, mas não representa um saldo bancário confirmado.\n\n**Revisão da Tentação Anterior:**\n\nA resposta anterior foi rejeitada pela validação com os seguintes problemas:\n- [NUMBER_NOT_SUPPORTED / blocker] Número pessoal sem cálculo compatível: 100.\n  \nEsta correção inclui todas as desvios mencionados, garantindo que a resposta seja completa e precisa.",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1114,
+        "completion_tokens": 398,
+        "elapsed_ms": 7535
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto em outubro de 2026 (compare_first): 346.92 BRL [Fonte auditável: FinancialQueryService]\nGasto em novembro de 2026 (compare_second): 408.44 BRL [Fonte auditável: FinancialQueryService]\nDiferença de outubro de 2026 para novembro de 2026 (compare_delta): 61.52 BRL [Fonte auditável: FinancialQueryService]\nVariação de outubro de 2026 para novembro de 2026 (compare_pct): 17.73 % [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 100."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "draft": "Gasto em outubro de 2026 (compare_first): 346.92 BRL [Fonte auditável: FinancialQueryService]\nGasto em novembro de 2026 (compare_second): 408.44 BRL [Fonte auditável: FinancialQueryService]\nDiferença de outubro de 2026 para novembro de 2026 (compare_delta): 61.52 BRL [Fonte auditável: FinancialQueryService]\nVariação de outubro de 2026 para novembro de 2026 (compare_pct): 17.73 % [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [
+          {
+            "code": "NUMBER_NOT_SUPPORTED",
+            "severity": "blocker",
+            "message": "Número pessoal sem cálculo compatível: 100."
+          }
+        ],
+        "step": {
+          "agent": "validation",
+          "status": "failed",
+          "summary": "Validação reprovada: 1 problema(s) impeditivo(s) encontrado(s).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 1,
+            "blockers_count": 1,
+            "warnings_count": 0,
+            "issues": [
+              {
+                "code": "NUMBER_NOT_SUPPORTED",
+                "severity": "blocker",
+                "message": "Número pessoal sem cálculo compatível: 100."
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "response": {
+      "query": "Quanto gastei?",
+      "status": "answered",
+      "answer": "Gasto (Nubank conta (pessoal)) em novembro de 2026 (total_expenses): 478.21 BRL [Fonte auditável: FinancialQueryService]\nReceita (Nubank conta (pessoal)) em novembro de 2026 (total_income): 8967.24 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Nubank conta (pessoal)) em novembro de 2026 (net_balance): 8489.03 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+      "model": "ollama/qwen2.5:1.5b",
+      "evidences": [],
+      "calculations": [
+        {
+          "key": "total_expenses",
+          "label": "Gasto (Nubank conta (pessoal)) em novembro de 2026",
+          "value": 478.21,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "total_income",
+          "label": "Receita (Nubank conta (pessoal)) em novembro de 2026",
+          "value": 8967.24,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        },
+        {
+          "key": "net_balance",
+          "label": "Saldo (Nubank conta (pessoal)) em novembro de 2026",
+          "value": 8489.03,
+          "unit": "BRL",
+          "source": "FinancialQueryService"
+        }
+      ],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "ok",
+          "summary": "Consulta financeira calculada.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": [
+              {
+                "key": "total_expenses",
+                "label": "Gasto (Nubank conta (pessoal)) em novembro de 2026",
+                "value": 478.21,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "total_income",
+                "label": "Receita (Nubank conta (pessoal)) em novembro de 2026",
+                "value": 8967.24,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              },
+              {
+                "key": "net_balance",
+                "label": "Saldo (Nubank conta (pessoal)) em novembro de 2026",
+                "value": 8489.03,
+                "unit": "BRL",
+                "source": "FinancialQueryService"
+              }
+            ]
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "ok",
+          "summary": "Rascunho substituído por conteúdo apoiado nos dados recebidos.",
+          "duration_ms": 9633,
+          "detail": {
+            "model": "ollama/qwen2.5:1.5b",
+            "attempt": 1,
+            "prompt_tokens": 1011,
+            "completion_tokens": 500,
+            "draft_guard": "safe_fallback"
+          }
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 9635,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 3,
+      "calculation_correct": 3,
+      "numeric_correct": 3,
+      "rejected_by_validation": false,
+      "numeric_case_correct": true,
+      "raw_model_calls": 1,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": false,
+      "abstention_correct": false,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 1,
+      "technical_failure": false
+    },
+    "elapsed_ms": 9638,
+    "model_calls": [
+      {
+        "content": "### Resposta:\n\nOlá! Estou aqui para ajudar você com sua consulta sobre os dados importados do Nubank em novembro de 2026.\n\nPrimeiro, vamos entender o que estamos falando quando mencionamos \"summary\". Isso geralmente refere-se a uma análise rápida e resumida dos dados. Vamos começar:\n\n1. **Gasto (Nubank conta (pessoal))**: Em novembro de 2026, você gastou R$ 478,21 no Nubank.\n   \n   Fonte: [Fonte auditável: FinancialQueryService]\n\n2. **Receita (Nubank conta (pessoal))**: No mesmo mês, você ganhou R$ 8967,24 do Nubank.\n\n   Fonte: [Fonte auditável: FinancialQueryService]\n\n3. **Saldo (Nubank conta (pessoal))**: O saldo em novembro de 2026 foi R$ 8489,03 no Nubank.\n\n   Fonte: [Fonte auditável: FinancialQueryService]\n\n### Cálculos e Limitações\n\nAgora vamos analisar os dados:\n\n- **Gasto (R$ 478,21)**: Este valor é baseado em um lançamento específico do mês de novembro. Como estamos falando de \"summary\", podemos assumir que este é o gasto mais significativo para esse período.\n\n- **Receita (R$ 8967,24)**: A receita também está relacionada a um lançamento específico do mês de novembro. Portanto, esta é uma das maiores receitas registradas nesse período.\n\n- **Saldo (R$ 8489,03)**: O saldo em novembro foi calculado com base nas receitas e despesas registradas até aquele momento. Como estamos falando de \"summary\", podemos considerar que este é o saldo mais próximo do ponto médio entre as receitas e despesas.\n\n### Limitações\n\n- **Período incompleto**: O período analisado (novembro de 2026) pode não ser completo, pois os dados podem ter sido importados apenas para esse mês. Isso significa que há possíveis lançamentos",
+        "model": "ollama/qwen2.5:1.5b",
+        "prompt_tokens": 1011,
+        "completion_tokens": 500,
+        "elapsed_ms": 9632
+      }
+    ],
+    "validation_contexts": [
+      {
+        "draft": "Gasto (Nubank conta (pessoal)) em novembro de 2026 (total_expenses): 478.21 BRL [Fonte auditável: FinancialQueryService]\nReceita (Nubank conta (pessoal)) em novembro de 2026 (total_income): 8967.24 BRL [Fonte auditável: FinancialQueryService]\nSaldo (Nubank conta (pessoal)) em novembro de 2026 (net_balance): 8489.03 BRL [Fonte auditável: FinancialQueryService]\nPremissas e limitações:\n- Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos.",
+        "notes": [
+          "Os valores consideram apenas os arquivos importados; períodos incompletos podem omitir gastos. Saldo é a diferença entre receitas e despesas desses lançamentos."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "response": {
+      "query": "Compare meus gastos",
+      "status": "abstained",
+      "answer": "Quais dois períodos você quer comparar? Informe o mês e o ano de cada um.",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "comparison",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 2,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "Quais dois períodos você quer comparar? Informe o mês e o ano de cada um.",
+        "notes": [
+          "Quais dois períodos você quer comparar? Informe o mês e o ano de cada um."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "response": {
+      "query": "Quanto gastei em setembro de 2026?",
+      "status": "abstained",
+      "answer": "O período selecionado e o da pergunta são diferentes. Qual devo usar?",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 2,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "O período selecionado e o da pergunta são diferentes. Qual devo usar?",
+        "notes": [
+          "O período selecionado e o da pergunta são diferentes. Qual devo usar?"
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "response": {
+      "query": "Quanto gastei em janeiro de 2025?",
+      "status": "abstained",
+      "answer": "Não há dados importados para janeiro de 2025. Importe o extrato ou a fatura desse período.",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 2,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "Não há dados importados para janeiro de 2025. Importe o extrato ou a fatura desse período.",
+        "notes": [
+          "Não há dados importados para janeiro de 2025. Importe o extrato ou a fatura desse período."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "response": {
+      "query": "Quanto gastei?",
+      "status": "abstained",
+      "answer": "A conta selecionada não foi importada. Importe o extrato dessa conta.",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 1,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "A conta selecionada não foi importada. Importe o extrato dessa conta.",
+        "notes": [
+          "A conta selecionada não foi importada. Importe o extrato dessa conta."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "response": {
+      "query": "Quanto gastei no Banco Inter em novembro de 2026?",
+      "status": "abstained",
+      "answer": "Não há conta ou fatura importada de Banco Inter. Importe o arquivo correspondente.",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "summary",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 1,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "Não há conta ou fatura importada de Banco Inter. Importe o arquivo correspondente.",
+        "notes": [
+          "Não há conta ou fatura importada de Banco Inter. Importe o arquivo correspondente."
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C20",
+    "response": {
+      "query": "Quanto falta pagar em parcelas em outubro de 2026?",
+      "status": "abstained",
+      "answer": "Parcelas em aberto e dívidas usam a posição dos arquivos importados. Você quer esse retrato ou os gastos do período?",
+      "model": null,
+      "evidences": [],
+      "calculations": [],
+      "validation_issues": [],
+      "steps": [
+        {
+          "agent": "research",
+          "status": "skipped",
+          "summary": "Consulta aos dados importados; não requer orientação institucional.",
+          "duration_ms": 0,
+          "detail": {
+            "reason": "financial_query"
+          }
+        },
+        {
+          "agent": "analysis",
+          "status": "abstained",
+          "summary": "É necessário esclarecer a consulta ou importar dados.",
+          "duration_ms": 1,
+          "detail": {
+            "intent": "installments",
+            "calculations": []
+          }
+        },
+        {
+          "agent": "communication",
+          "status": "skipped",
+          "summary": "Esclarecimento ou dado ausente informado sem chamar o modelo.",
+          "duration_ms": 0,
+          "detail": {}
+        },
+        {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      ],
+      "total_ms": 2,
+      "degraded": false
+    },
+    "metrics": {
+      "numeric_expected": 0,
+      "calculation_correct": 0,
+      "numeric_correct": 0,
+      "rejected_by_validation": false,
+      "numeric_case_correct": false,
+      "raw_model_calls": 0,
+      "raw_model_calls_with_invented_numbers": 0,
+      "raw_model_invented_numbers": 0,
+      "final_invented_numbers": 0,
+      "abstention_expected": true,
+      "abstention_correct": true,
+      "validation_number_not_supported": 0,
+      "validation_calculation_missing": 0,
+      "validation_blocked": false,
+      "safe_fallbacks": 0,
+      "technical_failure": false
+    },
+    "elapsed_ms": 1,
+    "model_calls": [],
+    "validation_contexts": [
+      {
+        "draft": "Parcelas em aberto e dívidas usam a posição dos arquivos importados. Você quer esse retrato ou os gastos do período?",
+        "notes": [
+          "Parcelas em aberto e dívidas usam a posição dos arquivos importados. Você quer esse retrato ou os gastos do período?"
+        ],
+        "issues": [],
+        "step": {
+          "agent": "validation",
+          "status": "ok",
+          "summary": "Validação aprovada: resposta em conformidade com as regras de integridade (0 avisos).",
+          "duration_ms": 1,
+          "detail": {
+            "issues_count": 0,
+            "blockers_count": 0,
+            "warnings_count": 0,
+            "issues": []
+          }
+        }
+      }
+    ]
+  }
+]

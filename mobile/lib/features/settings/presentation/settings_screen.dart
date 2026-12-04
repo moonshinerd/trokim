@@ -5,15 +5,17 @@ import 'package:http/http.dart' as http;
 
 import '../../../core/constants/api_constants.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_health.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_motion.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../core/widgets/trokim_logo.dart';
 import '../../backup/presentation/backup_card.dart';
+import '../../demo/presentation/demo_screen.dart';
 import '../../finance/presentation/finance_controller.dart';
 
-const String appVersion = '0.1.0';
+const String appVersion = '1.0.0';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -135,7 +137,24 @@ class SettingsScreen extends StatelessWidget {
                       'apenas explica, com base em fontes oficiais.',
                 ),
               ),
-              const Reveal(index: 8, child: _About()),
+              _Section(
+                index: 8,
+                title: 'Demonstração',
+                child: ListTile(
+                  leading: const Icon(Icons.science_outlined),
+                  title: const Text('Carregar demonstração'),
+                  subtitle: const Text(
+                    'Explore três meses de dados fictícios e um comprovante.',
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          DemoScreen(apiBaseUrl: settings.apiBaseUrl),
+                    ),
+                  ),
+                ),
+              ),
+              const Reveal(index: 9, child: _About()),
             ],
           ),
         ),
@@ -590,8 +609,6 @@ class _DocumentEngineCardState extends State<_DocumentEngineCard> {
   }
 }
 
-enum _Probe { idle, loading, ok, fail }
-
 class _ConnectionCard extends StatefulWidget {
   const _ConnectionCard({this.client});
   final http.Client? client;
@@ -601,7 +618,8 @@ class _ConnectionCard extends StatefulWidget {
 }
 
 class _ConnectionCardState extends State<_ConnectionCard> {
-  _Probe _state = _Probe.idle;
+  ApiHealth? _health;
+  bool _testing = false;
   TextEditingController? _address;
   String? _addressError;
 
@@ -616,7 +634,7 @@ class _ConnectionCardState extends State<_ConnectionCard> {
       _address ??= TextEditingController(text: settings.apiBaseUrl);
 
   void _changed(SettingsController settings) {
-    _state = _Probe.idle;
+    _health = null;
     // O resumo e os extratos vêm da API: recarrega com o endereço novo.
     FinanceScope.read(context)?.load();
     _field(settings).text = settings.apiBaseUrl;
@@ -645,36 +663,57 @@ class _ConnectionCardState extends State<_ConnectionCard> {
   }
 
   Future<void> _test(SettingsController settings) async {
-    setState(() => _state = _Probe.loading);
+    setState(() => _testing = true);
     final client = widget.client ?? http.Client();
-    try {
-      final res = await client
-          .get(
-            Uri.parse('${settings.apiBaseUrl}${ApiConstants.healthEndpoint}'),
-          )
-          .timeout(const Duration(seconds: 4));
-      if (mounted) {
-        setState(
-          () => _state = res.statusCode == 200 ? _Probe.ok : _Probe.fail,
-        );
-      }
-    } on Object {
-      if (mounted) setState(() => _state = _Probe.fail);
-    } finally {
-      if (widget.client == null) client.close();
+    final result = await ApiHealth.probe(client, settings.apiBaseUrl);
+    if (widget.client == null) client.close();
+    if (mounted) {
+      setState(() {
+        _health = result;
+        _testing = false;
+      });
     }
+  }
+
+  /// Rótulo e cor do resultado; as linhas de detalhe vêm em [_details].
+  (String, Color) _verdict(AppColors c) {
+    final h = _health;
+    if (_testing) return ('Testando…', c.muted);
+    if (h == null) return ('Não testado', c.muted);
+    if (!h.reachable) return ('Sem conexão com a API', AppTheme.negative);
+    if (h.allOk) return ('Conectado', AppTheme.positive);
+    return ('API no ar, com restrições', AppTheme.gold);
+  }
+
+  List<String> _details() {
+    final h = _health;
+    if (_testing || h == null) return const [];
+    if (!h.reachable) {
+      return const [
+        'A API não respondeu. Confira se ela está ligada (make api-run ou '
+            'make up) e se o endereço acima está certo. No emulador use '
+            '10.0.2.2; no celular, o IP do computador na mesma rede.',
+      ];
+    }
+    return [
+      if (h.languageModel != null)
+        h.languageModel!
+            ? 'Modelo de linguagem: disponível.'
+            : 'Modelo de linguagem: fora do ar. O chat responde só com as '
+                  'fontes e os cálculos.',
+      if (h.ocr != null)
+        h.ocr!
+            ? 'Leitura de fotos e PDFs (OCR): disponível.'
+            : 'Leitura de fotos e PDFs (OCR): indisponível na API.',
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final settings = SettingsScope.of(context);
-    final (label, color) = switch (_state) {
-      _Probe.idle => ('Não testado', c.muted),
-      _Probe.loading => ('Testando…', c.muted),
-      _Probe.ok => ('Conectado', AppTheme.positive),
-      _Probe.fail => ('Sem conexão com a API', AppTheme.negative),
-    };
+    final (label, color) = _verdict(c);
+    final details = _details();
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -758,9 +797,7 @@ class _ConnectionCardState extends State<_ConnectionCard> {
                 ),
               ),
               FilledButton(
-                onPressed: _state == _Probe.loading
-                    ? null
-                    : () => _test(settings),
+                onPressed: _testing ? null : () => _test(settings),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppTheme.gold,
                   foregroundColor: AppTheme.forest,
@@ -775,6 +812,14 @@ class _ConnectionCardState extends State<_ConnectionCard> {
               ),
             ],
           ),
+          for (final line in details)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                line,
+                style: TextStyle(fontSize: 12.5, color: c.muted),
+              ),
+            ),
         ],
       ),
     );
@@ -792,13 +837,29 @@ class _About extends StatelessWidget {
         const TrokimMark(size: 64),
         const SizedBox(height: 10),
         const Text(
-          'Trokim',
+          'Sobre o Trokim',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 2),
         Text(
           'Versão $appVersion · Challenge 2 · TIC-IA 2026',
           style: TextStyle(fontSize: 12.5, color: context.colors.muted),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'O Trokim é uma ferramenta de educação financeira e não oferece '
+          'aconselhamento financeiro.',
+          textAlign: TextAlign.center,
+        ),
+        TextButton(
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: 'Trokim',
+            applicationVersion: appVersion,
+            applicationLegalese:
+                'Mascote: CC0. Fonte Plus Jakarta Sans: SIL OFL 1.1.',
+          ),
+          child: const Text('Licenças'),
         ),
       ],
     ),

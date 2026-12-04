@@ -1,6 +1,7 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/library_sync.dart';
 import '../../categories/domain/ledger_entry.dart';
+import '../../budget_scenarios/domain/scenario_models.dart';
 import '../domain/finance_models.dart';
 import '../domain/library_models.dart';
 
@@ -66,6 +67,15 @@ class FinanceRepository {
         category,
         applyToMerchant: applyToMerchant,
       ),
+    ),
+  );
+
+  Future<ScenarioComparison> compareScenarios({
+    Map<String, num> cuts = const {},
+    num? emergencyGoal,
+  }) => _run(
+    (client) async => ScenarioComparison.fromJson(
+      await client.compareScenarios(cuts: cuts, emergencyGoal: emergencyGoal),
     ),
   );
 

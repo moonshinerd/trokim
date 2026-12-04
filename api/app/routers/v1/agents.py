@@ -12,7 +12,7 @@ from app.services.agents.communication import CommunicationAgent
 from app.services.agents.orchestrator import Orchestrator
 from app.services.agents.research import ResearchAgent
 from app.services.agents.validation import ValidationAgent
-from app.services.library_service import LIBRARY
+from app.services.library_service import LIBRARY, Library
 
 router = APIRouter(prefix="/agents", tags=["Multi-Agent System"])
 
@@ -27,6 +27,10 @@ class AgentAskRequest(FinancialFilters):
         ),
         examples=["Como montar uma reserva de emergência e quanto tempo leva?"],
     )
+
+
+def get_session_library() -> Library:
+    return LIBRARY
 
 
 def get_orchestrator() -> Orchestrator:
@@ -53,6 +57,7 @@ async def ask_multiagent_system(
     request: AgentAskRequest,
     connection: Request,
     orchestrator: Annotated[Orchestrator, Depends(get_orchestrator)],
+    library: Annotated[Library, Depends(get_session_library)],
 ) -> MultiAgentResponse:
     try:
         response = await run_while_connected(
@@ -60,7 +65,7 @@ async def ask_multiagent_system(
             AgentQueryService(orchestrator).run(
                 request.message,
                 document_uid=request.document_uid,
-                library=LIBRARY,
+                library=library,
                 filters=FinancialFilters(
                     account_id=request.account_id, owner=request.owner, period=request.period
                 ),
@@ -72,12 +77,14 @@ async def ask_multiagent_system(
             detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
         ) from exc
 
-    # Se a etapa de comunicação falhou por indisponibilidade do modelo
-    for step in response.steps:
-        if step.agent == "communication" and step.status == "failed":
-            raise HTTPException(
-                status_code=503,
-                detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
-            )
+    # Sem modelo e sem nada recuperado ou calculado, não há o que mostrar (503). Com conteúdo,
+    # o orquestrador já devolveu a resposta extrativa em modo degradado.
+    if not response.degraded:
+        for step in response.steps:
+            if step.agent == "communication" and step.status == "failed":
+                raise HTTPException(
+                    status_code=503,
+                    detail="O modelo de linguagem está indisponível no momento. Tente novamente.",
+                )
 
     return response

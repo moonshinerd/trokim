@@ -5,7 +5,11 @@ mobile
 docs
 overrides
 research/rag_benchmark
-research/synthetic_data
+research/synthetic_data/*
+!research/synthetic_data/demo_snapshot.json
+!research/synthetic_data/document_images/
+research/synthetic_data/document_images/*
+!research/synthetic_data/document_images/D01.png
 research/cnpj
 **/.venv
 **/__pycache__
