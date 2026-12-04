@@ -44,15 +44,27 @@ Future<void> main() async {
         controller: finance,
         child: TrokimApp(
           firstLoad: firstLoad,
-          monitor: ConnectionMonitor(
-            baseUrl: () => settings.apiBaseUrl,
-            interval: const Duration(seconds: 30),
-          )..start(),
+          monitor: _monitorFor(settings),
           sharedFiles: SharedFileReceiver(),
         ),
       ),
     ),
   );
+}
+
+/// Acompanha a API e confere de novo assim que o endereço muda em Ajustes.
+ConnectionMonitor _monitorFor(SettingsController settings) {
+  final monitor = ConnectionMonitor(
+    baseUrl: () => settings.apiBaseUrl,
+    interval: const Duration(seconds: 30),
+  )..start();
+  var url = settings.apiBaseUrl;
+  settings.addListener(() {
+    if (settings.apiBaseUrl == url) return;
+    url = settings.apiBaseUrl;
+    monitor.check();
+  });
+  return monitor;
 }
 
 class TrokimApp extends StatelessWidget {

@@ -14,7 +14,10 @@ class SettingsController extends ChangeNotifier {
       _importTutorial = _prefs?.getBool(_kImportTutorial) ?? true,
       _documentEngine = _decodeEngine(_prefs?.getString(_kDocumentEngine)),
       _remoteConsent = _prefs?.getBool(_kRemoteConsent) ?? false,
-      _onboardingDone = _prefs?.getBool(_kOnboarding) ?? false,
+      // Quem já tinha preferências salvas (atualizou o app) não vê as boas-vindas.
+      _onboardingDone =
+          _prefs?.getBool(_kOnboarding) ??
+          (_prefs?.getKeys().isNotEmpty ?? false),
       _apiBaseUrl = _decodeUrl(_prefs?.getString(_kApiUrl));
 
   /// Sem persistência (testes).

@@ -44,7 +44,8 @@ class ApiHealth {
       if (item is! Map) return null;
       return switch (item['status']) {
         'unavailable' => false,
-        'ok' || 'unknown' || 'disabled' => true,
+        'ok' => true,
+        // Desligado ou não sondado: não afirma que está disponível.
         _ => null,
       };
     }

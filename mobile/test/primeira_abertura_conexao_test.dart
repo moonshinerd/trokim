@@ -64,6 +64,17 @@ void main() {
       expect(fora.allOk, isFalse);
     });
 
+    test('componente desligado ou não sondado não vira "disponível"', () {
+      final h = ApiHealth.fromJson({
+        'components': {
+          'language_model': {'status': 'unknown'},
+          'ocr': {'status': 'disabled'},
+        },
+      });
+      expect(h.languageModel, isNull);
+      expect(h.ocr, isNull);
+    });
+
     test('API antiga, sem components, conta como no ar', () {
       expect(ApiHealth.fromJson({'status': 'healthy'}).allOk, isTrue);
       expect(ApiHealth.fromJson(null).allOk, isTrue);
@@ -219,6 +230,13 @@ void main() {
       await abre(tester, (v) => importar = v);
       await tester.tap(find.text('Pular'));
       expect(importar, isFalse);
+    });
+
+    test('quem já tinha preferências salvas não vê as boas-vindas', () async {
+      SharedPreferences.setMockInitialValues({'theme_mode': 'dark'});
+      final s = await SettingsController.load();
+      expect(s.onboardingDone, isTrue);
+      s.dispose();
     });
 
     test('aparece uma única vez: o aviso fica salvo no aparelho', () async {
