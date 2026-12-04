@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/icon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -725,6 +725,33 @@
     
   
   Matrizes de Risco e Mitigação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seguranca-e-riscos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segurança, Privacidade e Riscos
 
     
   </span>
@@ -1587,6 +1614,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         O que o benchmark mostrou
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-indisponivel-modo-degradado" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modelo indisponível (modo degradado)
       </span>
     </span>
   </a>
@@ -2583,6 +2621,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0027-cenarios-health-e-modo-degradado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0027 – Cenários, Saúde e Modo Degradado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2692,6 +2757,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         O que o benchmark mostrou
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-indisponivel-modo-degradado" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modelo indisponível (modo degradado)
       </span>
     </span>
   </a>
@@ -2829,6 +2905,12 @@ números inventados, mas deixa a resposta pouco natural e o F1 de tokens baixo. 
 em cada tentativa, a resposta original do modelo (<code>llm_responses</code>) e o rascunho enviado ao
 Validation (<code>drafts</code>), o que permite ver o que foi trocado. Aceitar paráfrase com citação
 verificada é o próximo passo (<a href="../../pesquisa/resultados/#8-semana-4-multiagente-nos-30-casos-da-comparacao">Histórico de resultados</a>).</p>
+<h2 id="modelo-indisponivel-modo-degradado">Modelo indisponível (modo degradado)<a class="headerlink" href="#modelo-indisponivel-modo-degradado" title="Permanent link">&para;</a></h2>
+<p>Se o provedor de linguagem falha, o Orchestrator não devolve erro quando já há conteúdo: usa
+<code>CommunicationAgent.degraded_draft</code>, que reúne só trechos literais citados, resultados
+determinísticos e premissas (o mesmo conteúdo do rascunho seguro). O Validation roda normalmente,
+a resposta ganha o aviso "Modo sem modelo de linguagem" e <code>degraded: true</code>. Sem evidência, cálculo
+nem premissa, a API mantém o 503. Decisão na <a href="../../adr/0027-cenarios-health-e-modo-degradado/">ADR 0027</a>.</p>
 <h2 id="limitacoes">Limitações<a class="headerlink" href="#limitacoes" title="Permanent link">&para;</a></h2>
 <p>Um modelo pequeno pode inventar conteúdo, parafrasear, omitir citações ou alterar números apesar do prompt. A checagem reduz esse risco ao rejeitar formatos que não consegue validar literalmente, mas pode produzir respostas pouco naturais ou incompletas. Os trechos usados na execução são resumos editoriais da base de conhecimento; consulte as fontes originais no <a href="../../rag/catalogo/">catálogo do RAG</a>.</p>
 <h2 id="testes-automatizados">Testes automatizados<a class="headerlink" href="#testes-automatizados" title="Permanent link">&para;</a></h2>
@@ -2900,7 +2982,7 @@ verificada é o próximo passo (<a href="../../pesquisa/resultados/#8-semana-4-m
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.top","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
     

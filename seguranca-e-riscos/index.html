@@ -1,0 +1,3118 @@
+
+
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Assistente financeiro pessoal de código aberto com privacidade local-first e RAG (Challenge 2 - Qualidade de Vida)">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../pesquisa/matrizes/">
+      
+      
+        <link rel="next" href="../pesquisa/comparacao-llm-rag/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/icon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Segurança, Privacidade e Riscos - Trokim</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Pular para conteúdo
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="./.." title="Trokim" class="md-header__button md-logo" aria-label="Trokim" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="Trokim">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegação</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Trokim
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Segurança, Privacidade e Riscos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Alternar para modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Alternar para modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Alternar para modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Pesquisar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Pesquisar">
+  <button type="button" class="md-search__button">
+    Pesquisar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/moonshinerd/trokim" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../apresentacao/" class="md-tabs__link">
+        
+  
+  Apresentação Executiva
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../planejamento/" class="md-tabs__link">
+        
+  
+  Planejamento
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../guia-de-uso/" class="md-tabs__link">
+        
+  
+  Guia de Uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../prototipo/" class="md-tabs__link">
+        
+  
+  Protótipo do aplicativo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../pesquisa/guiding-questions/" class="md-tabs__link">
+          
+  
+  Pesquisa
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../requisitos/" class="md-tabs__link">
+        
+  
+  Requisitos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../processo/cbl/" class="md-tabs__link">
+        
+  
+  Processo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../atas/" class="md-tabs__link">
+          
+  
+  Atas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../arquitetura/" class="md-tabs__link">
+          
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../agentes/" class="md-tabs__link">
+          
+  
+  Agentes (Semana 4 e 5)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../rag/" class="md-tabs__link">
+          
+  
+  Base RAG (Semana 2)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../glossario/" class="md-tabs__link">
+        
+  
+  Glossário
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../adr/" class="md-tabs__link">
+          
+  
+  Decisões (ADRs)
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Trokim" class="md-nav__button md-logo" aria-label="Trokim" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="Trokim">
+
+    </a>
+    Trokim
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/moonshinerd/trokim" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Início
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apresentacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apresentação Executiva
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planejamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Planejamento
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-de-uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guia de Uso
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prototipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Protótipo do aplicativo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pesquisa
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Pesquisa
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/guiding-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perguntas Norteadoras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/matrizes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Matrizes de Risco e Mitigação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segurança, Privacidade e Riscos
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segurança, Privacidade e Riscos
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+    
+    
+    
+      
+    
+    
+      <label class="md-nav__title" for="__toc">
+        <span class="md-nav__icon md-icon"></span>
+        Índice
+      </label>
+      <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+        
+          <li class="md-nav__item">
+  <a href="#1-resumo-executivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Resumo Executivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-varredura-executada-e-comandos-reproduziveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Varredura Executada e Comandos Reproduzíveis
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Varredura Executada e Comandos Reproduzíveis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-segredos-cpfs-e-e-mails-na-arvore-atual" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1. Segredos, CPFs e e-mails na árvore atual
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-varredura-no-historico-git-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2. Varredura no histórico Git completo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-auditoria-de-dependencias-api-e-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3. Auditoria de dependências (<code>api/</code> e <code>mobile/</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-achados-e-severidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Achados e Severidade
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-controles-de-privacidade-e-seguranca-verificados" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Controles de Privacidade e Segurança Verificados
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-estado-final-dos-riscos-da-matriz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Estado Final dos Riscos da Matriz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/comparacao-llm-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Comparação LLM × RAG (Semana 3)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histórico de Resultados e Gráficos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/gabarito-multiagente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gabarito Multiagente (Semana 4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/gabarito-multimodal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gabarito Multimodal (Semana 5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pesquisa/gabarito-chat-dados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gabarito do Chat com os Dados (Semana 5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fontes e Referências
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Requisitos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processo/cbl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Processo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Atas
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Atas
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Índice
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas/ata01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ata 01 – Alinhamento Inicial (26/10)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas/ata02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ata 02 – Checkpoint Semana 2 (06/11)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas/ata03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ata 03 – Planejamento Semana 3 (09/11)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Arquitetura
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Arquitetura
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Visão Geral
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/mapa-do-sistema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mapa do Sistema
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/categorias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Categorias dos Gastos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agentes (Semana 4 e 5)
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Agentes (Semana 4 e 5)
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Visão Geral
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/orquestrador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Orquestrador e Contratos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/research-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Research Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/analysis-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/validation-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validation Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/communication-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Communication Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/document-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Document Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Base RAG (Semana 2)
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Base RAG (Semana 2)
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mecanismo e Fontes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/catalogo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catálogo de Fontes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossário
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Decisões (ADRs)
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Decisões (ADRs)
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Índice
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0001-flutter-android/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0001 – Flutter para Android
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0002-fastapi-sqlite-local/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0002 – FastAPI e SQLite Local
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0003-rag-fontes-oficiais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0003 – Fontes Oficiais no RAG
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0004-calculos-deterministicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0004 – Cálculos Determinísticos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0005-importacao-local-ofx-pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0005 – Importação Local de OFX e PDF
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0006-curadoria-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0006 – Curadoria e Benchmark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0007-banco-vetorial-embeddings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0007 – Banco Vetorial e Embeddings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0008-material-comparativo-versionado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0008 – Material Comparativo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0009-sintese-generativa-local/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0009 – Síntese Generativa Local
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0010-ci-em-runners-hospedados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0010 – CI em Runners Hospedados
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0011-identidade-visual-e-tema-do-sistema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0011 – Identidade Visual e Tema
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0012-mascote-onca-e-arte-de-marca-livre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0012 – Mascote e Arte Livre
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0013-preferencias-locais-e-aba-de-ajustes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0013 – Preferências e Ajustes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0014-historico-de-conversas-e-titulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0014 – Histórico de Conversas e Títulos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0015-dados-reais-importacao-e-endereco-da-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0015 – Dados Reais e Endereço da API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0016-arquitetura-multiagente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0016 – Arquitetura Multiagente
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0017-perfis-de-banco-e-natureza-do-lancamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0017 – Perfis de Banco e Natureza
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0018-contas-periodos-transferencias-e-visoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0018 – Contas, Períodos e Transferências
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0019-orm-e-migracoes-numeradas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0019 – ORM e Migrações Numeradas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0020-categorizacao-por-cnae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0020 – Categorização por CNAE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0021-visao-e-ocr-modulares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0021 – Leitura de Imagem Modular (OCR e Visão)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0022-registro-de-perfis-e-niveis-de-suporte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0022 – Perfis de Banco e Níveis de Suporte
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0023-contexto-do-usuario-no-chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0023 – Contexto do Usuário no Chat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0024-persistencia-local-e-backup-criptografado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0024 – Persistência Local e Backup Criptografado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0025 – Armazenamento no Aparelho e API sem Estado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0026-confirmacao-e-consulta-de-documentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0026 – Confirmação e Consulta de Documentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0027-cenarios-health-e-modo-degradado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0027 – Cenários, Saúde e Modo Degradado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+    
+    
+    
+      
+    
+    
+      <label class="md-nav__title" for="__toc">
+        <span class="md-nav__icon md-icon"></span>
+        Índice
+      </label>
+      <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+        
+          <li class="md-nav__item">
+  <a href="#1-resumo-executivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Resumo Executivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-varredura-executada-e-comandos-reproduziveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Varredura Executada e Comandos Reproduzíveis
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Varredura Executada e Comandos Reproduzíveis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-segredos-cpfs-e-e-mails-na-arvore-atual" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1. Segredos, CPFs e e-mails na árvore atual
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-varredura-no-historico-git-completo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2. Varredura no histórico Git completo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-auditoria-de-dependencias-api-e-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3. Auditoria de dependências (<code>api/</code> e <code>mobile/</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-achados-e-severidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Achados e Severidade
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-controles-de-privacidade-e-seguranca-verificados" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Controles de Privacidade e Segurança Verificados
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-estado-final-dos-riscos-da-matriz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Estado Final dos Riscos da Matriz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="seguranca-privacidade-lgpd-e-matriz-de-riscos">Segurança, Privacidade (LGPD) e Matriz de Riscos<a class="headerlink" href="#seguranca-privacidade-lgpd-e-matriz-de-riscos" title="Permanent link">&para;</a></h1>
+<p>Registro da revisão sistemática de segurança, privacidade e dependências executada em <strong>04/12/2026</strong> (issue <a href="https://github.com/moonshinerd/trokim/issues/129">#129</a>, Semana 7), cobrindo o código-fonte, o histórico Git, a configuração da API, o armazenamento no aplicativo, as dependências de terceiros e o estado final dos riscos do projeto <strong>Trokim</strong>.</p>
+<hr />
+<h2 id="1-resumo-executivo">1. Resumo Executivo<a class="headerlink" href="#1-resumo-executivo" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Segredos e dados reais no repositório e no histórico:</strong> <strong>nenhum achado</strong>. Todas as ocorrências de padrão de CPF correspondem exclusivamente a valores sintéticos de teste (<code>000.000.000-00</code>, <code>123.456.789-00</code> e <code>123.456.789-09</code>); nenhum segredo (<code>sk-</code>, <code>sk-or-v1-</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, chaves privadas) ou extrato real foi encontrado na árvore atual nem no histórico Git.</li>
+<li><strong>Achados críticos ou altos abertos:</strong> <strong>0</strong>.</li>
+<li><strong>Achados médios e baixos registrados:</strong> 5 itens (1 dependência transitiva Python com CVEs em <code>filelock 3.32.7</code>, política de CORS permissiva para uso local, ausência de teto explícito de bytes em <code>/v1/transactions/upload</code>, <code>flutter pub outdated</code> indisponível no ambiente da auditoria e ausência de arquivo <code>LICENSE</code> na raiz). Todos estão detalhados na <a href="#3-achados-e-severidade">Seção 3</a>.</li>
+<li><strong>Fronteira de privacidade:</strong> verificada conforme as <a href="../adr/0002-fastapi-sqlite-local/">ADRs 0002</a>, <a href="../adr/0021-visao-e-ocr-modulares/">0021</a>, <a href="../adr/0023-contexto-do-usuario-no-chat/">0023</a>, <a href="../adr/0024-persistencia-local-e-backup-criptografado/">0024</a> e <a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">0025</a>.</li>
+</ul>
+<hr />
+<h2 id="2-varredura-executada-e-comandos-reproduziveis">2. Varredura Executada e Comandos Reproduzíveis<a class="headerlink" href="#2-varredura-executada-e-comandos-reproduziveis" title="Permanent link">&para;</a></h2>
+<p>Todas as checagens abaixo foram executadas na raiz do repositório em <strong>04/12/2026</strong> (sobre a branch a partir da <code>main</code> em <code>929f497</code>):</p>
+<h3 id="21-segredos-cpfs-e-e-mails-na-arvore-atual">2.1. Segredos, CPFs e e-mails na árvore atual<a class="headerlink" href="#21-segredos-cpfs-e-e-mails-na-arvore-atual" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Chaves e atribuições de variáveis de segredo na árvore versionada</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span>-E<span class="w"> </span><span class="s2">"(sk-[A-Za-z0-9_-]{16,}|sk-or-v1-[A-Za-z0-9]{16,}|OPENAI_API_KEY\s*=\s*[^[:space:]#]|OPENROUTER_API_KEY\s*=\s*[^[:space:]#]|LLM_API_KEY\s*=\s*[^[:space:]#]|VISION_API_KEY\s*=\s*[^[:space:]#])"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Padrão de CPF (000.000.000-00) — contagem de valores distintos</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>git<span class="w"> </span>grep<span class="w"> </span>-h<span class="w"> </span>-o<span class="w"> </span>-E<span class="w"> </span><span class="s2">"[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Padrão de e-mail na árvore versionada</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>git<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span>-E<span class="w"> </span><span class="s2">"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"</span>
+</span></code></pre></div>
+<p><strong>Resultado na árvore atual:</strong>
+- <strong>Chaves/tokens:</strong> apenas 2 referências documentais/de leitura de variável de ambiente (<code>OPENROUTER_API_KEY=...</code> em <code>mobile/VALIDACAO_CHAT_GENERATIVO.md</code> e <code>os.environ["OPENROUTER_API_KEY"]</code> em <code>mobile/homologacao/roteiro_web.py</code>). Nenhum valor real de chave.
+- <strong>CPFs:</strong> apenas 3 padrões fictícios de teste (<code>000.000.000-00</code> em 206 ocorrências no gabarito/resultados sintéticos de <code>research/</code>, <code>123.456.789-00</code> em 6 testes unitários e <code>123.456.789-09</code> em 1 teste de remoção de CPF). Nenhum CPF real.
+- <strong>E-mails:</strong> apenas 1 exemplo genérico de máquina (<code>aluno1@PBIA01.local</code>) em <code>AGENTS.md</code>. Nenhum e-mail pessoal ou corporativo real em arquivos versionados.</p>
+<h3 id="22-varredura-no-historico-git-completo">2.2. Varredura no histórico Git completo<a class="headerlink" href="#22-varredura-no-historico-git-completo" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Chaves sk-, tokens OpenRouter, chaves Google/GitHub, blocos PRIVATE KEY e atribuições diretas</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>log<span class="w"> </span>-p<span class="w"> </span>--all<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^\+"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s2">"^\+\+\+"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"(sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|gho_[A-Za-z0-9]{36}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|OPENAI_API_KEY=[A-Za-z0-9]|OPENROUTER_API_KEY=[A-Za-z0-9])"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># CPFs distintos em todo o histórico</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>log<span class="w"> </span>-p<span class="w"> </span>--all<span class="w"> </span>-G<span class="w"> </span><span class="s2">"[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span>-E<span class="w"> </span><span class="s2">"[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># Verificação de regras do .gitignore para arquivos de ambiente</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>git<span class="w"> </span>check-ignore<span class="w"> </span>-v<span class="w"> </span>.env<span class="w"> </span>api/.env<span class="w"> </span>deploy/.env
+</span></code></pre></div>
+<p><strong>Resultado no histórico Git:</strong>
+- <strong>Chaves/segredos:</strong> 0 ocorrências em todos os commits.
+- <strong>CPFs:</strong> apenas os mesmos 3 valores fictícios de teste (<code>000.000.000-00</code>, <code>123.456.789-00</code> e <code>123.456.789-09</code>).
+- <strong><code>.gitignore</code>:</strong> <code>.env</code>, <code>api/.env</code> e <code>deploy/.env</code> são ignorados pela regra <code>.env</code> (<code>.gitignore</code>, linha 2), assim como <code>*.env.local</code>, <code>*.db</code>, <code>*.sqlite</code>, <code>*.sqlite3</code> e <code>api/data/</code>. Os arquivos <code>api/.env.example</code> e <code>deploy/.env.example</code> não contêm segredos e mantêm <code>VISION_ALLOW_REMOTE=false</code>.</p>
+<h3 id="23-auditoria-de-dependencias-api-e-mobile">2.3. Auditoria de dependências (<code>api/</code> e <code>mobile/</code>)<a class="headerlink" href="#23-auditoria-de-dependencias-api-e-mobile" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Auditoria de vulnerabilidades Python no ambiente travado de api/</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>api<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>pip-audit<span class="w"> </span>pip-audit
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">cd</span><span class="w"> </span>api<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>tree<span class="w"> </span>--invert<span class="w"> </span>--package<span class="w"> </span>filelock
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Auditoria Flutter (verificação de disponibilidade no ambiente)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>which<span class="w"> </span>flutter<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>mobile<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>flutter<span class="w"> </span>pub<span class="w"> </span>outdated<span class="o">)</span>
+</span></code></pre></div>
+<p><strong>Resultado:</strong>
+- <strong>Backend (<code>api/</code>):</strong> <code>pip-audit</code> identificou <strong>13 CVEs em 1 dependência transitiva</strong> (<code>filelock 3.32.7</code>), trazida por <code>huggingface-hub 1.33.0</code> (via <code>fastembed 0.9.1</code> e <code>litellm 1.108.0</code>) e diretamente por <code>litellm 1.108.0</code>. Todas as 13 CVEs (<code>CVE-2026-112907</code> a <code>CVE-2026-112913</code>, <code>CVE-2026-112915</code>, <code>CVE-2026-112935</code>, <code>CVE-2026-112936</code>, <code>CVE-2026-112938</code> a <code>CVE-2026-112940</code>) têm correção em <strong><code>filelock 4.2.1</code></strong> (sendo <code>CVE-2026-112936</code> corrigida em <code>4.0.9</code>). Nenhuma outra dependência de <code>api/</code> apresentou vulnerabilidade conhecida.
+- <strong>Mobile (<code>mobile/</code>):</strong> o SDK <code>flutter</code> não estava instalado na máquina desta auditoria (<code>flutter: command not found</code>), impossibilitando a execução local de <code>flutter pub outdated</code>. As dependências declaradas em <code>mobile/pubspec.yaml</code> e travadas em <code>mobile/pubspec.lock</code> foram inspecionadas manualmente (sem segredos, sem chaves embutidas e com pacotes criptográficos oficiais <code>cryptography</code> e <code>flutter_secure_storage</code>).</p>
+<hr />
+<h2 id="3-achados-e-severidade">3. Achados e Severidade<a class="headerlink" href="#3-achados-e-severidade" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th>Área</th>
+<th>Achado</th>
+<th style="text-align: center;">Severidade</th>
+<th>Evidência</th>
+<th>Estado / Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>SEC-01</strong></td>
+<td>Dependências (<code>api/</code>)</td>
+<td><code>filelock 3.32.7</code> possui 13 CVEs conhecidas relacionadas a permissões de diretórios de lock (<code>StrictSoftFileLock</code> sob <code>umask 000</code> em hosts multiusuário)</td>
+<td style="text-align: center;"><strong>Média</strong></td>
+<td><code>uv run --with pip-audit pip-audit</code> (dependência transitiva de <code>huggingface-hub 1.33.0</code> e <code>litellm 1.108.0</code>)</td>
+<td><strong>Aberto (mitigado no uso local/contêiner):</strong> no uso monousuário ou no contêiner Docker com usuário dedicado <code>trokim</code>, o vetor local de outro usuário não se aplica. Recomendação: atualizar <code>filelock&gt;=4.2.1</code> em <code>api/uv.lock</code> antes da release <code>v1.0.0</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>SEC-02</strong></td>
+<td>API (<code>CORS</code>)</td>
+<td><code>CORSMiddleware</code> configurado com <code>allow_origins=["*"]</code> e <code>allow_credentials=True</code> em <code>api/app/main.py</code></td>
+<td style="text-align: center;"><strong>Média</strong></td>
+<td><code>api/app/main.py</code> (linhas 38–44)</td>
+<td><strong>Corrigido em 04/12/2026 (parcial):</strong> <code>allow_credentials</code> passou a <code>False</code> (o app não usa cookies). <code>allow_origins=["*"]</code> segue aceito para execução local: a API faz bind padrão em <code>127.0.0.1:8000</code> (tanto em <code>make api-run</code> quanto em <code>deploy/docker-compose.yml</code>). Caso seja exposta em rede local ou servidor compartilhado, restringir <code>allow_origins</code> às origens confiáveis e desabilitar <code>allow_credentials</code> quando <code>*</code> estiver ativo.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>SEC-03</strong></td>
+<td>API (uploads de extratos)</td>
+<td><code>POST /v1/transactions/upload</code> e <code>POST /v1/transactions/inspect</code> chamam <code>await file.read()</code> sem limite explícito de tamanho em bytes, e repassam <code>str(e)</code> no HTTP 400 em erros de parser</td>
+<td style="text-align: center;"><strong>Baixa</strong></td>
+<td><code>api/app/routers/v1/transactions.py</code> (linhas 97, 104, 134, 145)</td>
+<td><strong>Corrigido em 04/12/2026:</strong> <code>/transactions/upload</code> e <code>/transactions/inspect</code> leem com teto de 20 MiB (HTTP 413) e devolvem mensagem padronizada, sem <code>str(e)</code>, com testes em <code>api/tests/test_e2e_fluxo_completo.py</code>. Antes: mitigado pela operação local-first. Recomenda-se aplicar teto explícito de bytes (ex.: 20 MiB, como em <code>/v1/documents/extract</code>) e mensagem padronizada de erro sem expor detalhes internos de exceção.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>SEC-04</strong></td>
+<td>Dependências (<code>mobile/</code>)</td>
+<td><code>flutter pub outdated</code> não pôde ser executado no ambiente desta revisão por ausência do binário <code>flutter</code></td>
+<td style="text-align: center;"><strong>Baixa</strong></td>
+<td><code>which flutter</code> retornou não encontrado; <code>mobile/pubspec.yaml</code> e <code>mobile/pubspec.lock</code> presentes</td>
+<td><strong>Aberto:</strong> executar <code>cd mobile &amp;&amp; flutter pub outdated</code> em máquina com Flutter 3.50.0 (ou durante a homologação #127) e registrar se há pacotes com correções de segurança pendentes.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>SEC-05</strong></td>
+<td>Licenciamento</td>
+<td>Ausência de arquivo <code>LICENSE</code> na raiz do repositório</td>
+<td style="text-align: center;"><strong>Baixa</strong></td>
+<td>Raiz do repositório sem <code>LICENSE</code>; arte da mascote sob <strong>CC0</strong> e fonte <em>Plus Jakarta Sans</em> sob <strong>SIL OFL 1.1</strong> (<a href="../referencias/#6-creditos-de-arte">Referências</a>, RNF11 atendido)</td>
+<td><strong>Aberto:</strong> já sinalizado no rodapé do <code>README.md</code>. Adicionar arquivo <code>LICENSE</code> explícito na release <code>v1.0.0</code> (issue #137).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>SEC-06</strong></td>
+<td>Segredos e PII</td>
+<td>Varredura na árvore e no histórico Git por chaves de API, tokens, CPFs e e-mails reais</td>
+<td style="text-align: center;"><strong>Informativa (Limpo)</strong></td>
+<td>Comandos da Seção 2; <code>.gitignore</code> cobre <code>.env</code>, <code>api/.env</code>, <code>deploy/.env</code> e <code>*.db</code></td>
+<td><strong>Concluído:</strong> 0 segredos e 0 dados pessoais reais encontrados.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-controles-de-privacidade-e-seguranca-verificados">4. Controles de Privacidade e Segurança Verificados<a class="headerlink" href="#4-controles-de-privacidade-e-seguranca-verificados" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Controle</th>
+<th>Implementação verificada</th>
+<th>Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Isolamento local e sem rede no boot</strong></td>
+<td>A API não abre conexão externa ao iniciar (cópia local da tabela de custos do LiteLLM em <code>api/app/__init__.py</code>, verificada por <code>api/tests/test_sem_rede_na_abertura.py</code>). No Docker, os embeddings já vêm baixados na imagem (<code>deploy/Dockerfile</code>) e o processo roda como usuário sem privilégios (<code>trokim</code>).</td>
+<td><a href="../adr/0002-fastapi-sqlite-local/">ADR 0002</a>, <a href="../adr/0021-visao-e-ocr-modulares/">ADR 0021</a>, RNF01</td>
+</tr>
+<tr>
+<td><strong>Armazenamento cifrado no aparelho</strong></td>
+<td>A biblioteca do usuário é gravada na pasta privada do app cifrada em <strong>AES-256-GCM</strong>, com a chave protegida no armazenamento seguro do sistema (<code>flutter_secure_storage</code>). Arquivo adulterado ou sem chave é posto em quarentena (<code>biblioteca.trokim.corrompido</code>) sem sobrescrever. Backup automático do Android desabilitado.</td>
+<td><a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">ADR 0025</a>, <code>mobile/lib/core/storage/</code></td>
+</tr>
+<tr>
+<td><strong>Backup criptografado <code>.trokim</code></strong></td>
+<td>Exportação e restauração via <code>POST /v1/backup/export</code> e <code>POST /v1/backup/import</code> com <strong>AES-256-GCM</strong> e derivação de chave por <strong>scrypt</strong> (senha mínima de 8 caracteres, nunca gravada), com limites de <strong>50 MiB</strong> comprimido e <strong>200 MiB</strong> descomprimido (proteção contra <em>zip bomb</em>).</td>
+<td><a href="../adr/0024-persistencia-local-e-backup-criptografado/">ADR 0024</a>, <code>api/app/services/backup_service.py</code></td>
+</tr>
+<tr>
+<td><strong>Validação de documentos e consentimento remoto</strong></td>
+<td><code>POST /v1/documents/extract</code> valida o tipo por <em>magic bytes</em> (JPEG, PNG, PDF), impõe teto de <strong>20 MiB</strong>, limite de pixels (<code>MAX_PIXELS</code>) e <strong>10 páginas</strong> (<code>MAX_PAGES</code>). <code>VISION_PROVIDER=none</code> e <code>VISION_ALLOW_REMOTE=false</code> por padrão; provedor remoto sem consentimento explícito retorna <code>403 REMOTE_CONSENT_REQUIRED</code> e, quando autorizado, recebe a imagem com CPF, CNPJ, agência e conta tarjados.</td>
+<td><a href="../adr/0021-visao-e-ocr-modulares/">ADR 0021</a>, <code>api/app/routers/v1/documents.py</code>, RNF12</td>
+</tr>
+<tr>
+<td><strong>Logs sem conteúdo financeiro</strong></td>
+<td>Inspeção de chamadas de log e <code>print</code> em <code>api/app/</code> confirmou que nenhuma transação, descrição, imagem, texto OCR ou resposta de modelo é gravada em log.</td>
+<td>RNF01, RNF12</td>
+</tr>
+<tr>
+<td><strong>Arte e fontes com licença livre</strong></td>
+<td>Mascote onça-pintada baseada em vetor <strong>CC0</strong> (domínio público) e tipografia <em>Plus Jakarta Sans</em> sob <strong>SIL OFL 1.1</strong>, embarcada localmente sem requisição ao Google Fonts.</td>
+<td><a href="../adr/0012-mascote-onca-e-arte-de-marca-livre/">ADR 0012</a>, <a href="../referencias/#6-creditos-de-arte">Referências</a>, RNF11</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-estado-final-dos-riscos-da-matriz">5. Estado Final dos Riscos da Matriz<a class="headerlink" href="#5-estado-final-dos-riscos-da-matriz" title="Permanent link">&para;</a></h2>
+<p>A tabela abaixo consolida o estado final de cada risco catalogado em <a href="../pesquisa/matrizes/">Matrizes de Risco e Mitigação</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th style="text-align: center;">Severidade original</th>
+<th style="text-align: center;">Estado final</th>
+<th>Justificativa e evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vazamento de dados financeiros (LGPD)</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Processamento local-first, biblioteca cifrada em AES-256-GCM no aparelho (ADR 0025), backup <code>.trokim</code> cifrado (ADR 0024), varredura de árvore e histórico limpa (SEC-06) e zero logs com conteúdo financeiro.</td>
+</tr>
+<tr>
+<td><strong>Alucinação em somatórios e saldos</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Cálculos 100% determinísticos em Python (<code>calculation_service.py</code> e <code>financial_query_service.py</code>) auditados pelo Validation Agent: 32 de 32 valores corretos e 0 números inventados entregues no benchmark da Semana 5.</td>
+</tr>
+<tr>
+<td><strong>Recomendações financeiras inadequadas</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Base RAG restrita a 20 documentos oficiais (BCB, CVM, CFPB, ANPD), 100% de abstenção ética na Semana 2 e 5 de 5 armadilhas barradas na Semana 4. Limitação residual acompanhada na <a href="https://github.com/moonshinerd/trokim/issues/105">#105</a> (previsão de preço C27 e paráfrase verificada).</td>
+</tr>
+<tr>
+<td><strong>Erros de parsing em extratos OFX/PDF</strong></td>
+<td style="text-align: center;">Média</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span> <em>(validados)</em> / <span class="badge-should">Aceito</span> <em>(experimentais)</em></td>
+<td>Nubank e Banco do Brasil validados com arquivos reais, conciliação de totais e edição manual no app. Os 5 bancos experimentais (PicPay, Mercado Pago, Inter, C6 e Itaú) exibem selo <strong>Experimental</strong> e aviso explícito até validação com arquivo real (<code>make validar-banco</code>).</td>
+</tr>
+<tr>
+<td><strong>Transcrição incorreta ou campo invisível inferido em imagem</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Porteiro de qualidade com 7 de 7 abstenções em fotos ilegíveis, 61 de 61 acertos em valores e datas no OCR e revisão humana obrigatória antes de <code>POST /v1/documents/confirm</code> (ADR 0026). Erros de espaçamento/acento em nomes ficam destacados para edição humana.</td>
+</tr>
+<tr>
+<td><strong>VLM remoto sem consentimento ou exposição de imagem</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Visão desligada por padrão (<code>VISION_PROVIDER=none</code>, <code>VISION_ALLOW_REMOTE=false</code>), bloqueio <code>403 REMOTE_CONSENT_REQUIRED</code> sem consentimento explícito em Ajustes e tarja automática de CPF, CNPJ, agência e conta antes do envio remoto (ADR 0021).</td>
+</tr>
+<tr>
+<td><strong>Falha técnica confundida com recusa segura</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Orquestrador, API e scripts de benchmark separam explicitamente falhas técnicas (ex.: modelo indisponível ou timeout) de abstenção/rejeição do Validation Agent, registrando trilha e latência por passo.</td>
+</tr>
+<tr>
+<td><strong>Escopo incorreto na resposta sobre contas e dívidas</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Filtros <code>account_id</code>, <code>owner</code> e <code>period</code> explícitos no app e na API, esclarecimento automático em caso de ambiguidade ou conflito (ADR 0023) e validação dos números contra o <code>CalculationService</code>.</td>
+</tr>
+<tr>
+<td><strong>Sobrecarga de escopo com Open Finance</strong></td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
+<td>Integração via Open Finance descartada no escopo do projeto (ADR 0005); adoção exclusiva de importação local de arquivos exportados pelo usuário e captura documental com revisão.</td>
+</tr>
+<tr>
+<td><strong>Viés contra rendas variáveis</strong></td>
+<td style="text-align: center;">Média</td>
+<td style="text-align: center;"><span class="badge-should">Aceito</span></td>
+<td>Nenhuma regra rígida (como 50-30-20) é imposta pelo assistente, e a base RAG trata metas flexíveis conforme BCB e CFPB. A evolução de cenários orçamentários personalizáveis no app permanece no roadmap da Semana 7.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.top","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/icon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -648,10 +648,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-rastreabilidade-das-entregas" class="md-nav__link">
+  <a href="#6-integracao-completa-persistencia-e-seguranca-semana-6-e-revisao-final" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Rastreabilidade das Entregas
+        6. Integração Completa, Persistência e Segurança (Semana 6 e Revisão Final)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-rastreabilidade-das-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Rastreabilidade das Entregas
       </span>
     </span>
   </a>
@@ -840,6 +851,33 @@
     
   
   Matrizes de Risco e Mitigação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguranca-e-riscos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segurança, Privacidade e Riscos
 
     
   </span>
@@ -2558,6 +2596,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0027-cenarios-health-e-modo-degradado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0027 – Cenários, Saúde e Modo Degradado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2663,10 +2728,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-rastreabilidade-das-entregas" class="md-nav__link">
+  <a href="#6-integracao-completa-persistencia-e-seguranca-semana-6-e-revisao-final" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Rastreabilidade das Entregas
+        6. Integração Completa, Persistência e Segurança (Semana 6 e Revisão Final)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-rastreabilidade-das-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Rastreabilidade das Entregas
       </span>
     </span>
   </a>
@@ -2695,7 +2771,7 @@
 
 
 <h1 id="apresentacao-executiva-e-demonstracao-interativa">Apresentação Executiva e Demonstração Interativa<a class="headerlink" href="#apresentacao-executiva-e-demonstracao-interativa" title="Permanent link">&para;</a></h1>
-<p>Este documento reúne a visão consolidada das <strong>Entregas 1 a 5</strong> do projeto <strong>Trokim</strong>, no âmbito do <strong>Challenge 2 (TIC-IA 2026 — Big Idea: Qualidade de Vida)</strong>.</p>
+<p>Este documento reúne a visão consolidada das <strong>Entregas 1 a 6</strong> do projeto <strong>Trokim</strong> (em refinamento final na Semana 7), no âmbito do <strong>Challenge 2 (TIC-IA 2026 — Big Idea: Qualidade de Vida)</strong>.</p>
 <hr />
 <h2 id="1-painel-executivo-de-resultados">1. Painel Executivo de Resultados<a class="headerlink" href="#1-painel-executivo-de-resultados" title="Permanent link">&para;</a></h2>
 <table>
@@ -2747,8 +2823,8 @@
 <tr>
 <td><strong>Testes Automatizados</strong></td>
 <td style="text-align: center;">Passando</td>
-<td style="text-align: center;"><strong>826 (API), 271 (pesquisa) e 316 (app) verdes</strong></td>
-<td>CI no GitHub Actions (jobs api, research, docs e mobile)</td>
+<td style="text-align: center;"><strong>825 passados (+4 pulados) na API, 271 (+1) em pesquisa e 319 no app</strong></td>
+<td>CI no GitHub Actions na <code>main</code> (jobs api, research, docs e mobile)</td>
 </tr>
 </tbody>
 </table>
@@ -3008,17 +3084,28 @@ entram.</p>
 <p>O roteiro foi executado de ponta a ponta na homologação de 27/11, com os prints de cada passo
 (<a href="../planejamento/#75-homologacao-da-entrega-5-100">Planejamento, seção 7.5</a>).</p>
 <hr />
-<h2 id="6-rastreabilidade-das-entregas">6. Rastreabilidade das Entregas<a class="headerlink" href="#6-rastreabilidade-das-entregas" title="Permanent link">&para;</a></h2>
+<h2 id="6-integracao-completa-persistencia-e-seguranca-semana-6-e-revisao-final">6. Integração Completa, Persistência e Segurança (Semana 6 e Revisão Final)<a class="headerlink" href="#6-integracao-completa-persistencia-e-seguranca-semana-6-e-revisao-final" title="Permanent link">&para;</a></h2>
+<p>Com a conclusão da Semana 6, o aplicativo Flutter, a API FastAPI, o banco vetorial SQLite-Vec, a orquestração multiagente e o agente multimodal passaram a operar integrados de ponta a ponta sobre dados duráveis e sob controle do usuário:</p>
+<ul>
+<li><strong>Biblioteca cifrada no aparelho:</strong> no app, a biblioteca financeira fica armazenada em arquivo cifrado com <strong>AES-256-GCM</strong> e chave no armazenamento seguro do sistema, sendo restaurada à API ao abrir (<a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">ADR 0025</a>).</li>
+<li><strong>Backup criptografado <code>.trokim</code>:</strong> exportação e restauração protegidas por senha (AES-256-GCM + scrypt) para troca de aparelho, sem gravação da senha (<a href="../adr/0024-persistencia-local-e-backup-criptografado/">ADR 0024</a>).</li>
+<li><strong>Execução local empacotada:</strong> backend em contêiner Docker com OCR local, embeddings embarcados e subida por <code>make up</code> / <code>make down</code>, com serviço opcional <code>ollama</code> via perfil Compose (<a href="../guia-de-uso/#backend-em-docker-com-ocr">Guia de Uso</a>).</li>
+<li><strong>Auditoria de segurança e LGPD:</strong> varredura da árvore e do histórico Git sem segredos ou dados pessoais reais, revisão de controles da API e matriz de riscos atualizada em <a href="../seguranca-e-riscos/">Segurança, Privacidade e Matriz de Riscos</a>.</li>
+</ul>
+<hr />
+<h2 id="7-rastreabilidade-das-entregas">7. Rastreabilidade das Entregas<a class="headerlink" href="#7-rastreabilidade-das-entregas" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
     E1["Entrega 1: Concepção&lt;br/&gt;• EQ + 10 GQs&lt;br/&gt;• C4 Model + MoSCoW&lt;br/&gt;• ADRs 0001 a 0005"] --&gt; E2["Entrega 2: RAG &amp; Benchmark&lt;br/&gt;• 20 Docs Oficiais&lt;br/&gt;• SQLite-Vec + FastEmbed&lt;br/&gt;• Benchmark 98.78%&lt;br/&gt;• Chat Flutter Android"]
     E2 --&gt; E3["Entrega 3: Comparação LLM&lt;br/&gt;• Relatório Comparativo&lt;br/&gt;• LLM Pura vs RAG Estruturado&lt;br/&gt;• Métricas de Alucinação"]
     E3 --&gt; E4["Entrega 4: Multiagentes&lt;br/&gt;• Research, Analysis,&lt;br/&gt;Communication e Validation&lt;br/&gt;• Benchmark multiagente&lt;br/&gt;• Categorização por CNAE"]
-    E4 --&gt; E5["Entrega 5: Multimodal&lt;br/&gt;• Foto e PDF de documentos&lt;br/&gt;• OCR local e VLM opcional&lt;br/&gt;• Chat com contas e dívidas&lt;br/&gt;• Benchmark de motores"]</code></pre>
+    E4 --&gt; E5["Entrega 5: Multimodal&lt;br/&gt;• Foto e PDF de documentos&lt;br/&gt;• OCR local e VLM opcional&lt;br/&gt;• Chat com contas e dívidas&lt;br/&gt;• Benchmark de motores"]
+    E5 --&gt; E6["Entrega 6: Integração Completa&lt;br/&gt;• App + API + RAG + Agentes&lt;br/&gt;• Biblioteca cifrada no aparelho&lt;br/&gt;• Backup .trokim e API em Docker"]</code></pre>
 <ul>
 <li><a href="../atas/ata01/">Acessar a Ata 01 (Semana 1)</a></li>
 <li><a href="../atas/ata02/">Acessar a Ata 02 (Semana 2)</a></li>
 <li><a href="../pesquisa/comparacao-llm-rag/">Relatório comparativo LLM x RAG (Semana 3)</a></li>
 <li><a href="../pesquisa/resultados/">Histórico de resultados e gráficos</a></li>
+<li><a href="../seguranca-e-riscos/">Segurança, Privacidade e Matriz de Riscos</a></li>
 <li><a href="../rag/catalogo/">Consultar os 20 Documentos da Base</a></li>
 <li><a href="../arquitetura/">Visualizar a Arquitetura do Sistema</a></li>
 </ul>
@@ -3089,7 +3176,7 @@ entram.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.top","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
     

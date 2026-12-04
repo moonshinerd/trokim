@@ -18,14 +18,14 @@
         <link rel="prev" href="../guiding-questions/">
       
       
-        <link rel="next" href="../comparacao-llm-rag/">
+        <link rel="next" href="../../seguranca-e-riscos/">
       
       
         
       
       
       <link rel="icon" href="../../assets/icon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -806,6 +806,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seguranca-e-riscos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segurança, Privacidade e Riscos
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2517,6 +2544,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0027-cenarios-health-e-modo-degradado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  0027 – Cenários, Saúde e Modo Degradado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2610,89 +2664,100 @@
 
 
 <h1 id="matrizes-de-decisao-e-gestao-de-riscos">Matrizes de Decisão e Gestão de Riscos<a class="headerlink" href="#matrizes-de-decisao-e-gestao-de-riscos" title="Permanent link">&para;</a></h1>
-<p>Matriz estruturada de riscos e medidas preventivas adotadas pelo projeto <strong>Trokim</strong>, em conformidade com as diretrizes do Challenge 2.</p>
+<p>Matriz estruturada de riscos e medidas preventivas adotadas pelo projeto <strong>Trokim</strong>, em conformidade com as diretrizes do Challenge 2. O relatório completo da auditoria de segurança, privacidade (LGPD), varredura de segredos e dependências está em <a href="../../seguranca-e-riscos/">Segurança, Privacidade e Matriz de Riscos</a>.</p>
 <hr />
 <h2 id="matriz-de-riscos-e-mitigacao">Matriz de Riscos e Mitigação<a class="headerlink" href="#matriz-de-riscos-e-mitigacao" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Risco Identificado</th>
-<th>Severidade</th>
-<th>Probabilidade</th>
+<th style="text-align: center;">Severidade</th>
+<th style="text-align: center;">Probabilidade</th>
 <th>Estratégia de Mitigação</th>
 <th>Rastreabilidade</th>
+<th style="text-align: center;">Estado Final (04/12/2026)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Vazamento de dados financeiros (LGPD)</strong></td>
-<td>Alta</td>
-<td>Baixa</td>
-<td>Arquitetura local-first. Uso exclusivo de dados sintéticos em testes e desenvolvimento. Não persistência de dados sensíveis na nuvem.</td>
-<td>GQ03, ADR 0002, ADR 0005</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Baixa</td>
+<td>Arquitetura local-first; biblioteca cifrada no aparelho (AES-256-GCM, chave no armazenamento seguro) e backup <code>.trokim</code> cifrado; uso exclusivo de dados sintéticos em testes; varredura de árvore e histórico limpa.</td>
+<td>GQ03, ADR 0002, ADR 0005, ADR 0024, ADR 0025</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Alucinação em somatórios e saldos</strong></td>
-<td>Alta</td>
-<td>Alta</td>
-<td>O motor de IA é proibido de realizar somas e subtrações; os cálculos são computados de forma determinística em Python antes da síntese.</td>
-<td>GQ04, ADR 0004</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Alta</td>
+<td>O motor de IA é proibido de realizar somas e subtrações; os cálculos são computados de forma determinística em Python antes da síntese e auditados pelo Validation Agent.</td>
+<td>GQ04, ADR 0004, ADR 0016</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Recomendações financeiras inadequadas</strong></td>
-<td>Alta</td>
-<td>Média</td>
-<td>Base RAG restrita a órgãos oficiais (BCB, CVM, CFPB). Política explícita de abstenção quando a base não possuir evidência.</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Média</td>
+<td>Base RAG restrita a órgãos oficiais (BCB, CVM, CFPB, ANPD). Política explícita de abstenção quando a base não possuir evidência; limitação residual de previsão de preço (C27) acompanhada na #105.</td>
 <td>GQ01, GQ05, ADR 0003</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Erros de parsing em extratos OFX/PDF</strong></td>
-<td>Média</td>
-<td>Alta</td>
-<td>Validação por gabarito com dados sintéticos. Interface no app permitindo conferência e edição manual pelo usuário.</td>
-<td>GQ02, GQ09</td>
+<td style="text-align: center;">Média</td>
+<td style="text-align: center;">Alta</td>
+<td>Validação por gabarito com dados sintéticos, conferência de totais em bancos validados (Nubank e BB), selo <strong>Experimental</strong> nos demais e conferência manual no app.</td>
+<td>GQ02, GQ09, ADR 0022</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span> <em>(validados)</em> / <span class="badge-should">Aceito</span> <em>(experimentais)</em></td>
 </tr>
 <tr>
 <td><strong>Transcrição incorreta ou campo invisível inferido em imagem</strong></td>
-<td>Alta</td>
-<td>Alta</td>
-<td>Comparador da #98 com campos exatos, campos não recuperáveis retornados, linhas e degradações separados; porteiro de qualidade, abstenção e revisão humana antes de importar. Acerto em números não equivale a documento integral correto.</td>
-<td>GQ02, GQ05, RF27, RF28, ADR 0021</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Alta</td>
+<td>Comparador da #98 com campos exatos, campos não recuperáveis retornados, linhas e degradações separados; porteiro de qualidade (7/7 ilegíveis retidos), abstenção e revisão humana obrigatória antes de importar.</td>
+<td>GQ02, GQ05, RF27, RF28, ADR 0021, ADR 0026</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>VLM remoto sem consentimento ou exposição de imagem</strong></td>
-<td>Alta</td>
-<td>Baixa</td>
-<td>Leitura padrão só com OCR local; visão remota só com <code>allow_remote=true</code> enviado pelo app depois do consentimento do usuário (<code>403 REMOTE_CONSENT_REQUIRED</code> sem ele) e com CPF, CNPJ, agência e conta tarjados pelas caixas do OCR; benchmark remoto somente com os documentos sintéticos congelados e chave no ambiente. Leituras brutas do benchmark não autorizam retenção de documentos reais.</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Baixa</td>
+<td>Leitura padrão só com OCR local; visão remota só com <code>allow_remote=true</code> enviado pelo app depois do consentimento do usuário (<code>403 REMOTE_CONSENT_REQUIRED</code> sem ele) e com CPF, CNPJ, agência e conta tarjados pelas caixas do OCR; benchmark remoto somente com os documentos sintéticos congelados e chave no ambiente.</td>
 <td>GQ03, RNF12, ADR 0021</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Falha técnica confundida com recusa segura</strong></td>
-<td>Alta</td>
-<td>Média</td>
-<td>Guardar trilha, falhas técnicas e latência por documento; indisponibilidade do túnel/modelo não conta como acerto nem abstenção correta.</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Média</td>
+<td>Guardar trilha, falhas técnicas e latência por documento e consulta; indisponibilidade do túnel/modelo não conta como acerto nem abstenção correta.</td>
 <td>GQ05, GQ10, RNF08</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Escopo incorreto na resposta sobre contas e dívidas</strong></td>
-<td>Alta</td>
-<td>Média</td>
-<td>Cenários isolados com filtros de conta, dono e período; gabarito do <code>CalculationService</code>, respostas brutas e bloqueios do Validation. Cálculo correto não garante reprodução correta pela LLM.</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Média</td>
+<td>Cenários isolados com filtros de conta, dono e período; esclarecimento automático em ambiguidade ou conflito; gabarito do <code>CalculationService</code>, respostas brutas e bloqueios do Validation.</td>
 <td>GQ04, GQ05, RF30, ADR 0023</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Sobrecarga de escopo com Open Finance</strong></td>
-<td>Alta</td>
-<td>Alta</td>
-<td>Descarte de integrações bancárias via Open Finance no MVP; foco exclusivo em arquivos exportáveis pelo usuário (OFX e faturas).</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">Alta</td>
+<td>Descarte de integrações bancárias via Open Finance no MVP; foco exclusivo em arquivos exportáveis pelo usuário (OFX, PDF e CSV) e captura documental local.</td>
 <td>GQ02, ADR 0005</td>
+<td style="text-align: center;"><span class="badge-must">Mitigado</span></td>
 </tr>
 <tr>
 <td><strong>Viés contra rendas variáveis</strong></td>
-<td>Média</td>
-<td>Média</td>
-<td>Cenários orçamentários flexíveis e personalizáveis, sem impor a regra 50-30-20 como padrão universal e sem assumir despesas supérfluas irreais.</td>
+<td style="text-align: center;">Média</td>
+<td style="text-align: center;">Média</td>
+<td>Nenhuma imposição de regra fixa (como 50-30-20) nas respostas; cenários orçamentários flexíveis previstos para evolução no roadmap da Semana 7.</td>
 <td>GQ06</td>
+<td style="text-align: center;"><span class="badge-should">Aceito</span></td>
 </tr>
 </tbody>
 </table>
@@ -2776,7 +2841,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.top","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
     
