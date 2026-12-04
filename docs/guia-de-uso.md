@@ -664,6 +664,33 @@ a biblioteca vazia.
 | ![Chat com os seletores de conta e período](assets/homologacao/semana-5/11-chat-seletores.webp){ width="220" } | ![Resposta com o lançamento lido da foto](assets/homologacao/semana-5/12-chat-documento.webp){ width="220" } | ![Parcelas a pagar calculadas por código](assets/homologacao/semana-5/13-chat-parcelas.webp){ width="220" } |
 
 
+### 8.12. Primeira abertura e conexão com a API (RF33)
+
+Na **primeira abertura**, o app mostra três telas curtas: o que o Trokim faz, o que
+fica no aparelho (biblioteca cifrada, nada enviado a terceiros) e como importar o
+primeiro extrato. Dá para tocar em **Pular** a qualquer momento; o último botão,
+**Importar meu primeiro extrato**, abre a aba **Extratos**. As telas aparecem uma
+única vez por instalação (a escolha fica salva no aparelho).
+
+Em **Ajustes → Conexão**, o endereço da API aceita só `http://` ou `https://`. No
+emulador Android o padrão é `http://10.0.2.2:8000/v1`; no celular, use o IP do
+computador na mesma rede (ou `adb reverse tcp:8000 tcp:8000` com
+`http://127.0.0.1:8000/v1`). **Testar conexão** consulta `GET /v1/health` e informa:
+
+| Resultado | Significado | O que fazer |
+|---|---|---|
+| **Conectado** | API no ar, modelo de linguagem e OCR disponíveis | Nada |
+| **API no ar, com restrições** | Modelo de linguagem fora (o chat responde só com fontes e cálculos, [modo degradado](#sem-o-modelo-de-linguagem-modo-degradado)) e/ou OCR indisponível | Subir o Ollama ou instalar o OCR |
+| **Sem conexão com a API** | A API não respondeu | Ligar a API (`make api-run` ou `make up`) e conferir o endereço |
+
+Com a API fora do ar, um **banner** no topo explica a causa e oferece **Tentar de novo**
+e **Abrir Ajustes**; o app verifica de novo a cada 30 segundos e o banner some sozinho
+quando tudo volta. O Resumo continua mostrando os últimos valores carregados, avisando
+que podem estar desatualizados; o chat e a leitura de documentos precisam da API
+ligada e mostram a causa. Os dados em si ficam cifrados no aparelho e voltam à API ao
+reabrir o app com ela no ar. Com o modelo fora, o banner avisa que o chat responde só
+com as fontes e os cálculos.
+
 ## Conferir um arquivo real de banco
 
 Para um banco experimental virar **Validado**, alguém precisa testar com um arquivo **real** da própria conta:

@@ -39,7 +39,9 @@ class DashboardScreen extends StatelessWidget {
     final summary = finance.summary;
 
     final Widget content;
-    if (finance.status == FinanceStatus.error) {
+    final offlineWithData =
+        finance.status == FinanceStatus.error && summary != null;
+    if (finance.status == FinanceStatus.error && summary == null) {
       content = _MessageCard(
         icon: Icons.cloud_off_rounded,
         title: 'Sem conexão com a API local',
@@ -65,6 +67,18 @@ class DashboardScreen extends StatelessWidget {
     } else {
       content = _SummaryContent(summary: summary);
     }
+    // Sem a API, o resumo do último carregamento continua na tela (#131).
+    final stale = offlineWithData
+        ? _MessageCard(
+            icon: Icons.cloud_off_rounded,
+            title: 'Mostrando o último carregamento',
+            text:
+                'A API não respondeu, então estes valores podem estar '
+                'desatualizados. Puxe para baixo ou toque abaixo para tentar de novo.',
+            action: 'Tentar novamente',
+            onAction: finance.load,
+          )
+        : null;
 
     return Scaffold(
       body: SafeArea(
@@ -82,9 +96,9 @@ class DashboardScreen extends StatelessWidget {
                       'Resumo determinístico das suas contas, no aparelho.',
                 ),
               ),
-              if (summary != null && finance.status != FinanceStatus.error)
-                const _Filters(),
-              if (summary != null && finance.status != FinanceStatus.error)
+              if (stale != null) stale,
+              if (summary != null && !offlineWithData) const _Filters(),
+              if (summary != null && !offlineWithData)
                 const CoverageNotice(followOwnerFilter: true),
               content,
             ],

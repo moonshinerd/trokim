@@ -31,7 +31,7 @@ VISAO = "--visao" in sys.argv
 LOG = []
 
 
-def subir_api(visao=False):
+def subir_api(visao=False, sem_modelo=False):
     subprocess.run("fuser -k 8010/tcp", shell=True, capture_output=True)
     time.sleep(2)
     env = dict(
@@ -40,6 +40,8 @@ def subir_api(visao=False):
         LLM_API_BASE="http://127.0.0.1:11434",
         LLM_MODEL="ollama/qwen2.5:1.5b",
     )
+    if sem_modelo:  # Ollama apontado para uma porta sem serviço: o modelo fica indisponível
+        env["LLM_API_BASE"] = "http://127.0.0.1:9"
     if visao:
         env.update(
             VISION_PROVIDER="litellm",
@@ -315,12 +317,66 @@ async def visao_remota(p):
     await b.close()
 
 
+async def importar_mes(page, arquivo):
+    await tocar(page, "Extratos")
+    await tocar(page, "Importar extrato")
+    await escolher(page, "Já tenho o arquivo", DADOS / arquivo)
+    await page.wait_for_timeout(2000)
+    await tocar(page, "Importar como")
+    await page.wait_for_timeout(5000)
+    await tocar(page, "Concluir")
+    await page.wait_for_timeout(1500)
+
+
+async def entrega_final(p):
+    """Fluxos da Semana 7: cenários (RF08) e chat sem modelo de linguagem (modo degradado)."""
+    subir_api(sem_modelo=True)
+    b, page = await abrir(p)
+    await tocar(page, "Cenários")
+    await page.wait_for_timeout(2500)
+    await foto(page, "30-cenarios-vazio", "Cenários sem extrato: nada a simular")
+    await importar_mes(page, "extrato_nubank_sintetico.ofx")
+    await tocar(page, "Cenários")
+    await page.wait_for_timeout(4000)
+    await foto(page, "31-cenarios-um-mes", "Um mês só: aviso de histórico insuficiente, sem número")
+    await importar_mes(page, "extrato_sintetico_novembro.ofx")
+    await tocar(page, "Cenários")
+    await page.wait_for_timeout(4000)
+    await foto(page, "32-cenarios-corte", "Dois meses: média atual (A) contra corte de 20% (B)")
+    await page.mouse.click(206, 745)  # campo Meta de reserva
+    await page.keyboard.type("5000.50", delay=15)
+    await page.keyboard.press("Enter")
+    await page.wait_for_timeout(4000)
+    await rolar(page, 500)
+    await foto(page, "33-cenarios-meta", "Meta de reserva digitada com ponto decimal (R$ 5.000,50)")
+    await tocar(page, "Ajustes")
+    await tocar(page, "Modo multiagente")
+    await tocar(page, "Assistente")
+    await page.wait_for_timeout(1500)
+    await perguntar_rapido(
+        page,
+        "Quanto gastei em outubro de 2026?",
+        "34-chat-sem-modelo",
+        "Ollama desligado: resposta só com cálculo e aviso de modo sem modelo",
+    )
+    await b.close()
+
+
+async def perguntar_rapido(page, pergunta, nome, nota):
+    await page.mouse.click(180, 795)
+    await page.keyboard.type(pergunta, delay=15)
+    await page.keyboard.press("Enter")
+    await page.wait_for_timeout(20000)
+    await foto(page, nome, nota)
+
+
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         await documentos_e_chat(p)
         await banco_e_sugestao(p)
         await chat_generativo(p)
+        await entrega_final(p)
         if VISAO:
             await visao_remota(p)
     (OUT / "roteiro.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1))
