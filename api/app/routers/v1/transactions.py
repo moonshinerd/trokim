@@ -20,6 +20,20 @@ from app.services.library_service import LIBRARY
 from app.services.parser_service import ParserService
 from app.services.pdf_profiles import parse_statement_file
 
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # mesmo teto do /documents/extract
+
+
+async def _read_limited(file: UploadFile) -> bytes:
+    """Lê o envio com teto de tamanho, sem carregar um arquivo gigante na memória."""
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail="Arquivo grande demais (máximo de 20 MiB).",
+        )
+    return content
+
+
 router = APIRouter(prefix="/transactions", tags=["Transactions"])
 
 # Repositório em memória para a sessão local do MVP (alimentado pelo parser). É a mesma lista
@@ -94,21 +108,23 @@ async def inspect_statement(
     """Analisa o arquivo sem importar: banco, tipo, período, dono provável e avisos."""
     filename = file.filename or "arquivo_desconhecido"
     lower = filename.lower()
-    content = await file.read()
+    content = await _read_limited(file)
     parsed = None
     if lower.endswith(".ofx"):
         try:
             parsed = ParserService.parse_ofx_detailed(content, filename)
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo OFX: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
             ) from e
     elif lower.endswith((".pdf", ".csv")):
         try:
             parsed = parse_statement_file(content, filename)
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo PDF: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",
             ) from e
     if parsed is None:
         # PDF sem perfil conhecido (ou outro formato): sem o que detectar.
@@ -131,7 +147,7 @@ async def upload_statement(
     confirmed: Annotated[bool, Form()] = False,
 ):
     filename = file.filename or "arquivo_desconhecido"
-    content = await file.read()
+    content = await _read_limited(file)
     account_owner = _parse_owner(owner)
     expected = _parse_kind(expect_kind)
 
@@ -142,7 +158,8 @@ async def upload_statement(
             pdf_profile = parse_statement_file(content, filename)
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo PDF: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",
             ) from e
 
     if (lower.endswith(".ofx") or pdf_profile is not None) and not confirmed:
@@ -154,7 +171,8 @@ async def upload_statement(
             )
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo OFX: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
             ) from e
         inspection = detect(LIBRARY, parsed, filename, account_owner, expected)
         if inspection["has_conflict"]:
@@ -172,7 +190,8 @@ async def upload_statement(
                 result = ImportService.import_ofx(LIBRARY, content, filename, account_owner)
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo OFX: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo OFX. Confira se é um extrato válido.",
             ) from e
         new_txs: list[Transaction] = result["txs"]  # type: ignore[assignment]
         extra = {
@@ -201,7 +220,8 @@ async def upload_statement(
             new_txs = ParserService.parse_pdf_text(extracted_text, filename=filename)
         except Exception as e:
             raise HTTPException(
-                status_code=400, detail=f"Erro ao processar arquivo PDF: {str(e)}"
+                status_code=400,
+                detail="Não foi possível ler o arquivo PDF. Confira se é um extrato válido.",
             ) from e
         # Reenviar o mesmo extrato não pode contar os lançamentos duas vezes.
         ParserService.deduplicate(new_txs, known=_LOCAL_TRANSACTIONS)
