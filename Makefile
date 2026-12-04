@@ -1,4 +1,4 @@
-.PHONY: help setup lint format test docs-serve docs-build api-run mobile-run rag-eval synthetic-data research-test ingest comparison-validate comparison-eval comparison-run multiagent-run report-charts build cnpj-indice cnpj-atualizar cnpj-download cnpj-index
+.PHONY: help setup lint format test docs-serve docs-build api-run mobile-run up down rag-eval synthetic-data research-test ingest comparison-validate comparison-eval comparison-run multiagent-run report-charts build cnpj-indice cnpj-atualizar cnpj-download cnpj-index
 
 RAG_REPORT ?= artifacts/research/current.json
 
@@ -6,6 +6,8 @@ help:
 	@echo "Comandos disponíveis no repositório Trokim:"
 	@echo "  make build               - Prepara a aplicação: dependências e índice CNPJ descomprimido"
 	@echo "  make setup               - Cria api/.env e instala dependências locais (uv)"
+	@echo "  make up                  - Sobe a API em Docker (cria deploy/.env se não existir; perfil opcional ollama)"
+	@echo "  make down                - Para os contêineres Docker preservando os volumes"
 	@echo "  make lint                - Checagem estática com ruff na api e research"
 	@echo "  make format              - Auto-formatação com ruff"
 	@echo "  make test                - Executa a bateria de testes automatizados (pytest)"
@@ -81,6 +83,13 @@ api-run: cnpj-indice
 
 mobile-run:
 	cd mobile && flutter run
+
+up:
+	@test -f deploy/.env || cp deploy/.env.example deploy/.env
+	docker compose -f deploy/docker-compose.yml up -d --build
+
+down:
+	docker compose -f deploy/docker-compose.yml down
 
 rag-eval:
 	cd api && uv run python ../research/rag_benchmark/eval_rag.py --output "$(abspath $(RAG_REPORT))"
