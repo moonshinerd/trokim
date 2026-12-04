@@ -19,8 +19,8 @@ Este documento reúne a visão consolidada das **Entregas 1 a 6** do projeto **T
 | **Número inventado na resposta final do chat** | 0 | **0** (o validador barrou 54 números inventados pelo modelo) | Chat com os dados, 04/12 |
 | **Testes Automatizados** | Passando | **866 passados (+1 pulado) na API, 283 (+1) em pesquisa e 339 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
 
-A [avaliação consolidada da Semana 7](pesquisa/resultados.md#12-avaliacao-consolidada-da-semana-7)
-reúne os registros das medições e acompanha as séries de acerto numérico e alucinação confirmada.
+A [avaliação consolidada da Semana 7](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)
+traz a tabela final de métricas contra as metas, com média e variação de três execuções; a revisão humana da alucinação confirmada segue pendente.
 
 ---
 

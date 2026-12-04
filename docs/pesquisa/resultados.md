@@ -758,7 +758,7 @@ de campo são de nome (espaço colado ou acento perdido), nunca de valor. Compar
 sem acento, o OCR acerta todos os campos; no critério exato, não. Não há arredondamento a favor.
 O resultado de 04/12 (86,0% e 78,9%) difere do de 27/11 (82,5% e 77,2%) em 2 e 1 campos, com o
 mesmo gabarito e os mesmos 7 documentos ilegíveis (3 na calibração e 4 na verificação); a causa
-(mudança do código da `main` desde 27/11 ou variação do OCR) não foi investigada. Uma segunda execução do OCR no mesmo dia, `documents/2026-12-04-ocr-r1` ([seção 13](#13-registros-reproduziveis-da-recuperacao-e-do-ocr-128-pr-140)), deu 47/57 e 44/57, de modo que a faixa observada em 04/12 é de 77,2% a 78,9% na verificação.
+(mudança do código da `main` desde 27/11 ou variação do OCR) não foi investigada. Uma segunda execução do OCR no mesmo dia, `documents/2026-12-04-ocr-r1` ([seção 13](#13-registros-reproduziveis-da-recuperacao-e-do-ocr)), deu 47/57 e 44/57, de modo que a faixa observada em 04/12 é de 77,2% a 78,9% na verificação.
 
 ### 12.3. Média e variação das três execuções (30 casos, Qwen 2.5 de 1,5 B)
 
@@ -824,7 +824,7 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
 - **Carga da máquina.** Parte das execuções coincidiu com outras tarefas (12.1); as latências são um limite superior.
 - **Sem comparação remota.** A visão remota não foi reexecutada (sem chave); vale o resultado de 27/11 da seção 11.2.
 
-## 13. Registros reproduzíveis da recuperação e do OCR (#128, PR #140)
+## 13. Registros reproduzíveis da recuperação e do OCR
 
 Registros da primeira série da [#128](https://github.com/moonshinerd/trokim/issues/128), com
 identificador, modelo e commit (`1760f8f`), que não podem ser reutilizados. A tabela consolidada

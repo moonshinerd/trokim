@@ -190,7 +190,7 @@ e respostas vazias das abordagens diretas. A inconsistência factual automática
 a revisão humana. Quando uma abordagem não dá resposta em nenhum caso, a taxa de inconsistência
 fica sem valor, representado por um travessão no gráfico. Os critérios de repetição e de
 confirmação da alucinação estão na
-[avaliação consolidada](resultados.md#12-avaliacao-consolidada-da-semana-7).
+[avaliação consolidada](resultados.md#12-semana-7-avaliacao-final-consolidada).
 
 O benchmark usa a mesma camada de modelos do app (ADR 0009), então aceita qualquer modelo
 do LiteLLM por `--model`. Os resultados de outro modelo ou de outra execução **não** são
