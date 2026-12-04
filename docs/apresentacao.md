@@ -13,9 +13,11 @@ Este documento reúne a visão consolidada das **Entregas 1 a 6** do projeto **T
 | **Resposta Fundamentada** | ≥ 90% | **95,12%** | Primeiro trecho de documento relevante, com conceitos esperados, título e URL (39 de 41 casos) |
 | **Abstenção Ética Ativa** | 100% | **100,00%** | 20 de 20 casos de abstenção no benchmark de recuperação |
 | **Latência de Recuperação** | ≤ 50 ms | **12,4 ms** | Testado na CPU local (Mac Apple Silicon) |
-| **OCR: acerto exato por campo** | ≥ 90% | **77,19%** | 44 de 57 campos no conjunto sintético de verificação |
-| **OCR: abstenção em imagem ilegível** | 100% | **100%** | 7 de 7 documentos sintéticos ilegíveis |
-| **Testes Automatizados** | Passando | **825 passados (+4 pulados) na API, 271 (+1) em pesquisa e 319 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
+| **Cálculo Determinístico** | 0% de alucinação | **0% de erro numérico** | Serviço Python `calculation_service.py` |
+| **Acerto por campo na leitura de documentos** | ≥ 90% | **Não atingido no critério exato:** 82,5% a 86,0% (calibração) e 77,2% a 78,9% (verificação), em duas execuções de 04/12; valor, total e datas 100% | Avaliação final de 04/12 ([resultados, seção 12](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)) |
+| **Abstenção em imagem ilegível** | 100% | **100%** (7 de 7, nenhum campo inventado) | Mesma avaliação |
+| **Número inventado na resposta final do chat** | 0 | **0** (o validador barrou 54 números inventados pelo modelo) | Chat com os dados, 04/12 |
+| **Testes Automatizados** | Passando | **866 passados (+1 pulado) na API, 283 (+1) em pesquisa e 339 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
 
 A [avaliação consolidada da Semana 7](pesquisa/resultados.md#12-avaliacao-consolidada-da-semana-7)
 reúne os registros das medições e acompanha as séries de acerto numérico e alucinação confirmada.

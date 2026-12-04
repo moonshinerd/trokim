@@ -490,7 +490,7 @@ sem estado, [ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)).
 
 - [x] **Aplicação integrada ponta a ponta:** aplicativo Flutter conectado à API FastAPI com importação multi-conta (OFX, PDF e CSV), captura e revisão documental (OCR local e visão opcional), chat multiagente com contexto de contas e dívidas, busca híbrida no SQLite-Vec e histórico de conversas.
 - [x] **Armazenamento cifrado no aparelho ([#104](https://github.com/moonshinerd/trokim/issues/104)):** biblioteca financeira cifrada com AES-256-GCM e chave no armazenamento seguro do sistema, restaurada à API ao abrir o app ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)), somada ao backup `.trokim` cifrado por senha ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)).
-- [x] **CI verde nos quatro jobs na `main`:** `api` (825 passados, 4 pulados), `research` (271 passados, 1 pulado), `mobile` (319 passados) e `docs` (`make docs-build --strict`).
+- [x] **CI verde nos quatro jobs na `main`:** `api` (825 passados, 4 pulados), `research` (271 passados, 1 pulado), `mobile` (319 passados; na Semana 7, 866, 283 e 339) e `docs` (`make docs-build --strict`).
 
 As pendências de pesquisa herdadas da Semana 4 ([#105](https://github.com/moonshinerd/trokim/issues/105))
 e a homologação em aparelho Android físico passaram para a Semana 7.
@@ -567,8 +567,18 @@ flowchart TD
 | [#130](https://github.com/moonshinerd/trokim/issues/130) | API e mobile: simulação e comparação de cenários orçamentários (RF08) ponta a ponta | @moonshinerd | 1 | **Não-bloqueante** |
 | [#131](https://github.com/moonshinerd/trokim/issues/131) | Mobile: onboarding de primeira abertura, teste de conexão com a API e estado offline | @gabrielcrzojo | 1 | **Não-bloqueante** |
 | [#132](https://github.com/moonshinerd/trokim/issues/132) | API: subida com um comando (`make up`), health detalhado e modo degradado sem LLM | @moonshinerd | 1 | **Não-bloqueante** |
-| [#133](https://github.com/moonshinerd/trokim/issues/133) | Mobile e docs: modo demonstração com dados sintéticos e guia de instalação sem loja | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#133](https://github.com/moonshinerd/trokim/issues/133) | [Modo demonstração e guia de instalação](instalacao.md), com [homologação em aparelho pendente](instalacao-validacao.md) | @gabrielcrzojo | 1 | **Não-bloqueante** |
 | [#105](https://github.com/moonshinerd/trokim/issues/105) | Research (herdada): paráfrase verificada, recusa de previsão de preço e revisão humana | @gabrielcrzojo | 1 | **Não-bloqueante** (P2) |
+
+**Estado em 04/12/2026 (entrega do PR #139).** Entregues: #127 (homologação em Galaxy `SM-S721B` com o APK de
+release, registro em [`mobile/VALIDACAO_ENTREGA_FINAL.md`](https://github.com/moonshinerd/trokim/blob/main/mobile/VALIDACAO_ENTREGA_FINAL.md);
+ficam sem cobertura no aparelho a foto da câmera, o modo avião e os extratos reais de PicPay e
+Mercado Pago), #128 (três execuções e a [tabela final](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada),
+com duas metas de acerto por campo **não atingidas**), #131 (primeira abertura, teste de conexão por
+componente e banner, [RF33](requisitos.md)) e #133 (modo demonstração, [RF35](requisitos.md)).
+Suítes verdes juntas: 866 testes na API, 283 em pesquisa e 339 no app.
+
+**#132 (fechada em 04/12/2026).** `make up` validado em clone limpo com o Docker: a API sobe em `:8000` com os seis componentes do `/health` informando o estado. A validação achou um defeito: o índice vetorial não era gerado no contêiner (`vector_store` indisponível); o `deploy/entrypoint.sh` agora o gera na primeira subida.
 | [#134](https://github.com/moonshinerd/trokim/issues/134) | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129) e [#132](https://github.com/moonshinerd/trokim/issues/132)** |
 | [#135](https://github.com/moonshinerd/trokim/issues/135) | Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B | @gabrielcrzojo | 2 | **Bloqueada por [#127](https://github.com/moonshinerd/trokim/issues/127), [#128](https://github.com/moonshinerd/trokim/issues/128) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
 | [#136](https://github.com/moonshinerd/trokim/issues/136) | Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final | @moonshinerd | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#130](https://github.com/moonshinerd/trokim/issues/130), [#131](https://github.com/moonshinerd/trokim/issues/131), [#132](https://github.com/moonshinerd/trokim/issues/132) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |

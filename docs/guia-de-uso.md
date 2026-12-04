@@ -1,6 +1,7 @@
 # Guia de Uso e Primeiros Passos
 
-Instruções para configurar, executar e testar o ambiente de desenvolvimento completo do **Trokim**.
+Instruções para configurar, executar e testar o ambiente de desenvolvimento do **Trokim**.
+Para usar o APK em um celular, siga o [guia de instalação](instalacao.md).
 
 ---
 
@@ -20,7 +21,7 @@ Clone o repositório e execute a automação inicial:
 # Prepara a aplicação: dependências (uv) e índice CNPJ descomprimido
 make build
 
-# Executa a bateria de testes automatizados (825 passados na API e 271 em pesquisa)
+# Executa a bateria de testes automatizados da API e da pesquisa
 make test
 
 # Lint (ruff) e build estrito da documentação
@@ -51,7 +52,12 @@ docker compose -f deploy/docker-compose.yml down -v         # para e APAGA os vo
 ```
 
 Os dados da API (SQLite e índice vetorial) ficam no volume `trokim-data`, nunca na imagem, e o
-contêiner expõe `healthcheck` em `GET /v1/health`. Na primeira execução, `make up` copia
+contêiner expõe `healthcheck` em `GET /v1/health`. Na **primeira subida** (volume novo), o
+`deploy/entrypoint.sh` gera o índice vetorial dos documentos oficiais sozinho, sem internet e sem
+`make ingest`; sem esse índice, o `/health` mostraria `vector_store` como indisponível e o chat
+ficaria sem fontes. Verificado em clone limpo: `make up` deixa a API em `:8000` com os seis
+componentes do `/health` (`api`, `database`, `vector_store`, `language_model`, `ocr` e `vision`)
+informando o estado. Na primeira execução, `make up` copia
 `deploy/.env.example` para `deploy/.env` (ignorado pelo `.gitignore` e sem segredos).
 
 Por padrão, o Ollama (texto e visão) roda na sua máquina e o contêiner o alcança em
@@ -66,8 +72,9 @@ docker compose -f deploy/docker-compose.yml exec ollama ollama pull qwen2.5:1.5b
 
 Você também pode fixar `COMPOSE_PROFILES=ollama`, `LLM_API_BASE=http://ollama:11434` e
 `VISION_API_BASE=http://ollama:11434` em `deploy/.env`. Para o celular acessar pela rede local,
-defina `API_BIND=0.0.0.0` em `deploy/.env` e use o IP do computador no app; por padrão
-(`API_BIND=127.0.0.1`) só a própria máquina alcança a API.
+defina `API_BIND` com o IP da interface de rede do computador e use o mesmo IP no app.
+Por padrão, `API_BIND=127.0.0.1` permite acesso apenas na própria máquina. Para o passo a
+passo, veja [Instalar o Trokim no Android](instalacao.md).
 
 ### Leitura de imagem: OCR e modelo de visão
 
@@ -95,10 +102,10 @@ nos testes do projeto.
 
 ### Sem o modelo de linguagem (modo degradado)
 
-Se o Ollama não está rodando, o chat **não dá erro**: responde só com os trechos das fontes
-oficiais, os cálculos e as premissas, com o aviso "Modo sem modelo de linguagem" (`degraded: true`
-em `POST /v1/agents/ask`). `GET /v1/health` mostra `language_model: unavailable`. Só quando não há
-nada recuperado nem calculado a API devolve 503. Detalhes na
+Quando o Ollama está indisponível, o chat multiagente devolve os trechos das fontes oficiais,
+os cálculos ou as premissas que conseguiu obter. A resposta indica **Modo sem modelo de
+linguagem** (`degraded: true`), e `GET /v1/health` mostra o modelo como indisponível. Se a
+geração falhar e não houver conteúdo recuperado ou calculado, a API devolve 503. Detalhes na
 [ADR 0027](adr/0027-cenarios-health-e-modo-degradado.md).
 
 ### Referência rápida da API
@@ -107,12 +114,12 @@ Todos os caminhos começam em `/v1`. O contrato completo e interativo fica no Sw
 
 | Grupo | Endpoint | Para quê |
 |---|---|---|
-| Saúde | `GET /health` | Confere se a API está no ar |
+| Demonstração | `GET /demo`, `GET /demo/receipt`, `POST /demo/agents/ask` | Resumo, comprovante e chat isolados sobre a base fictícia |
 | Chat | `POST /chat/ask`, `POST /chat/generate`, `POST /chat/title` | Busca extrativa, síntese fundamentada e título da conversa |
 | Multiagente | `POST /agents/ask` | Pergunta pelo sistema de quatro agentes, com a trilha (filtros `account_id`, `owner`, `period`, `document_uid`) |
 | Bancos | `GET /banks` | Lista bancos suportados e níveis de suporte (`Validado` ou `Experimental`) |
 | Documentos | `GET /documents/engines`, `POST /documents/extract`, `POST /documents/confirm` | Motores de leitura disponíveis, leitura de foto/PDF (campos `engine` e `allow_remote`) e confirmação dos campos revisados (com `origin`) |
-| Lançamentos | `POST /transactions/inspect`, `POST /transactions/upload` | Inspeciona (sem gravar) e importa OFX ou PDF |
+| Lançamentos | `POST /transactions/inspect`, `POST /transactions/upload` | Inspeciona (sem gravar) e importa OFX, PDF ou CSV, conforme o banco |
 | Lançamentos | `GET /transactions`, `GET /transactions/summary` | Lista e resumo (filtros `owner` e `view`) |
 | Categorias | `PATCH /transactions/{uid}/category`, `GET /transactions/category-rules`, `DELETE /transactions/category-rules/{merchant}` | Corrige categoria e gerencia as regras por estabelecimento |
 | Lançamentos | `DELETE /transactions/clear` | Apaga os dados importados |
@@ -131,7 +138,7 @@ Todos os caminhos começam em `/v1`. O contrato completo e interativo fica no Sw
 **No app, o aparelho guarda seus dados.** A biblioteca (lançamentos, contas, arquivos,
 transferências e regras de categoria) fica em um arquivo **cifrado** (AES-256-GCM) na pasta
 privada do app, com a chave no armazenamento seguro do Android. Ao abrir, o app devolve esse
-retrato à API, que o mantém só em memória; depois de cada alteração o app regrava o arquivo
+retrato à API, que o mantém em memória durante a execução. Depois de cada alteração o app regrava o arquivo
 ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)). Por isso a API pode ser
 reiniciada ou recriada sem perder nada. A API só deve ser a **sua**: o retrato inclui dados
 privados e é enviado a ela inteiro. O backup automático do Android fica desligado, porque
@@ -139,8 +146,9 @@ levaria o arquivo sem a chave. Se o arquivo for alterado ou a chave se perder, o
 dado errado: guarda o arquivo à parte (`biblioteca.trokim.corrompido`), avisa em **Ajustes >
 Backup** e você recupera pelo backup `.trokim`.
 
-Quem usa a API sem o app ainda tem o SQLite local (`trokim.db`, não cifrado), controlado por
-`LIBRARY_PERSISTENCE` ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)). O
+Com `LIBRARY_PERSISTENCE=true`, a API também grava a biblioteca no SQLite local
+(`trokim.db`, não cifrado). Para manter a biblioteca só no aparelho entre execuções da API,
+use `LIBRARY_PERSISTENCE=false` ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)). O
 **backup é sempre cifrado** (AES-256-GCM, chave derivada da sua senha por scrypt) e não pode ser
 aberto sem ela, nem recuperado se a senha for esquecida; é o caminho para trocar de aparelho.
 Perder o aparelho sem backup é perder os dados.
@@ -313,6 +321,13 @@ Veja também o [protótipo navegável do aplicativo](prototipo.md), com telas de
 
 ## 4. Apresentação Executiva e Demonstração
 
+**Ajustes → Demonstração → Carregar demonstração** abre três meses de dados fictícios e
+um comprovante de exemplo. **Conversar com o assistente** abre o chat multiagente da sessão.
+**Limpar demonstração** volta aos Ajustes e descarta a conversa de exemplo. A biblioteca,
+o backup e o histórico pessoais ficam fora desse fluxo. Veja a
+[ADR 0028](adr/0028-biblioteca-de-demonstracao-isolada.md) e o
+[roteiro de instalação](instalacao.md#3-conecte-o-celular-e-abra-a-demonstracao).
+
 O painel de resultados e as perguntas de demonstração validadas pelo benchmark estão em [Apresentação Executiva](apresentacao.md).
 
 ---
@@ -342,7 +357,12 @@ Para gerar novos extratos bancários `.ofx` e faturas `.pdf` sintéticas e repro
 make synthetic-data
 ```
 
-Os arquivos serão criados em `research/synthetic_data/`, garantindo 100% de privacidade sem dados financeiros reais.
+Os arquivos de importação fictícios ficam em `research/synthetic_data/`. Para reproduzir o
+retrato versionado que alimenta o modo demonstração, após `make build` rode, na raiz:
+
+```bash
+PYTHONPATH=api api/.venv/bin/python research/synthetic_data/generate_demo.py
+```
 
 ---
 
@@ -368,10 +388,13 @@ flutter pub get
 flutter run
 ```
 
+A versão do aplicativo, as licenças e o aviso sobre aconselhamento financeiro ficam em
+**Ajustes → Sobre o Trokim**.
+
 ### 8.1. Importar extratos e ver o resumo
 
 Com a API no ar (`make api-run`), abra a aba **Extratos**, toque em **Importar extrato** e escolha
-um arquivo `.ofx` ou `.pdf` (os de teste estão em `research/synthetic_data/`; no emulador, copie o
+um arquivo no formato listado para seu banco (os de teste estão em `research/synthetic_data/`; no emulador, copie o
 arquivo para a pasta Downloads com `adb push`). O app envia o arquivo à API local, que lê os
 lançamentos, marca as duplicatas e calcula os totais. A aba **Resumo** mostra só o que a API
 calculou.
@@ -382,19 +405,18 @@ calculou.
 
 Para usar a API em outro endereço (por exemplo, um aparelho físico na mesma rede), edite o
 **endereço da API** em **Ajustes** e toque em **Salvar endereço**; **Testar conexão** confere se
-ela responde. A biblioteca fica cifrada no aparelho e a API a mantém só em memória enquanto o app
-está aberto, então os dados voltam mesmo que a API seja reiniciada ou recriada (veja
+ela responde. A biblioteca fica cifrada no aparelho, que restaura os dados à API ao abrir o app (veja
 [Backup e persistência](#backup-e-persistencia)).
 
 ### 8.2. Importar por banco e bancos suportados (RF29)
 
-No aplicativo, o caminho é **Extratos → Importar extrato**, que abre a tela **Bancos suportados**. A tela apresenta as instituições financeiras cadastradas com seus respectivos selos de suporte (**Validado** ou **Experimental**), os formatos aceitos (OFX, PDF) e o botão **Ver como exportar** para abrir o tutorial guiado.
+No aplicativo, o caminho é **Extratos → Importar extrato**, que abre a tela **Bancos suportados**. A tela apresenta as instituições financeiras cadastradas com seus respectivos selos de suporte (**Validado** ou **Experimental**), os formatos aceitos por instituição (OFX, PDF ou CSV) e o botão **Ver como exportar** para abrir o tutorial guiado.
 
 O fluxo é flexível e respeita o tempo do usuário:
 - Em qualquer tela de tutorial, você pode tocar em **Pular tutorial** para ir direto ao seletor de arquivos.
 - Na tela de bancos, o botão **Já tenho o arquivo** pula todas as etapas e abre o seletor imediatamente.
 - No último passo do tutorial, a opção **Não mostrar este tutorial de novo** desliga o passo a passo (podendo ser reativado a qualquer momento em **Ajustes → Tutorial ao importar extratos**).
-- Caso o seu banco não esteja listado, a opção **Outro banco** permite importar qualquer arquivo `.ofx` ou `.pdf` pelo parser genérico do Trokim. O bloco inferior de ajuda traz ainda o link **Pedir suporte a um banco**, direcionando para o repositório GitHub.
+- Caso o seu banco não esteja listado, a opção **Outro banco** abre a importação genérica de OFX e PDF. O bloco inferior de ajuda traz ainda o link **Pedir suporte a um banco**, direcionando para o repositório GitHub.
 
 #### Tabela de bancos suportados
 
@@ -663,6 +685,39 @@ a biblioteca vazia.
 |:---:|:---:|:---:|
 | ![Chat com os seletores de conta e período](assets/homologacao/semana-5/11-chat-seletores.webp){ width="220" } | ![Resposta com o lançamento lido da foto](assets/homologacao/semana-5/12-chat-documento.webp){ width="220" } | ![Parcelas a pagar calculadas por código](assets/homologacao/semana-5/13-chat-parcelas.webp){ width="220" } |
 
+
+### 8.12. Primeira abertura e conexão com a API (RF33)
+
+Na **primeira abertura**, o app mostra três telas curtas: o que o Trokim faz, o que
+fica no aparelho (biblioteca cifrada, nada enviado a terceiros) e como importar o
+primeiro extrato. Dá para tocar em **Pular** a qualquer momento; o último botão,
+**Importar meu primeiro extrato**, abre a aba **Extratos**. As telas aparecem uma
+única vez por instalação (a escolha fica salva no aparelho).
+
+Em **Ajustes → Conexão**, o endereço da API aceita só `http://` ou `https://`. No
+emulador Android o padrão é `http://10.0.2.2:8000/v1`; no celular, use o IP do
+computador na mesma rede (ou `adb reverse tcp:8000 tcp:8000` com
+`http://127.0.0.1:8000/v1`). **Testar conexão** consulta `GET /v1/health` e informa:
+
+| Resultado | Significado | O que fazer |
+|---|---|---|
+| **Conectado** | API no ar, modelo de linguagem e OCR disponíveis | Nada |
+| **API no ar, com restrições** | Modelo de linguagem fora (o chat responde só com fontes e cálculos, [modo degradado](#sem-o-modelo-de-linguagem-modo-degradado)) e/ou OCR indisponível | Subir o Ollama ou instalar o OCR |
+| **Sem conexão com a API** | A API não respondeu | Ligar a API (`make api-run` ou `make up`) e conferir o endereço |
+
+Com a API fora do ar, um **banner** no topo explica a causa e oferece **Tentar de novo**
+e **Abrir Ajustes**; o app verifica de novo a cada 30 segundos e o banner some sozinho
+quando tudo volta. O Resumo continua mostrando os últimos valores carregados, avisando
+que podem estar desatualizados; o chat e a leitura de documentos precisam da API
+ligada e mostram a causa. Os dados em si ficam cifrados no aparelho e voltam à API ao
+reabrir o app com ela no ar. Com o modelo fora, o banner avisa que o chat responde só
+com as fontes e os cálculos.
+
+| Primeira abertura | Termina em Extratos | Teste de conexão (modelo fora) | API fora do ar |
+|:---:|:---:|:---:|:---:|
+| ![Primeira tela de boas-vindas](assets/homologacao/semana-7/40-onboarding-1.webp){ width="170" } | ![Extratos com o banner de modelo fora do ar](assets/homologacao/semana-7/43-onboarding-extratos.webp){ width="170" } | ![Testar conexão com o modelo de linguagem fora](assets/homologacao/semana-7/44-testar-conexao.webp){ width="170" } | ![Banner e teste com a API desligada](assets/homologacao/semana-7/45-api-fora.webp){ width="170" } |
+
+Prints do Chrome emulando um Pixel 7 (fase `primeira_abertura` de `mobile/homologacao/roteiro_web.py`).
 
 ## Conferir um arquivo real de banco
 

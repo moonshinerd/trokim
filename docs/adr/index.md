@@ -35,6 +35,7 @@ Este repositório registra formalmente todas as decisões de arquitetura e tecno
 | [**0025**](0025-armazenamento-no-aparelho-e-api-sem-estado.md) | Armazenamento no Aparelho e API sem Estado | <span class="badge-must">Aceita</span> | 23/11/2026 | RF31, RF32, RNF01, RNF05, GQ03, GQ06 |
 | [**0026**](0026-confirmacao-e-consulta-de-documentos.md) | Confirmação Integral e Consulta Local de Documentos | <span class="badge-must">Aceita</span> | 25/11/2026 | RF27, RF28, RF31, RNF12, GQ02, GQ03, GQ05 |
 | [**0027**](0027-cenarios-health-e-modo-degradado.md) | Simulação de Cenários, Saúde Detalhada e Modo Degradado | <span class="badge-must">Aceita</span> | 04/12/2026 | RF08, RF17, RF18, RF34, RNF03, RNF05, GQ06, GQ08, GQ09, GQ10, GQ12 |
+| [**0028**](0028-biblioteca-de-demonstracao-isolada.md) | Biblioteca de demonstração isolada | <span class="badge-must">Aceita</span> | 04/12/2026 | RF15, RF35, RNF06, RNF10, GQ01, GQ03, GQ13 |
 
 - [0006 — Curadoria rastreável e benchmark](0006-curadoria-benchmark.md)
 - [0007 — Banco vetorial local e embeddings densos no RAG](0007-banco-vetorial-embeddings.md)
@@ -58,3 +59,4 @@ Este repositório registra formalmente todas as decisões de arquitetura e tecno
 - [0025 — Armazenamento no aparelho e API sem estado](0025-armazenamento-no-aparelho-e-api-sem-estado.md)
 - [0026 — Confirmação integral e consulta local de documentos](0026-confirmacao-e-consulta-de-documentos.md)
 - [0027 — Simulação de cenários, saúde detalhada e modo degradado](0027-cenarios-health-e-modo-degradado.md)
+- [0028 — Biblioteca de demonstração isolada](0028-biblioteca-de-demonstracao-isolada.md)

@@ -29,7 +29,10 @@ TextEmbedding('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
 COPY api/app ./app
 COPY api/migrations ./migrations
 COPY api/alembic.ini ./alembic.ini
-COPY research/knowledge_base /srv/research/knowledge_base
+COPY research/knowledge_base /research/knowledge_base
+COPY deploy/entrypoint.sh /srv/entrypoint.sh
+COPY research/synthetic_data/demo_snapshot.json /research/synthetic_data/demo_snapshot.json
+COPY research/synthetic_data/document_images/D01.png /research/synthetic_data/document_images/D01.png
 
 # Descomprime o índice CNPJ versionado (ADR 0020); a API refaz sozinha se o pacote mudar.
 RUN python -m app.services.cnpj_index
@@ -40,7 +43,7 @@ USER trokim
 VOLUME ["/srv/data"]
 
 EXPOSE 8000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
     CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/v1/health', timeout=4)"
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "/srv/entrypoint.sh"]

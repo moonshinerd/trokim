@@ -273,8 +273,10 @@ void main() {
         expect(settings.documentEngine, SettingsController.ocrEngine);
         expect(settings.remoteConsent, isFalse);
 
-        // Tocar em modelo de visão remoto abre o diálogo de consentimento
-        await tester.tap(find.text('Modelo de visão remoto'));
+        final option = find.text('Modelo de visão remoto');
+        await Scrollable.ensureVisible(tester.element(option), alignment: 0.5);
+        await tester.pumpAndSettle();
+        await tester.tap(option);
         await tester.pumpAndSettle();
 
         expect(

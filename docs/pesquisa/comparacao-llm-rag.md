@@ -214,3 +214,22 @@ respostas geradas pelo modelo. Os resultados anteriores desta página permanecem
 inalterados. O protocolo, as execuções e a leitura estão nas
 [seções 8 e 9 do histórico de resultados](resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao);
 a revisão humana dos casos sinalizados está pendente (`audit_pending.json` de cada execução).
+
+## Atualização da Semana 7 — três execuções (issue #128)
+
+Em 04/12/2026 a comparação foi repetida **três vezes** sobre a `main` (`1760f8f`), com o mesmo
+modelo (Qwen 2.5 de 1,5 B), sem sobrescrever nada. A tabela completa, os gráficos e as ameaças à
+validade estão em [Histórico de resultados, seção 12](resultados.md#12-semana-7-avaliacao-final-consolidada).
+Resumo (média e variação):
+
+| Abordagem | Concept recall | Inconsistência factual | Abstention F1 |
+|---|---|---|---|
+| LLM pura | 49,8% (46,7–53,3) | 76,7% (73,3–80,0) | 0,0% |
+| RAG ingênuo | 78,2% (77,2–79,4) | 48,9% (46,7–50,0) | 0,0% |
+| Trokim estruturado | 74,3% (72,8–75,6) | 39,1% (34,5–48,3) | 50,0% |
+
+Nas três execuções, o RAG ingênuo teve concept recall maior que o Trokim estruturado (78,2% contra
+74,3%, faixas que não se sobrepõem), mas o Trokim estruturado teve menos inconsistência factual
+(39,1% contra 48,9%, com sobreposição parcial das faixas) e foi o único, com o multiagente, a
+se abster (F1 de 50%). Ambos superam a LLM pura em fundamentação. As métricas continuam sendo
+heurísticas lexicais, sem revisão humana, com um modelo pequeno e gabarito não cego.

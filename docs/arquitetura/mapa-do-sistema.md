@@ -25,7 +25,7 @@ graph TD
     end
 
     subgraph "Serviço Backend Local (Python / FastAPI)"
-        APIEntry["Routers v1<br/>(/transactions, /accounts, /statements, /installments,<br/>/transfers, /backup, /chat, /budgets, /health, /agents)"]
+        APIEntry["Routers v1<br/>(/transactions, /accounts, /statements, /installments,<br/>/transfers, /backup, /chat, /budgets, /health por componente, /agents)"]
         AgentAsk["POST /v1/agents/ask<br/>(MultiAgentResponse)"]
         
         Vision["Portas de leitura de imagem<br/>(OcrProvider: RapidOCR local;<br/>VisionProvider: LiteLLM, opcional)"]
@@ -68,6 +68,10 @@ graph TD
         APIEntry --> GenService
         APIEntry --> TitleSvc
         APIEntry --> Orchestrator
+        APIEntry --> Demo["Consultas de demonstração"]
+        Demo --> DemoData[("Biblioteca sintética por consulta")]
+        Demo --> CalcService
+        Demo --> Orchestrator
         AgentTrace -. "habilitado em Ajustes" .-> AgentAsk
         AgentAsk --> Orchestrator
         
@@ -120,7 +124,7 @@ documentos. Apenas resultados agregados chegam ao modelo, conforme a
 
 ## 2. Fluxo de Importação de Extratos e Resumo
 
-Pagamento de fatura, resgates e transferências próprias ficam fora dos totais e o estorno abate a despesa ([ADR 0017](../adr/0017-perfis-de-banco-e-natureza-do-lancamento.md)). Contas, situação do período, transferências entre contas próprias, parcelamentos e regras de categoria seguem a [ADR 0018](../adr/0018-contas-periodos-transferencias-e-visoes.md). A biblioteca do usuário vive **no aparelho**, em arquivo cifrado (AES-256-GCM, chave no Keystore); o app a devolve à API ao abrir e a API a mantém só em memória ([ADR 0025](../adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)). O SQLite local da API, atrás de uma porta de repositório, segue como opção sem o app, e o backup criptografado `.trokim` leva os dados a outro aparelho ([ADR 0024](../adr/0024-persistencia-local-e-backup-criptografado.md)). O app só exibe o que o backend calculou. A categoria de cada gasto segue a ordem descrita em [Categorias](categorias.md): regras por palavra, dicionário de redes e atividade econômica (CNAE) pelo CNPJ do recebedor, com o índice local da [ADR 0020](../adr/0020-categorizacao-por-cnae.md). Os bancos SQLite (aplicação e base vetorial) usam SQLAlchemy e migrações numeradas do Alembic, aplicadas ao abrir cada banco ([ADR 0019](../adr/0019-orm-e-migracoes-numeradas.md)).
+Pagamento de fatura, resgates e transferências próprias ficam fora dos totais e o estorno abate a despesa ([ADR 0017](../adr/0017-perfis-de-banco-e-natureza-do-lancamento.md)). Contas, situação do período, transferências entre contas próprias, parcelamentos e regras de categoria seguem a [ADR 0018](../adr/0018-contas-periodos-transferencias-e-visoes.md). A biblioteca do usuário vive **no aparelho**, em arquivo cifrado (AES-256-GCM, chave no Keystore); o app a devolve à API ao abrir e a API a mantém só em memória ([ADR 0025](../adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)). O SQLite local da API, atrás de uma porta de repositório, segue como opção sem o app, e o backup criptografado `.trokim` leva os dados a outro aparelho ([ADR 0024](../adr/0024-persistencia-local-e-backup-criptografado.md)). O app só exibe o que o backend calculou. A demonstração usa uma biblioteca fictícia por consulta, isolada da biblioteca pessoal e da persistência ([ADR 0028](../adr/0028-biblioteca-de-demonstracao-isolada.md)). A categoria de cada gasto segue a ordem descrita em [Categorias](categorias.md): regras por palavra, dicionário de redes e atividade econômica (CNAE) pelo CNPJ do recebedor, com o índice local da [ADR 0020](../adr/0020-categorizacao-por-cnae.md). Os bancos SQLite (aplicação e base vetorial) usam SQLAlchemy e migrações numeradas do Alembic, aplicadas ao abrir cada banco ([ADR 0019](../adr/0019-orm-e-migracoes-numeradas.md)).
 
 ```mermaid
 sequenceDiagram
@@ -332,6 +336,18 @@ sequenceDiagram
     Mobile-->>User: Exibe resposta com botão "Como cheguei a essa resposta"
 ```
 
+
+### 6.1. Modo degradado sem modelo de linguagem
+
+Se o provedor de linguagem falha (Ollama desligado, modelo não baixado ou prazo esgotado), o
+orquestrador não devolve erro: o **Communication Agent** monta uma resposta **extrativa** só com
+os trechos literais das fontes citadas, os cálculos determinísticos e as premissas, o Validation
+Agent a confere como qualquer outra e a resposta sai com `degraded: true` e o aviso de que a
+redação por modelo está fora. Uma resposta rejeitada pelo Validation não repete a chamada ao modelo.
+Sem nenhuma evidência, cálculo ou premissa, a API responde **503** com mensagem clara. O
+`GET /v1/health` informa o estado de cada componente (`api`, `database`, `vector_store`,
+`language_model`, `ocr` e `vision`), e o app usa isso no teste de conexão e no banner de aviso
+([ADR 0027](../adr/0027-cenarios-health-e-modo-degradado.md), RF33 e RF34).
 
 ## Leitura de documento (componente da #88)
 

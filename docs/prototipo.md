@@ -36,6 +36,14 @@ disponível e com consentimento), confiança, correções, bloqueios, trilha do
 motor, confirmação com `origin` e descarte. No app, **Confirmar** cria os
 lançamentos na biblioteca; documento ilegível pede nova foto e nada é criado.
 
+## Primeira abertura e conexão com a API
+
+As três telas de boas-vindas, o **Testar conexão** por componente (API, modelo de
+linguagem e OCR) e o banner de API ou modelo fora do ar existem apenas no aplicativo
+Flutter e não no protótipo estático, que não tem API. O comportamento está descrito na
+[seção 8.12 do Guia de Uso](guia-de-uso.md#812-primeira-abertura-e-conexao-com-a-api-rf33)
+([RF33](requisitos.md)).
+
 ## Chat com contexto das contas
 
 O **Assistente** do protótipo mostra uma conversa com fonte institucional. No

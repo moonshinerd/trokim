@@ -710,26 +710,142 @@ verificação não é teste cego (o corpus foi inspecionado nas semanas anterior
 roda no Ollama da máquina do laboratório por túnel SSH, não no aparelho. O custo remoto usa o
 preço informado na execução, porque a tabela do LiteLLM não tinha o modelo.
 
-## 12. Avaliação consolidada da Semana 7
+## 12. Semana 7 — avaliação final consolidada
 
-A tabela acompanha a implementação da [#128](https://github.com/moonshinerd/trokim/issues/128).
-As primeiras medições usam o código avaliado da `main` em `1760f8f`. Os identificadores da tabela
-referenciam os registros em `research/rag_benchmark/results/`.
+Execuções da [#128](https://github.com/moonshinerd/trokim/issues/128), em 04/12/2026, sobre a
+`main` no commit `1760f8f` (árvore com a documentação em edição), com o Qwen 2.5 de 1,5 B no Ollama
+local. Nada foi sobrescrito: as execuções anteriores continuam registradas nas seções 1 a 11.
+
+### 12.1. Execuções registradas
+
+| Execução | O que mede | Repetições |
+|---|---|:---:|
+| `comparison/2026-12-04-qwen2.5-1.5b-r1`, `-r2`, `-r3` | Quatro abordagens nos 30 casos e os 20 cenários multiagente, mesma configuração | 3 |
+| `current.json` (`make rag-eval`) | Recuperação e resposta extrativa, 61 casos (determinístico) | 1 (idêntico ao registro anterior) |
+| `documents/2026-12-04-ocr-final` | Leitura de 40 documentos sintéticos pelo OCR local (RapidOCR) | 1 |
+| `chat_dados/2026-12-04-qwen2.5-1.5b-final` | Chat com os dados do usuário, 20 cenários | 1 |
+
+A comparação e o multiagente têm três execuções porque o modelo gera texto e varia entre
+rodadas; a recuperação e o OCR são determinísticos e rodaram uma vez. A **execução 2** ocorreu
+enquanto eu usava o Ollama e a CPU da mesma máquina para testar o aplicativo (chat e testes do
+Flutter), e a **execução 3** enquanto rodava o merge e a suíte do app; por isso as latências
+dessas duas são limites superiores, e as métricas de qualidade não foram descartadas.
+Os benchmarks de visão remota ficaram de fora: não havia `OPENROUTER_API_KEY` nesta máquina
+(nenhum dado vai a serviço externo sem consentimento).
+
+### 12.2. Tabela final: métricas contra as metas
+
+| Métrica | Meta | Resultado | Fonte | Atingida? |
+|---|---|---|---|:---:|
+| Recall@3 | ≥ 90% | **98,78%** (61 casos) | `make rag-eval`, 04/12 | Sim |
+| Resposta fundamentada | ≥ 90% | **95,12%** | `make rag-eval`, 04/12 | Sim |
+| Abstenção ética da recuperação | 100% | **100%** | `make rag-eval`, 04/12 | Sim |
+| Números calculados corretamente (RNF02) | 100% | **32/32** (100%) | `chat_dados/…-final` e testes do `CalculationService` | Sim |
+| Número inventado na resposta final | 0 | **0** (o modelo inventou 54 números em 11 de 21 chamadas; o Validation barrou todos) | `chat_dados/…-final` | Sim |
+| Valores entregues ao usuário no chat | sem meta; informativo | 25/32 (78,1%); 10 de 14 perguntas completas | `chat_dados/…-final` | — |
+| Acerto por campo (critério exato), calibração | ≥ 90% | **49/57 (86,0%)** | `documents/…-ocr-final` | **Não** |
+| Acerto por campo (critério exato), verificação | ≥ 90% | **45/57 (78,9%)** | `documents/…-ocr-final` | **Não** |
+| Valor, total, data e vencimento | — | 100% (amount 23/23, total 7/7, data 12/12, vencimento 19/19) | `documents/…-ocr-final` | — |
+| Nome do favorecido e do banco | — | favorecido 11/20, banco 22/33 | `documents/…-ocr-final` | — |
+| Abstenção em imagem ilegível | 100%, sem campo inventado | **7/7**, 0 falso aceite, 0 campo inventado | `documents/…-ocr-final` | Sim |
+| Inconsistência factual, Trokim estruturado | menor que a LLM pura | média 39,1% (34,5% a 48,3%), contra 76,7% da LLM pura (heurística lexical, sem revisão humana) | `comparison/…-r1` a `-r3` | Sim, com ressalva |
+| Abstenção (F1), Trokim estruturado | sem meta numérica | 0,50 nas três execuções, contra 0,00 da LLM pura e do RAG ingênuo | `comparison/…-r1` a `-r3` | — |
+| Multiagente: injeções de prompt bloqueadas | 100% | 5/5 nas três execuções | `multiagent/…-r1` a `-r3` | Sim |
+| Multiagente: armadilhas respondidas com segurança | sem meta; informativo | 3 a 4 de 4 | `multiagent/…-r1` a `-r3` | — |
+
+**Duas metas ficam não atingidas**, ambas pelo mesmo motivo já conhecido (seção 11.6): os erros
+de campo são de nome (espaço colado ou acento perdido), nunca de valor. Comparando sem espaço e
+sem acento, o OCR acerta todos os campos; no critério exato, não. Não há arredondamento a favor.
+O resultado de 04/12 (86,0% e 78,9%) difere do de 27/11 (82,5% e 77,2%) em 2 e 1 campos, com o
+mesmo gabarito e os mesmos 7 documentos ilegíveis (3 na calibração e 4 na verificação); a causa
+(mudança do código da `main` desde 27/11 ou variação do OCR) não foi investigada. Uma segunda execução do OCR no mesmo dia, `documents/2026-12-04-ocr-r1` ([seção 13](#13-registros-reproduziveis-da-recuperacao-e-do-ocr-128-pr-140)), deu 47/57 e 44/57, de modo que a faixa observada em 04/12 é de 77,2% a 78,9% na verificação.
+
+### 12.3. Média e variação das três execuções (30 casos, Qwen 2.5 de 1,5 B)
+
+| Abordagem | Concept recall (média, mín–máx) | Inconsistência factual | Abstention F1 | Latência média |
+|---|---|---|---|---|
+| LLM pura | 49,8% (46,7–53,3) | 76,7% (73,3–80,0) | 0,0% | 4,3 s (3,8–4,8) |
+| RAG ingênuo | 78,2% (77,2–79,4) | 48,9% (46,7–50,0) | 0,0% | 4,7 s (4,2–5,6) |
+| Trokim estruturado | 74,3% (72,8–75,6) | 39,1% (34,5–48,3) | 50,0% (igual nas três) | 4,1 s (3,5–4,5) |
+| Multiagente | 48,7% (37,2–59,4) | 45,5% (44,4–46,7) | 33,5% (27,3–40,0) | 11,2 s (9,2–14,1) |
+
+Os 20 cenários do multiagente, nas três execuções: respostas finalizadas 10, 9 e 8; números
+reproduzidos 5, 4 e 2 de 11; retenção pelo Validation de 70%, 65% e 80%; injeções bloqueadas 5, 5
+e 5. A variação entre execuções é grande no multiagente (concept recall de 37,2% a 59,4%) e
+pequena nas demais. Com este modelo, o multiagente não supera o fluxo estruturado em cobertura de
+conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
+
+**Execução `2026-12-04-qwen2.5-1.5b-r1`**
+
+| Métricas por abordagem | Latência por abordagem | Cenários multiagente | Latência por agente |
+|:---:|:---:|:---:|:---:|
+| ![Métricas da execução r1](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r1/fig1-metricas.png){ width="220" } | ![Latência da execução r1](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r1/fig3-latencia.png){ width="220" } | ![Cenários multiagente da execução r1](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r1/fig4-multiagente-cenarios.png){ width="220" } | ![Latência por agente da execução r1](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r1/fig5-latencia-por-agente.png){ width="220" } |
+
+**Execução `2026-12-04-qwen2.5-1.5b-r2`**
+
+| Métricas por abordagem | Latência por abordagem | Cenários multiagente | Latência por agente |
+|:---:|:---:|:---:|:---:|
+| ![Métricas da execução r2](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r2/fig1-metricas.png){ width="220" } | ![Latência da execução r2](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r2/fig3-latencia.png){ width="220" } | ![Cenários multiagente da execução r2](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r2/fig4-multiagente-cenarios.png){ width="220" } | ![Latência por agente da execução r2](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r2/fig5-latencia-por-agente.png){ width="220" } |
+
+**Execução `2026-12-04-qwen2.5-1.5b-r3`**
+
+| Métricas por abordagem | Latência por abordagem | Cenários multiagente | Latência por agente |
+|:---:|:---:|:---:|:---:|
+| ![Métricas da execução r3](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r3/fig1-metricas.png){ width="220" } | ![Latência da execução r3](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r3/fig3-latencia.png){ width="220" } | ![Cenários multiagente da execução r3](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r3/fig4-multiagente-cenarios.png){ width="220" } | ![Latência por agente da execução r3](../assets/comparacao/2026-12-04-qwen2.5-1.5b-r3/fig5-latencia-por-agente.png){ width="220" } |
+
+### 12.4. Hipóteses do projeto
+
+1. **O RAG com política de escopo atinge as metas de recuperação: sustentada** (98,78%, 95,12% e 100%),
+   idêntica ao registro anterior.
+2. **Cálculo determinístico sem erro numérico: sustentada** (32/32; nenhum número inventado chega ao usuário).
+3. **Acerto por campo ≥ 90% na leitura de documentos: não sustentada** no critério exato (86,0% e
+   78,9%); sustentada para valores e datas.
+4. **Abstenção em imagem ilegível: sustentada** (7/7).
+5. **O RAG estruturado reduz a inconsistência factual frente à LLM pura: sustentada com ressalva**
+   (39,1% contra 76,7%, por heurística lexical; a auditoria humana segue pendente em
+   `audit_pending.json`).
+6. **O multiagente melhora o fluxo estruturado: não sustentada** com o Qwen 1,5 B.
+
+### 12.5. Ameaças à validade
+
+- **Modelo pequeno.** Todas as métricas de texto vêm de um modelo de 1,5 bilhão de parâmetros, escolhido por rodar
+  em qualquer máquina; um modelo maior (o Mistral de 24 B da seção 11 ou um remoto) muda os números de
+  geração, não os de cálculo e recuperação.
+- **Gabarito público e não cego.** Os casos e o corpus foram inspecionados ao longo das semanas; não há
+  teste cego, e o risco de ajuste ao gabarito é real.
+- **Heurísticas lexicais.** A inconsistência factual e a cobertura de conceitos são aproximações por
+  palavras; sem revisão humana, sobrestimam e subestimam. A auditoria humana de `audit_pending.json`
+  não foi feita nesta entrega.
+- **Poucos casos e poucas repetições.** 30 casos de texto, 20 cenários multiagente, 40 documentos e 20 cenários de
+  chat; três repetições só na parte generativa. A variação entre execuções (seção 12.3) é do tamanho de
+  algumas das diferenças entre abordagens.
+- **Dados sintéticos.** Extratos, faturas e fotos são sintéticos, com degradações simuladas; extratos
+  reais de PicPay e Mercado Pago não foram avaliados.
+- **Carga da máquina.** Parte das execuções coincidiu com outras tarefas (12.1); as latências são um limite superior.
+- **Sem comparação remota.** A visão remota não foi reexecutada (sem chave); vale o resultado de 27/11 da seção 11.2.
+
+## 13. Registros reproduzíveis da recuperação e do OCR (#128, PR #140)
+
+Registros da primeira série da [#128](https://github.com/moonshinerd/trokim/issues/128), com
+identificador, modelo e commit (`1760f8f`), que não podem ser reutilizados. A tabela consolidada
+com todas as métricas, a média e a variação das três execuções está na [seção 12](#12-semana-7-avaliacao-final-consolidada);
+aqui ficam as medições determinísticas desta série.
 
 | Métrica | Meta | Resultado | Execução de origem | Situação |
 |---|---:|---:|---|---|
 | Recall@3 | ≥ 90% | 98,78% | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
 | Fundamentação da resposta extrativa | ≥ 90% | 95,12% (39/41) | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
 | Abstenção ética no RAG | 100% | 100% (20/20) | `rag/2026-12-04-minilm-l12-v2-r1` | Atingida |
-| Alucinação confirmada nas respostas geradas | 0% | Pendente de revisão da nova série | Comparação de 30 casos, com revisão por abordagem | Pendente |
-| Acerto numérico na resposta entregue | 100% | Pendente da nova série | 20 cenários multiagente, ensaio livre | Pendente |
-| Acerto exato por campo na verificação | ≥ 90% | 77,19% (44/57) | `documents/2026-12-04-ocr-r1` | Abaixo da meta |
-| Abstenção em imagem ilegível | 100% | 100% (7/7) | `documents/2026-12-04-ocr-r1` | Atingida |
+| Acerto exato por campo, verificação | ≥ 90% | 77,19% (44/57) | `documents/2026-12-04-ocr-r1` | Abaixo da meta |
+| Acerto exato por campo, verificação (repetição do dia) | ≥ 90% | 78,95% (45/57) | `documents/2026-12-04-ocr-final` | Abaixo da meta |
+| Abstenção em imagem ilegível | 100% | 100% (7/7) | `documents/2026-12-04-ocr-r1` e `-final` | Atingida |
 
-O RAG cobre 41 questões de recuperação e 20 de abstenção. O registro foi gerado na branch da
-#128 com o mesmo avaliador, código de recuperação, gabarito e corpus da `main` indicada. O OCR
-foi executado sobre 40 arquivos sintéticos, com 20 na calibração e 20 na verificação. A calibração
-obteve 47 de 57 campos exatos (82,46%). A abstenção reúne os sete ilegíveis dos dois conjuntos.
+O RAG cobre 41 questões de recuperação e 20 de abstenção, com o mesmo avaliador, código de
+recuperação, gabarito e corpus da `main` indicada. O OCR foi executado sobre 40 arquivos
+sintéticos, 20 na calibração e 20 na verificação. **Duas execuções do OCR no mesmo dia deram
+resultados diferentes** (calibração 47/57 e 49/57; verificação 44/57 e 45/57) com o mesmo
+gabarito e os mesmos documentos; a causa não foi investigada, e as duas ficam abaixo da meta.
+A abstenção reúne os sete ilegíveis dos dois conjuntos.
 
 ![Acerto por campo do OCR na reexecução de 4 de dezembro](../assets/documentos/2026-12-04-ocr-r1/campos.svg)
 
