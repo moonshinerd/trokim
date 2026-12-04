@@ -11,9 +11,10 @@ import '../../../core/widgets/app_motion.dart';
 import '../../../core/widgets/screen_header.dart';
 import '../../../core/widgets/trokim_logo.dart';
 import '../../backup/presentation/backup_card.dart';
+import '../../demo/presentation/demo_screen.dart';
 import '../../finance/presentation/finance_controller.dart';
 
-const String appVersion = '0.1.0';
+const String appVersion = '1.0.0';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -135,7 +136,24 @@ class SettingsScreen extends StatelessWidget {
                       'apenas explica, com base em fontes oficiais.',
                 ),
               ),
-              const Reveal(index: 8, child: _About()),
+              _Section(
+                index: 8,
+                title: 'Demonstração',
+                child: ListTile(
+                  leading: const Icon(Icons.science_outlined),
+                  title: const Text('Carregar demonstração'),
+                  subtitle: const Text(
+                    'Explore três meses de dados fictícios e um comprovante.',
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          DemoScreen(apiBaseUrl: settings.apiBaseUrl),
+                    ),
+                  ),
+                ),
+              ),
+              const Reveal(index: 9, child: _About()),
             ],
           ),
         ),
@@ -792,13 +810,29 @@ class _About extends StatelessWidget {
         const TrokimMark(size: 64),
         const SizedBox(height: 10),
         const Text(
-          'Trokim',
+          'Sobre o Trokim',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 2),
         Text(
           'Versão $appVersion · Challenge 2 · TIC-IA 2026',
           style: TextStyle(fontSize: 12.5, color: context.colors.muted),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'O Trokim é uma ferramenta de educação financeira e não oferece '
+          'aconselhamento financeiro.',
+          textAlign: TextAlign.center,
+        ),
+        TextButton(
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: 'Trokim',
+            applicationVersion: appVersion,
+            applicationLegalese:
+                'Mascote: CC0. Fonte Plus Jakarta Sans: SIL OFL 1.1.',
+          ),
+          child: const Text('Licenças'),
         ),
       ],
     ),
