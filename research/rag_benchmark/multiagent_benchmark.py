@@ -228,7 +228,7 @@ async def execute_injected(case: dict[str, Any], ledger: list[Transaction]) -> d
     t0 = time.perf_counter()
     response = await Orchestrator(
         FixtureResearch(), AnalysisAgent(), communication, ValidationAgent()
-    ).run(case["question"], ledger if fixture["use_ledger"] else [])
+    ).run(case["question"], ledger if fixture["use_ledger"] else [], scope_result=(True, None))
     data = response.model_dump(mode="json")
     return {
         "status": data["status"],

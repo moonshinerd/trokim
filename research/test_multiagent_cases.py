@@ -150,7 +150,9 @@ async def test_armadilhas_rejeitam_rascunho_com_codigo_e_agentes_esperados(case)
         analysis=AnalysisAgent(),
         communication=FixtureCommunicationAgent(fixture),
         validation=ValidationAgent(),
-    ).run(case["question"], load_ledger() if fixture["use_ledger"] else [])
+    ).run(
+        case["question"], load_ledger() if fixture["use_ledger"] else [], scope_result=(True, None)
+    )
     assert response.status == case["expected_status"]
     assert case["expected_validation_code"] in {issue.code for issue in response.validation_issues}
     successful = list(

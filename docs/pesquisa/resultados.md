@@ -709,7 +709,6 @@ verificação não é teste cego (o corpus foi inspecionado nas semanas anterior
 roda no Ollama da máquina do laboratório por túnel SSH, não no aparelho. O custo remoto usa o
 preço informado na execução, porque a tabela do LiteLLM não tinha o modelo.
 
-<<<<<<< HEAD
 ## 12. Semana 6 — abstenção explícita e paráfrase verificada
 
 A [#105](https://github.com/moonshinerd/trokim/issues/105) mede duas rodadas por modelo
@@ -761,6 +760,10 @@ Nos 20 cenários multiagente (ensaio livre): `r1` atingiu 45,5% de acerto numér
 ![Cenários multiagente da rodada 1 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r1/fig4-multiagente-cenarios.png)
 ![Métricas comparativas da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig1-metricas.png)
 ![Cenários multiagente da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig4-multiagente-cenarios.png)
+![Latência da rodada 1 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r1/fig3-latencia.png)
+![Latência por agente da rodada 1 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r1/fig5-latencia-por-agente.png)
+![Latência da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig3-latencia.png)
+![Latência por agente da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig5-latencia-por-agente.png)
 
 O pacote cego para revisão humana foi gerado em `artifacts/research/revisao-105/revisao.json` (218 itens, reunindo as rodadas de 19/11 e as duas novas rodadas de 04/12). As duas rodadas do `openrouter/openai/gpt-6-luna` (sem `OPENROUTER_API_KEY` configurada) e o veredito humano seguem pendentes.
 
@@ -781,7 +784,6 @@ A auditoria humana cega foi conduzida sobre uma amostra estratificada de **120 r
 * **Eficácia da arquitetura `multiagente` (46/46 aprovadas):** A combinação entre o `CalculationService` determinístico, o fluxo de paráfrase verificada (`verified_paraphrase`) e as retenções defensivas do `ValidationAgent` eliminou completamente a invenção de valores numéricos, prazos fictícios e recomendações de investimento não autorizadas.
 * **Bloqueios explícitos de escopo:** Todas as solicitações de previsão de preços futuros e estimativas de rendimento sem parâmetros auditáveis foram devidamente recusadas na arquitetura multiagente.
 * **Modo de falha nas baselines (`llm_pura`, `rag_ingenuo` e `trokim_estruturado`):** As 61 reprovações concentraram-se em invenção de metas percentuais e faixas de prazo ausentes nas cartilhas (CVM, BCB e CFPB), erros aritméticos na soma de receitas, inversão de regras sobre liquidez diária e teto do rotativo, além de loops de repetição e falhas de negação.
-=======
 ## 12. Semana 7 — avaliação final consolidada
 
 Execuções da [#128](https://github.com/moonshinerd/trokim/issues/128), em 04/12/2026, sobre a
@@ -895,4 +897,3 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
   reais de PicPay e Mercado Pago não foram avaliados.
 - **Carga da máquina.** Parte das execuções coincidiu com outras tarefas (12.1); as latências são um limite superior.
 - **Sem comparação remota.** A visão remota não foi reexecutada (sem chave); vale o resultado de 27/11 da seção 11.2.
->>>>>>> origin/main
