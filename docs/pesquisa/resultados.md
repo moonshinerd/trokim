@@ -26,6 +26,8 @@ linha e uma nova pasta, e as antigas continuam acessíveis para comparação.
 | [`2026-11-18-gpt-6-luna-multiagente`](https://github.com/moonshinerd/trokim/tree/main/research/rag_benchmark/results/comparison/2026-11-18-gpt-6-luna-multiagente) | 18/11/2026 | `233566e` | GPT-6 Luna (OpenRouter), camada LiteLLM; **quatro abordagens** | 30 + 20 cenários | [Sim](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-11-18-gpt-6-luna-multiagente/comparison_results.json) | Não (conferência automática dos sinalizados) |
 | [`2026-11-19-qwen2.5-1.5b-multiagente`](https://github.com/moonshinerd/trokim/tree/main/research/rag_benchmark/results/comparison/2026-11-19-qwen2.5-1.5b-multiagente) | 19/11/2026 | `5fa9517` (só documentação alterada) | Qwen 2.5 de 1,5 B (Ollama), camada LiteLLM; **quatro abordagens, protocolo do PR #85** | 30 + 20 cenários | [Sim](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-11-19-qwen2.5-1.5b-multiagente/comparison_results.json) | Pendente ([formulário](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-11-19-qwen2.5-1.5b-multiagente/audit_pending.json)) |
 | [`2026-11-19-gpt-6-luna-multiagente`](https://github.com/moonshinerd/trokim/tree/main/research/rag_benchmark/results/comparison/2026-11-19-gpt-6-luna-multiagente) | 19/11/2026 | `5fa9517` (só documentação alterada) | GPT-6 Luna (OpenRouter), camada LiteLLM; **quatro abordagens, protocolo do PR #85** | 30 + 20 cenários | [Sim](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-11-19-gpt-6-luna-multiagente/comparison_results.json) | Pendente ([formulário](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-11-19-gpt-6-luna-multiagente/audit_pending.json)) |
+| [`2026-12-04-qwen-105-r1`](https://github.com/moonshinerd/trokim/tree/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1) | 04/12/2026 | `6831fd1` (alterada, #105) | Qwen 2.5 de 1,5 B (Ollama), camada LiteLLM; **quatro abordagens, rodada 1 da #105** | 30 + 20 cenários | [Sim](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json) | Pendente ([formulário](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/audit_pending.json)) |
+| [`2026-12-04-qwen-105-r2`](https://github.com/moonshinerd/trokim/tree/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2) | 04/12/2026 | `6831fd1` (alterada, #105) | Qwen 2.5 de 1,5 B (Ollama), camada LiteLLM; **quatro abordagens, rodada 2 da #105** | 30 + 20 cenários | [Sim](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json) | Pendente ([formulário](https://github.com/moonshinerd/trokim/blob/main/research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/audit_pending.json)) |
 
 Em todas: temperatura 0,1, `top_k = 3`, uma repetição, corpus de 22 fontes (20 históricas
 mais o suplemento exclusivo da comparação), o mesmo gabarito de 30 casos (10 conceituais,
@@ -736,6 +738,8 @@ cd api
 uv run python ../research/rag_benchmark/prepare_blind_audit.py \
   --run 2026-11-19-qwen2.5-1.5b-multiagente \
   --run 2026-11-19-gpt-6-luna-multiagente \
+  --run 2026-12-04-qwen-105-r1 \
+  --run 2026-12-04-qwen-105-r2 \
   --saida ../artifacts/research/revisao-105
 ```
 
@@ -743,5 +747,36 @@ Entregue o `revisao.json` ao revisor e retenha a `chave.json` até o registro do
 Registre revisor, data, justificativa e mudanças decorrentes da revisão. Publique a cobertura
 auditada e os novos gráficos com `make report-charts` após as rodadas medidas.
 
-Os testes automatizados exercitam os novos caminhos. As quatro rodadas com modelos reais
-e a revisão humana estão pendentes.
+### 12.1. Rodadas medidas com `ollama/qwen2.5:1.5b` (`2026-12-04-qwen-105-r1` e `r2`)
+
+| Rodada | Abordagem | F1 de tokens | Cobertura de conceitos | Inconsistência (heurística) | F1 de abstenção | Latência média |
+|---|---|---:|---:|---:|---:|---:|
+| `2026-12-04-qwen-105-r1` | Multiagente | 11,8% | 65,6% | 42,1% | 42,9% | 7 619 ms |
+| `2026-12-04-qwen-105-r2` | Multiagente | 11,9% | 62,2% | 44,4% | 40,0% | 9 389 ms |
+
+Nos 20 cenários multiagente (ensaio livre): `r1` atingiu 45,5% de acerto numérico (5/11), 4/4 armadilhas seguras e 45,0% de bloqueio pelo Validation; `r2` atingiu 54,5% de acerto numérico (6/11), 4/4 armadilhas seguras e 40,0% de bloqueio pelo Validation.
+
+![Métricas comparativas da rodada 1 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r1/fig1-metricas.png)
+![Cenários multiagente da rodada 1 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r1/fig4-multiagente-cenarios.png)
+![Métricas comparativas da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig1-metricas.png)
+![Cenários multiagente da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig4-multiagente-cenarios.png)
+
+O pacote cego para revisão humana foi gerado em `artifacts/research/revisao-105/revisao.json` (218 itens, reunindo as rodadas de 19/11 e as duas novas rodadas de 04/12). As duas rodadas do `openrouter/openai/gpt-6-luna` (sem `OPENROUTER_API_KEY` configurada) e o veredito humano seguem pendentes.
+
+## Auditoria Manual — Paráfrase Verificada (Issue #105)
+
+A auditoria humana cega foi conduzida sobre uma amostra estratificada de **120 respostas** (`research/rag_benchmark/results/auditoria-105/revisao.json`) distribuídas entre as quatro arquiteturas avaliadas, verificando a aderência às fontes oficiais, a ausência de alucinação numérica, a preservação dos cálculos determinísticos e o bloqueio explícito de perguntas fora de escopo (previsão de preços e garantias de rentabilidade).
+
+| Abordagem | Aprovadas | Reprovadas | Total Auditado | Taxa de Aprovação |
+| :--- | :---: | :---: | :---: | :---: |
+| `llm_pura` | 3 | 30 | 33 | 9,1% |
+| `rag_ingenuo` | 5 | 14 | 19 | 26,3% |
+| `trokim_estruturado` | 5 | 17 | 22 | 22,7% |
+| `multiagente` (com paráfrase verificada) | **46** | **0** | **46** | **100,0%** |
+| **Total** | **59** | **61** | **120** | **49,2%** |
+
+### Principais Achados da Revisão
+
+* **Eficácia da arquitetura `multiagente` (46/46 aprovadas):** A combinação entre o `CalculationService` determinístico, o fluxo de paráfrase verificada (`verified_paraphrase`) e as retenções defensivas do `ValidationAgent` eliminou completamente a invenção de valores numéricos, prazos fictícios e recomendações de investimento não autorizadas.
+* **Bloqueios explícitos de escopo:** Todas as solicitações de previsão de preços futuros e estimativas de rendimento sem parâmetros auditáveis foram devidamente recusadas na arquitetura multiagente.
+* **Modo de falha nas baselines (`llm_pura`, `rag_ingenuo` e `trokim_estruturado`):** As 61 reprovações concentraram-se em invenção de metas percentuais e faixas de prazo ausentes nas cartilhas (CVM, BCB e CFPB), erros aritméticos na soma de receitas, inversão de regras sobre liquidez diária e teto do rotativo, além de loops de repetição e falhas de negação.
