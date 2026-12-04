@@ -138,7 +138,7 @@ void main() {
   });
 
   group('banner de conexão', () {
-    Future<ConnectionMonitor> _monta(WidgetTester tester, http.Client c) async {
+    Future<ConnectionMonitor> monta(WidgetTester tester, http.Client c) async {
       final monitor = ConnectionMonitor(
         baseUrl: () => 'http://x/v1',
         client: c,
@@ -154,7 +154,7 @@ void main() {
 
     testWidgets('API fora: avisa que os dados locais seguem e que chat e '
         'documentos precisam da API', (tester) async {
-      final monitor = await _monta(
+      final monitor = await monta(
         tester,
         MockClient((_) async => throw Exception('offline')),
       );
@@ -170,7 +170,7 @@ void main() {
 
     testWidgets('modelo fora: avisa; tudo ok: some', (tester) async {
       var corpo = _semModelo;
-      final monitor = await _monta(
+      final monitor = await monta(
         tester,
         MockClient((_) async => http.Response(corpo, 200)),
       );
