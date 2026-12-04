@@ -1,54 +1,98 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
+import '../../../core/format.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_motion.dart';
 import '../../../core/widgets/screen_header.dart';
+import '../../categories/domain/categories.dart';
+import '../../finance/presentation/finance_controller.dart';
+import '../domain/scenario_models.dart';
 
-final _brl = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
-
-class _Scenario {
-  const _Scenario({
-    required this.title,
-    required this.income,
-    required this.fixed,
-    required this.variable,
-    required this.savings,
-    required this.margin,
-    this.suggested = false,
-  });
-  final String title;
-  final double income;
-  final double fixed;
-  final double variable;
-  final double savings;
-  final double margin;
-  final bool suggested;
-}
-
-const _a = _Scenario(
-  title: 'Cenário A',
-  income: 6000,
-  fixed: 3000,
-  variable: 1800,
-  savings: 800,
-  margin: 400,
-);
-const _b = _Scenario(
-  title: 'Cenário B',
-  income: 6000,
-  fixed: 3000,
-  variable: 1400,
-  savings: 1200,
-  margin: 400,
-  suggested: true,
-);
-
-class ScenariosScreen extends StatelessWidget {
+/// "E se eu mudasse?": compara a média dos últimos meses importados com um corte em uma
+/// categoria. Os números vêm da API (cálculo determinístico, RF08); o app só mostra.
+class ScenariosScreen extends StatefulWidget {
   const ScenariosScreen({super.key});
 
   @override
+  State<ScenariosScreen> createState() => _ScenariosScreenState();
+}
+
+enum _Load { idle, loading, ready, failed }
+
+class _ScenariosScreenState extends State<ScenariosScreen> {
+  String? _category;
+  double _cut = 20;
+  final _goal = TextEditingController();
+  _Load _load = _Load.idle;
+  ScenarioComparison? _result;
+  String? _error;
+  int _request = 0;
+  bool _started = false;
+
+  @override
+  void dispose() {
+    _goal.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final categories = _categories(context);
+    if (_category == null && categories.isNotEmpty) {
+      _category = categories.first;
+    }
+    if (!_started && FinanceScope.read(context) != null) {
+      _started = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _simulate());
+    }
+  }
+
+  /// Categorias com gasto no resumo atual, da maior para a menor.
+  List<String> _categories(BuildContext context) {
+    final summary = FinanceScope.of(context).summary;
+    if (summary == null) return const [];
+    final entries = summary.expensesByCategory.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return [for (final e in entries) e.key];
+  }
+
+  num? get _goalValue {
+    final text = _goal.text.trim().replaceAll('.', '').replaceAll(',', '.');
+    final value = num.tryParse(text);
+    return value != null && value > 0 ? value : null;
+  }
+
+  Future<void> _simulate() async {
+    final finance = FinanceScope.read(context);
+    if (finance == null) return;
+    final ticket = ++_request;
+    setState(() => _load = _Load.loading);
+    try {
+      final result = await finance.compareScenarios(
+        cuts: _category == null || _cut == 0 ? const {} : {_category!: _cut},
+        emergencyGoal: _goalValue,
+      );
+      if (!mounted || ticket != _request) return;
+      setState(() {
+        _result = result;
+        _load = _Load.ready;
+      });
+    } on Object catch (error) {
+      if (!mounted || ticket != _request) return;
+      setState(() {
+        _error = error is ApiException && error.detail != null
+            ? error.detail
+            : 'Não consegui calcular agora. Confira a conexão em Ajustes.';
+        _load = _Load.failed;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final categories = _categories(context);
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -58,270 +102,247 @@ class ScenariosScreen extends StatelessWidget {
             const Reveal(
               child: ScreenHeader(
                 title: 'E se eu mudasse?',
-                subtitle: 'Compare estratégias sem abrir mão do bem-estar nem das despesas essenciais.',
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 12, 20, 12),
-              child: Reveal(
-                index: 1,
-                child: _ScenarioCard(scenario: _a, subtitle: 'Padrão atual'),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
-              child: Reveal(
-                index: 2,
-                child: _ScenarioCard(
-                  scenario: _b,
-                  subtitle: 'Otimizado para a reserva',
-                ),
+                subtitle: 'Compare a sua média dos últimos meses com um corte, sem prever preço nem rendimento.',
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-              child: Reveal(
-                index: 3,
-                child: _DeltaCard(
-                  extraSavings: _b.savings - _a.savings,
-                  lessVariable: _a.variable - _b.variable,
-                ),
-              ),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+              child: Reveal(index: 1, child: _controls(context, categories)),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Reveal(index: 2, child: _body(context)),
             ),
           ],
         ),
       ),
     );
   }
-}
 
-class _ScenarioCard extends StatelessWidget {
-  const _ScenarioCard({required this.scenario, required this.subtitle});
-  final _Scenario scenario;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = scenario;
-    final hi = s.suggested;
+  Widget _controls(BuildContext context, List<String> categories) {
+    final c = context.colors;
+    if (categories.isEmpty) {
+      return Text(
+        'Importe um extrato para simular um cenário.',
+        style: TextStyle(color: c.muted),
+      );
+    }
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: hi ? AppTheme.emerald : context.colors.surface,
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: hi ? AppTheme.emerald : context.colors.line),
-        boxShadow: hi ? AppTheme.softShadow(context) : null,
+        color: c.surface,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: c.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.title,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: hi ? Colors.white : context.colors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: hi
-                            ? Colors.white.withValues(alpha: 0.7)
-                            : context.colors.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (hi)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppTheme.gold,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    'Sugerido',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: context.colors.ink,
-                    ),
-                  ),
+          Text('Quanto cortar em', style: TextStyle(color: c.muted)),
+          const SizedBox(height: 8),
+          DropdownButton<String>(
+            key: const Key('scenario-category'),
+            value: _category,
+            isExpanded: true,
+            items: [
+              for (final key in categories)
+                DropdownMenuItem(
+                  value: key,
+                  child: Text(categoryInfo(key).name),
                 ),
             ],
+            onChanged: (value) {
+              setState(() => _category = value);
+              _simulate();
+            },
           ),
-          const SizedBox(height: 18),
-          _AllocationBar(scenario: s, dark: hi),
-          const SizedBox(height: 18),
-          _Row('Renda mensal', s.income, null, hi),
-          _Row('Despesas fixas', s.fixed, AppTheme.info, hi),
-          _Row('Despesas variáveis', s.variable, const Color(0xFFE9892F), hi),
-          _Row('Aporte na reserva', s.savings, AppTheme.gold, hi, strong: true),
-          _Row('Margem operacional', s.margin, const Color(0xFF9AA8A2), hi),
+          const SizedBox(height: 8),
+          Semantics(
+            label: 'Corte de ${_cut.round()} por cento',
+            child: Slider(
+              key: const Key('scenario-cut'),
+              value: _cut,
+              max: 50,
+              divisions: 10,
+              label: '${_cut.round()}%',
+              onChanged: (value) => setState(() => _cut = value),
+              onChangeEnd: (_) => _simulate(),
+            ),
+          ),
+          Text('Corte de ${_cut.round()}%', style: TextStyle(color: c.ink)),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('scenario-goal'),
+            controller: _goal,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(
+              labelText: 'Meta de reserva (opcional)',
+              prefixText: 'R\$ ',
+            ),
+            onSubmitted: (_) => _simulate(),
+          ),
         ],
       ),
     );
   }
-}
 
-class _AllocationBar extends StatelessWidget {
-  const _AllocationBar({required this.scenario, required this.dark});
-  final _Scenario scenario;
-  final bool dark;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = scenario;
-    final parts = [
-      (s.fixed, AppTheme.info),
-      (s.variable, const Color(0xFFE9892F)),
-      (s.savings, AppTheme.gold),
-      (s.margin, const Color(0xFF9AA8A2)),
-    ];
-    return Semantics(
-      label: 'Distribuição da renda do ${s.title}',
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
-          duration: Motion.slow * 1.6,
-          curve: Motion.emphasized,
-          builder: (_, t, __) => SizedBox(
-            height: 12,
-            child: Row(
-              children: [
-                for (final p in parts)
-                  Expanded(
-                    flex: (p.$1 * t * 10).round().clamp(1, 100000),
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 2),
-                      color: p.$2,
-                    ),
-                  ),
-              ],
-            ),
+  Widget _body(BuildContext context) {
+    final c = context.colors;
+    switch (_load) {
+      case _Load.idle:
+        return const SizedBox.shrink();
+      case _Load.loading:
+        return const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: CircularProgressIndicator(),
           ),
-        ),
-      ),
-    );
+        );
+      case _Load.failed:
+        return Text(
+          _error ?? 'Erro ao simular.',
+          style: TextStyle(color: c.muted),
+        );
+      case _Load.ready:
+        final result = _result!;
+        if (!result.ok) {
+          return Text(
+            result.warnings.isEmpty
+                ? 'Histórico insuficiente para simular.'
+                : result.warnings.first,
+            key: const Key('scenario-insufficient'),
+            style: TextStyle(color: c.muted),
+          );
+        }
+        return _Result(result: result);
+    }
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row(
-    this.label,
-    this.value,
-    this.dot,
-    this.dark, {
-    this.strong = false,
-  });
-  final String label;
-  final double value;
-  final Color? dot;
-  final bool dark;
-  final bool strong;
+class _Result extends StatelessWidget {
+  const _Result({required this.result});
+  final ScenarioComparison result;
 
   @override
   Widget build(BuildContext context) {
-    final fg = dark ? Colors.white : context.colors.ink;
-    final sub = dark
-        ? Colors.white.withValues(alpha: 0.7)
-        : context.colors.muted;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+    final c = context.colors;
+    final delta12 = result.number('delta_12m') ?? 0;
+    final delta6 = result.number('delta_6m') ?? 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Card(
+          title: 'Média atual (A)',
+          income: result.number('a_income'),
+          expenses: result.number('a_expenses'),
+          net: result.number('a_net'),
+        ),
+        const SizedBox(height: 12),
+        _Card(
+          title: 'Com o corte (B)',
+          income: result.number('b_income'),
+          expenses: result.number('b_expenses'),
+          net: result.number('b_net'),
+          highlight: true,
+        ),
+        const SizedBox(height: 12),
+        Container(
+          key: const Key('scenario-delta'),
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: c.tint,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Text(
+            'Diferença acumulada: ${brl.format(delta6)} em 6 meses e '
+            '${brl.format(delta12)} em 12 meses.',
+            style: TextStyle(color: c.ink, height: 1.45),
+          ),
+        ),
+        if (result.values.containsKey('a_months_to_goal')) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Meses para a meta de reserva: ${_months(result.values['a_months_to_goal'])} '
+            'na média atual e ${_months(result.values['b_months_to_goal'])} com o corte.',
+            key: const Key('scenario-goal-result'),
+            style: TextStyle(color: c.ink),
+          ),
+        ],
+        for (final warning in result.warnings) ...[
+          const SizedBox(height: 8),
+          Text(warning, style: const TextStyle(color: Color(0xFFB0712F))),
+        ],
+        const SizedBox(height: 12),
+        for (final note in result.assumptions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(note, style: TextStyle(color: c.muted, fontSize: 12)),
+          ),
+      ],
+    );
+  }
+
+  static String _months(Object? value) =>
+      value is num ? '${value.toInt()}' : 'não se atinge';
+}
+
+class _Card extends StatelessWidget {
+  const _Card({
+    required this.title,
+    required this.income,
+    required this.expenses,
+    required this.net,
+    this.highlight = false,
+  });
+  final String title;
+  final double? income;
+  final double? expenses;
+  final double? net;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final fg = highlight ? Colors.white : c.ink;
+    final sub = highlight ? Colors.white.withValues(alpha: 0.7) : c.muted;
+    Widget row(String label, double? value, {bool strong = false}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          SizedBox(
-            width: 14,
-            child: dot == null
-                ? null
-                : Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: dot,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-          ),
           Expanded(
-            child: Text(
-              label,
-              style: TextStyle(
-                color: strong ? fg : sub,
-                fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
-              ),
-            ),
+            child: Text(label, style: TextStyle(color: strong ? fg : sub)),
           ),
           Text(
-            _brl.format(value),
+            value == null ? '—' : brl.format(value),
             style: TextStyle(
               color: fg,
               fontWeight: strong ? FontWeight.w800 : FontWeight.w600,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ],
       ),
     );
-  }
-}
-
-class _DeltaCard extends StatelessWidget {
-  const _DeltaCard({required this.extraSavings, required this.lessVariable});
-  final double extraSavings;
-  final double lessVariable;
-
-  @override
-  Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: context.colors.tint,
-        borderRadius: BorderRadius.circular(22),
+        color: highlight ? AppTheme.emerald : c.surface,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: highlight ? AppTheme.emerald : c.line),
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.trending_up_rounded, color: context.colors.accent),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                style: TextStyle(
-                  color: context.colors.ink,
-                  height: 1.45,
-                  fontSize: 14,
-                ),
-                children: [
-                  const TextSpan(text: 'Reduzindo '),
-                  TextSpan(
-                    text: '${_brl.format(lessVariable)} em gastos variáveis',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  const TextSpan(text: ', a reserva cresce '),
-                  TextSpan(
-                    text: '${_brl.format(extraSavings)} por mês',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  const TextSpan(text: ', sem tocar nas despesas essenciais.'),
-                ],
-              ),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: fg,
             ),
           ),
+          const SizedBox(height: 10),
+          row('Renda mensal', income),
+          row('Despesas mensais', expenses),
+          row('Sobra mensal', net, strong: true),
         ],
       ),
     );

@@ -95,6 +95,20 @@ class ApiClient {
     return _decode(response);
   }
 
+  /// Compara a média atual (A) com um cenário alternativo (B), calculado pela API.
+  /// [cuts] é o corte percentual (0 a 100) por categoria.
+  Future<Map<String, dynamic>> compareScenarios({
+    Map<String, num> cuts = const {},
+    num incomeChange = 0,
+    num? emergencyGoal,
+    num currentReserve = 0,
+  }) => _sendJson('POST', ApiConstants.scenariosCompareEndpoint, {
+    'category_cuts': cuts,
+    'income_change': incomeChange,
+    'emergency_goal': ?emergencyGoal,
+    'current_reserve': currentReserve,
+  });
+
   Future<Map<String, dynamic>> getStatements() =>
       _getMap(ApiConstants.statementsEndpoint);
 
