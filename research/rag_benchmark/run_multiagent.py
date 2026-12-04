@@ -46,6 +46,7 @@ from multiagent_benchmark import (  # noqa: E402
     execute_injected,
     execute_multiagent,
     explicit_scope_abstention,
+    git_commit,
     load_multiagent_cases,
     model_failed,
     numeric_matches,
@@ -391,6 +392,17 @@ def main(argv: list[str] | None = None) -> int:
     from app.clients.litellm_provider import LiteLLMProvider
 
     llm = LiteLLMProvider(model=args.model, timeout=args.timeout)
+    commit, dirty = git_commit()
+    if args.run_id:
+        comparison = RESULTS / "comparison" / args.run_id / "run.json"
+        if comparison.is_file():
+            registered = json.loads(comparison.read_text(encoding="utf-8"))
+            if (
+                registered["model"] != llm.model
+                or registered["temperature"] != args.temperature
+                or registered["reference_commit"] != commit
+            ):
+                parser.error("Modelo, temperatura ou commit diverge da comparação com o mesmo RUN.")
     free = asyncio.run(run_free(cases, llm, args.temperature))
     injected = asyncio.run(run_injected([c for c in cases if c["category"] == "armadilha"]))
     report = evaluate(cases, free, injected)
@@ -399,18 +411,21 @@ def main(argv: list[str] | None = None) -> int:
     raw = {
         "schema_version": 2,
         "generated_at": datetime.now(UTC).isoformat(),
-        "model": args.model,
+        "model": llm.model,
+        "reference_commit": commit,
+        "working_tree_dirty": dirty,
         "temperature": args.temperature,
         "free": free,
         "injected": injected,
     }
-    (out / "multiagent_results.json").write_text(
-        json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    mode = "x" if args.run_id else "w"
+    with (out / "multiagent_results.json").open(mode, encoding="utf-8") as file:
+        json.dump(raw, file, ensure_ascii=False, indent=2)
+        file.write("\n")
     print(write_report(out, report, args.model))
     if args.run_id:
         write_audit_template(out / "audit_pending.json", scenario_audit_rows(report))
-        if add_scenarios_to_registry(args.run_id, report):
+        if add_scenarios_to_registry(args.run_id, report, execution=raw):
             print(f"Resumo dos cenários acrescentado ao run.json de {args.run_id}.")
     return 0
 

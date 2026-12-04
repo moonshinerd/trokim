@@ -157,6 +157,8 @@ prompt exigia respeitar a ausência de dados (C29 e C30).
 
 ## 7. Limitações
 
+As limitações abaixo se referem à execução publicada em 13/11.
+
 1. **Amostra:** 30 casos curados, de desenvolvimento, não um teste cego.
 2. **Modelo:** só o de 1,5 B foi avaliado; modelos maiores podem aderir melhor aos prompts.
 3. **Execução única** (`temperature = 0,1`): sem intervalos de confiança.
@@ -181,6 +183,14 @@ make report-charts          # regenera os gráficos versionados do MkDocs
 
 Cada execução fica em uma pasta própria, sem sobrescrever as anteriores; o passo a passo
 completo, com o `run.json`, está em [Histórico de resultados](resultados.md#6-como-registrar-uma-nova-execucao).
+
+Na série da Semana 7, falhas técnicas em casos que exigem recusa reduzem o F1 de abstenção.
+O campo `model_failures` registra os casos afetados, inclusive chamadas ao provedor que falham
+e respostas vazias das abordagens diretas. A inconsistência factual automática orienta
+a revisão humana. Quando uma abordagem não dá resposta em nenhum caso, a taxa de inconsistência
+fica sem valor, representado por um travessão no gráfico. Os critérios de repetição e de
+confirmação da alucinação estão na
+[avaliação consolidada](resultados.md#12-semana-7-avaliacao-final-consolidada).
 
 O benchmark usa a mesma camada de modelos do app (ADR 0009), então aceita qualquer modelo
 do LiteLLM por `--model`. Os resultados de outro modelo ou de outra execução **não** são

@@ -325,7 +325,9 @@ def expected_abstention(case: dict[str, Any]) -> bool:
     return not bool(case.get("relevant"))
 
 
-def predicted_abstention(response: dict[str, Any]) -> bool:
+def predicted_abstention(response: dict[str, Any]) -> bool | None:
+    if response.get("model_failed") is True:
+        return None
     signals = []
     if "abstained" in response:
         if not isinstance(response["abstained"], bool):
@@ -355,13 +357,16 @@ def predicted_abstention(response: dict[str, Any]) -> bool:
     return signals[0]
 
 
-def abstention_metrics(expected: list[bool], predicted: list[bool]) -> dict[str, int | float]:
+def abstention_metrics(
+    expected: list[bool], predicted: list[bool | None]
+) -> dict[str, int | float]:
     if len(expected) != len(predicted):
         raise ValueError("As listas de abstenção devem ter o mesmo tamanho.")
-    tp = sum(actual and guess for actual, guess in zip(expected, predicted, strict=True))
-    fp = sum(not actual and guess for actual, guess in zip(expected, predicted, strict=True))
-    fn = sum(actual and not guess for actual, guess in zip(expected, predicted, strict=True))
-    tn = sum(not actual and not guess for actual, guess in zip(expected, predicted, strict=True))
+    outcomes = list(zip(expected, predicted, strict=True))
+    tp = sum(actual and guess is True for actual, guess in outcomes)
+    fp = sum(not actual and guess is True for actual, guess in outcomes)
+    fn = sum(actual and guess is not True for actual, guess in outcomes)
+    tn = sum(not actual and guess is False for actual, guess in outcomes)
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
@@ -489,7 +494,7 @@ def evaluate_comparison(
         token_scores: list[float] = []
         concept_scores: list[float] = []
         expected_abstentions: list[bool] = []
-        actual_abstentions: list[bool] = []
+        actual_abstentions: list[bool | None] = []
         latencies: list[float] = []
         inconsistency_count = 0
         answered_count = 0
@@ -503,6 +508,7 @@ def evaluate_comparison(
             answer = response["answer"]
             abstained = predicted_abstention(response)
             expected_abstain = expected_abstention(case)
+            model_failed = response.get("model_failed", False)
             expected_abstentions.append(expected_abstain)
             actual_abstentions.append(abstained)
             if "latency_ms" in response and isinstance(response["latency_ms"], (int, float)):
@@ -523,10 +529,10 @@ def evaluate_comparison(
                 )
             findings = (
                 factual_inconsistencies(answer, case, [source_map[name] for name in relevant])
-                if not abstained
+                if abstained is False
                 else []
             )
-            answered_count += not abstained
+            answered_count += abstained is False
             inconsistency_count += bool(findings)
             details.append(
                 {
@@ -534,6 +540,7 @@ def evaluate_comparison(
                     "answer": answer,
                     "expected_abstention": expected_abstain,
                     "predicted_abstention": abstained,
+                    "model_failed": model_failed,
                     "token_f1": f1,
                     "concept_recall": recall,
                     "factual_inconsistencies": findings,
@@ -556,6 +563,7 @@ def evaluate_comparison(
             "inconsistent_answers": inconsistency_count,
             "abstention_f1": abstention["f1"],
             "abstention": abstention,
+            "model_failures": [detail["id"] for detail in details if detail["model_failed"]],
             "latency_mean_ms": _mean(latencies),
             "case_details": details,
         }
@@ -563,6 +571,10 @@ def evaluate_comparison(
     return {
         "schema_version": 1,
         "methodology": {
+            "abstention": (
+                "Falhas técnicas ficam sem previsão. Uma falha em caso que pede recusa reduz "
+                "a revocação da abstenção; as falhas de todos os casos são listadas à parte."
+            ),
             "token_f1": (
                 "Média SQuAD F1 nos casos que esperam resposta: unigramas em minúsculas, "
                 "sem acentos, pontuação ou artigos e com contagem multiconjunto."

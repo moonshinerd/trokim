@@ -122,13 +122,14 @@ def fig_metrics(run: dict, out: Path) -> None:
     colors = [COLOR_OF[k] for k in keys]
     for i, (label, color) in enumerate(zip(labels, colors, strict=True)):
         xs = [g + (i - (len(keys) - 1) / 2) * (width + 0.03) for g in range(len(names))]
-        values = [100 * series[name][i] for name in names]
-        bars = ax.bar(xs, values, width, color=color, label=label, edgecolor=SURFACE)
-        for bar, value in zip(bars, values, strict=True):
+        scores = [series[name][i] for name in names]
+        heights = [100 * score if score is not None else 0 for score in scores]
+        bars = ax.bar(xs, heights, width, color=color, label=label, edgecolor=SURFACE)
+        for bar, score in zip(bars, scores, strict=True):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                value + 1.2,
-                pct(value),
+                bar.get_height() + 1.2,
+                pct(bar.get_height()) if score is not None else "—",
                 ha="center",
                 va="bottom",
                 fontsize=7.5 if len(keys) <= 3 else 6.5,
@@ -279,7 +280,11 @@ def fig_across_runs(runs: list[dict], out: Path) -> None:
         for j, run in enumerate(runs):
             xs = [g + (j - (len(runs) - 1) / 2) * (width + 0.03) for g in range(3)]
             for x, key, color in zip(xs, KEYS, COLORS, strict=True):
-                value = 100 * run["approaches"][key][metric]
+                score = run["approaches"][key][metric]
+                if score is None:
+                    ax.text(x, 1.5, "—", ha="center", fontsize=7.5, color=INK)
+                    continue
+                value = 100 * score
                 ax.bar(
                     x,
                     value,
@@ -752,9 +757,11 @@ def main() -> None:
         fig_latency(run, out)
         if run.get("audit"):
             fig_audit(run, out)
-    same_model = [run for run in runs if run["model"] == REFERENCE_MODEL]
-    if len(same_model) > 1:
-        fig_across_runs(same_model, OUT_DIR / "entre-execucoes")
+    historical_runs = [
+        run for run in runs if run["model"] == REFERENCE_MODEL and run["date"] <= "2026-11-19"
+    ]
+    if len(historical_runs) > 1:
+        fig_across_runs(historical_runs, OUT_DIR / "entre-execucoes")
     for path in sorted(RESULTS.glob("multiagent/*/multiagent_report.json")):
         report = json.loads(path.read_text(encoding="utf-8"))
         out = OUT_DIR / path.parent.name

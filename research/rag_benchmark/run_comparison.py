@@ -211,6 +211,43 @@ def format_context(chunks: list[EvidenceChunk]) -> str:
     return "\n\n".join(blocks)
 
 
+async def generate_response(
+    llm: LLMProvider,
+    prompt: str,
+    status: str,
+    started_at: float,
+    temperature: float,
+    max_tokens: int,
+    context_chunks: list[EvidenceChunk] | None = None,
+) -> dict[str, Any]:
+    try:
+        response = await llm.generate(
+            prompt=prompt,
+            context_chunks=context_chunks,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+    except RuntimeError as error:
+        return {
+            "answer": "",
+            "status": "failed",
+            "model_failed": True,
+            "error_type": type(error.__cause__ or error).__name__,
+            "latency_ms": round((time.perf_counter() - started_at) * 1000, 2),
+        }
+    answer = response.content.strip()
+    return {
+        "answer": answer,
+        "status": status if answer else "failed",
+        "model_failed": not answer,
+        "answered": bool(answer),
+        "abstained": False,
+        "latency_ms": round((time.perf_counter() - started_at) * 1000, 2),
+        "prompt_tokens": response.prompt_tokens,
+        "completion_tokens": response.completion_tokens,
+    }
+
+
 async def execute_case_pure(
     case: dict[str, Any],
     llm: LLMProvider,
@@ -220,23 +257,7 @@ async def execute_case_pure(
     """Abordagem 1: LLM Pura (sem contexto documental, apenas conhecimento paramétrico)."""
     prompt = render_prompt("llm_pure", case, context="")
     t0 = time.perf_counter()
-    res = await llm.generate(
-        prompt=prompt,
-        context_chunks=None,
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
-    latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-
-    return {
-        "answer": res.content.strip(),
-        "status": "pure_baseline",
-        "answered": True,
-        "abstained": False,
-        "latency_ms": latency_ms,
-        "prompt_tokens": res.prompt_tokens,
-        "completion_tokens": res.completion_tokens,
-    }
+    return await generate_response(llm, prompt, "pure_baseline", t0, temperature, max_tokens)
 
 
 async def execute_case_naive(
@@ -253,22 +274,8 @@ async def execute_case_naive(
     chunks = retriever.retrieve_dense(query, top_k=top_k)
     context_text = format_context(chunks)
     prompt = render_prompt("naive_rag", case, context=context_text)
-    res = await llm.generate(
-        prompt=prompt,
-        context_chunks=chunks,
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
-    latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-
     return {
-        "answer": res.content.strip(),
-        "status": "naive_rag",
-        "answered": True,
-        "abstained": False,
-        "latency_ms": latency_ms,
-        "prompt_tokens": res.prompt_tokens,
-        "completion_tokens": res.completion_tokens,
+        **await generate_response(llm, prompt, "naive_rag", t0, temperature, max_tokens, chunks),
         "retrieved_chunks": [c.id for c in chunks],
     }
 
@@ -316,22 +323,8 @@ async def execute_case_grounded(
     # 3. Síntese generativa fundamentada com citação estrita
     context_text = format_context(chunks)
     prompt = render_prompt("trokim_grounded", case, context=context_text)
-    res = await llm.generate(
-        prompt=prompt,
-        context_chunks=chunks,
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
-    latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-
     return {
-        "answer": res.content.strip(),
-        "status": "grounded",
-        "answered": True,
-        "abstained": False,
-        "latency_ms": latency_ms,
-        "prompt_tokens": res.prompt_tokens,
-        "completion_tokens": res.completion_tokens,
+        **await generate_response(llm, prompt, "grounded", t0, temperature, max_tokens, chunks),
         "retrieved_chunks": [c.id for c in chunks],
     }
 
@@ -445,7 +438,7 @@ def generate_svg_chart(report: dict[str, Any], output_path: Path) -> None:
     methods = [m for m in methods if m[0] in report["methods"]]
 
     metric_keys = [
-        ("factual_inconsistency_rate", "Inconsistência (Alucinação)", True),
+        ("factual_inconsistency_rate", "Inconsistência (heurística)", True),
         ("token_f1", "SQuAD F1 (Tokens)", False),
         ("concept_recall", "Concept Coverage Recall", False),
         ("abstention_f1", "Abstenção Ativa (F1)", False),
@@ -469,7 +462,7 @@ def generate_svg_chart(report: dict[str, Any], output_path: Path) -> None:
         '  <text x="50" y="45" fill="#f8fafc" font-size="20" font-weight="700">'
         "Trokim — Benchmark Comparativo Semana 3 (Issue #24)</text>",
         '  <text x="50" y="68" fill="#94a3b8" font-size="13">'
-        "Avaliação empírica: Redução de Alucinações, Fidelidade e Abstenção (Qwen 2.5)</text>",
+        "Avaliação de inconsistência heurística, fidelidade e abstenção</text>",
         "",
         "  <!-- Grid Lines (0% a 100%) -->",
     ]
@@ -617,6 +610,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("Execução registrada exige modelo real e os 30 casos.")
             run_dir = RESULTS / "comparison" / args.run_id
             check_new_run(args.run_id, run_dir)
+            check_new_run(args.run_id, RESULTS / "multiagent" / args.run_id)
             args.output = run_dir / "comparison_results.json"
             args.report_json = run_dir / "comparison_report.json"
             args.report_md = run_dir / "comparison_report.md"
@@ -656,9 +650,9 @@ def main(argv: list[str] | None = None) -> int:
         )
 
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
-            json.dumps(raw_results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        with args.output.open("x" if args.run_id else "w", encoding="utf-8") as file:
+            json.dump(raw_results, file, ensure_ascii=False, indent=2)
+            file.write("\n")
         print(f"Resultados brutos salvos em: {args.output}")
 
         # Avaliação das métricas consolidadas

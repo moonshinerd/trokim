@@ -52,7 +52,12 @@ docker compose -f deploy/docker-compose.yml down -v         # para e APAGA os vo
 ```
 
 Os dados da API (SQLite e índice vetorial) ficam no volume `trokim-data`, nunca na imagem, e o
-contêiner expõe `healthcheck` em `GET /v1/health`. Na primeira execução, `make up` copia
+contêiner expõe `healthcheck` em `GET /v1/health`. Na **primeira subida** (volume novo), o
+`deploy/entrypoint.sh` gera o índice vetorial dos documentos oficiais sozinho, sem internet e sem
+`make ingest`; sem esse índice, o `/health` mostraria `vector_store` como indisponível e o chat
+ficaria sem fontes. Verificado em clone limpo: `make up` deixa a API em `:8000` com os seis
+componentes do `/health` (`api`, `database`, `vector_store`, `language_model`, `ocr` e `vision`)
+informando o estado. Na primeira execução, `make up` copia
 `deploy/.env.example` para `deploy/.env` (ignorado pelo `.gitignore` e sem segredos).
 
 Por padrão, o Ollama (texto e visão) roda na sua máquina e o contêiner o alcança em
