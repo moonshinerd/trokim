@@ -61,3 +61,14 @@ Terminologia técnica e conceitos de domínio adotados no **Trokim**.
 - **Origem do lançamento:** De onde veio o lançamento: `import` (extrato OFX ou PDF), `document` (lido de foto ou PDF e confirmado) ou `manual` (digitado pelo usuário na tela de documento).
 - **Conciliação com o extrato:** Ao importar um extrato, o comprovante já confirmado do mesmo Pix (mesmo tipo, data, valor e favorecido) é marcado como duplicado, para o gasto não contar duas vezes.
 - **Abstenção de leitura:** Documento ilegível devolvido sem campos, com o pedido de nova foto, em vez de um palpite.
+
+## Semanas 6 e 7: persistência, cenários e uso sem publicação
+
+- **Biblioteca cifrada no aparelho:** Retrato dos lançamentos, contas e regras guardado no aparelho com AES-256-GCM (chave no armazenamento seguro do sistema). A API só o mantém em memória e o recebe ao abrir o app ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md)).
+- **Backup `.trokim`:** Arquivo cifrado por senha para levar os dados a outro aparelho. A senha não é guardada; restaurar duas vezes não duplica lançamentos ([ADR 0024](adr/0024-persistencia-local-e-backup-criptografado.md)).
+- **Cenário:** Comparação entre a média dos últimos meses completos e um corte por categoria, com meta de reserva opcional. É estimativa pela média, sem prever preço nem rendimento ([ADR 0027](adr/0027-cenarios-health-e-modo-degradado.md)).
+- **Modo degradado:** Resposta do chat quando o modelo de linguagem está fora do ar: só trechos literais das fontes, cálculos e premissas, com aviso e `degraded: true`. Sem nenhum desses, a API responde 503.
+- **`/health` por componente:** Estado de `api`, `database`, `vector_store`, `language_model`, `ocr` e `vision`, usado pelo teste de conexão e pelo banner do app.
+- **Modo demonstração:** Sessão em Ajustes com três meses fictícios, isolada da biblioteca pessoal ([ADR 0028](adr/0028-biblioteca-de-demonstracao-isolada.md)).
+- **Primeira abertura:** Três telas de boas-vindas, puláveis, exibidas uma vez por instalação (RF33).
+
