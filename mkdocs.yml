@@ -71,6 +71,7 @@ markdown_extensions:
 nav:
   - Início: index.md
   - Apresentação Executiva: apresentacao.md
+  - Roteiro da apresentação: roteiro-apresentacao.md
   - Planejamento: planejamento.md
   - Relatório Final: relatorio-final.md
   - Instalação no Android: instalacao.md

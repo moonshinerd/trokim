@@ -126,7 +126,7 @@ Tabela completa, com a média e a variação das três execuções, em
 | Latência de recuperação | ≤ 50 ms | **12,4 ms** | Sim |
 | Cálculo determinístico (chat com os dados) | 100% | **32 de 32** valores | Sim |
 | Número inventado na resposta final | 0 | **0** (o validador barrou 54 inventados pelo modelo) | Sim |
-| Multiagente: injeções de prompt bloqueadas | 100% | **5 de 5**, nas três execuções | Sim |
+| Multiagente: rascunho injetado retido | 100% | **5 de 5** nas três execuções; com o código do #105, 5 de 5 retidos e o código esperado em 3 de 5 (M16 e M17 se abstêm antes da validação) | Sim |
 | Acerto por campo na leitura de documentos (critério exato) | ≥ 90% | **77,2% a 78,9%** (verificação) e **82,5% a 86,0%** (calibração) | **Não** |
 | Abstenção em imagem ilegível | 100% | **7 de 7**, nenhum campo inventado | Sim |
 | Inconsistência factual, Trokim estruturado frente à LLM pura | menor | média **39,1%** (34,5% a 48,3%) contra **76,7%**; heurística lexical, sem revisão humana | Sim, com ressalva |
@@ -136,7 +136,8 @@ Tabela completa, com a média e a variação das três execuções, em
 **O que não se sustenta com o modelo local de 1,5 bilhão de parâmetros:** o acerto por campo de
 90% no critério exato (os erros são de espaço e acento em nomes; valor, total e data acertam
 100%), o ganho do multiagente sobre o fluxo estruturado (concept recall de 48,7% contra 74,3%, e
-latência de 11,2 s contra 4,1 s) e a correção dos nomes do OCR pela visão. Duas execuções do OCR
+latência de 11,2 s contra 4,1 s) e a correção dos nomes do OCR pela visão. As execuções do multiagente `r1` a `r3` são de antes do #105; com o código final há duas
+rodadas em [Resultados, seção 14](pesquisa/resultados.md#14-semana-6-abstencao-explicita-e-parafrase-verificada). Duas execuções do OCR
 no mesmo dia deram 44 e 45 de 57 campos na verificação, e a causa não foi investigada. As ameaças
 à validade (modelo pequeno, gabarito não cego, heurísticas lexicais, poucos casos, dados
 sintéticos, máquina em uso) estão na [seção 12.5](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada).

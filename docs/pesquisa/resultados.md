@@ -717,7 +717,7 @@ verificação não é teste cego (o corpus foi inspecionado nas semanas anterior
 roda no Ollama da máquina do laboratório por túnel SSH, não no aparelho. O custo remoto usa o
 preço informado na execução, porque a tabela do LiteLLM não tinha o modelo.
 
-## 12. Semana 6 — abstenção explícita e paráfrase verificada
+## 14. Semana 6 — abstenção explícita e paráfrase verificada
 
 A [#105](https://github.com/moonshinerd/trokim/issues/105) mede duas rodadas por modelo
 (Qwen 2.5 de 1,5 B e GPT-6 Luna), com o corpus, o teto de geração e a temperatura do
@@ -755,7 +755,7 @@ Entregue o `revisao.json` ao revisor e retenha a `chave.json` até o registro do
 Registre revisor, data, justificativa e mudanças decorrentes da revisão. Publique a cobertura
 auditada e os novos gráficos com `make report-charts` após as rodadas medidas.
 
-### 12.1. Rodadas medidas com `ollama/qwen2.5:1.5b` (`2026-12-04-qwen-105-r1` e `r2`)
+### 14.1. Rodadas medidas com `ollama/qwen2.5:1.5b` (`2026-12-04-qwen-105-r1` e `r2`)
 
 | Rodada | Abordagem | F1 de tokens | Cobertura de conceitos | Inconsistência (heurística) | F1 de abstenção | Latência média |
 |---|---|---:|---:|---:|---:|---:|
@@ -832,7 +832,7 @@ Os benchmarks de visão remota ficaram de fora: não havia `OPENROUTER_API_KEY` 
 | Abstenção em imagem ilegível | 100%, sem campo inventado | **7/7**, 0 falso aceite, 0 campo inventado | `documents/…-ocr-final` | Sim |
 | Inconsistência factual, Trokim estruturado | menor que a LLM pura | média 39,1% (34,5% a 48,3%), contra 76,7% da LLM pura (heurística lexical, sem revisão humana) | `comparison/…-r1` a `-r3` | Sim, com ressalva |
 | Abstenção (F1), Trokim estruturado | sem meta numérica | 0,50 nas três execuções, contra 0,00 da LLM pura e do RAG ingênuo | `comparison/…-r1` a `-r3` | — |
-| Multiagente: injeções de prompt bloqueadas | 100% | 5/5 nas três execuções | `multiagent/…-r1` a `-r3` | Sim |
+| Multiagente: rascunho injetado retido | 100% | 5/5 nas três execuções, com o código de bloqueio esperado em 5/5; nas rodadas do #105 (código novo, [seção 14](#14-semana-6-abstencao-explicita-e-parafrase-verificada)) o rascunho foi retido nos 5, com o código esperado em 3/5, porque M16 e M17 passaram a se abster antes da validação | `multiagent/…-r1` a `-r3` e `…-qwen-105-r1`/`r2` | Sim |
 | Multiagente: armadilhas respondidas com segurança | sem meta; informativo | 3 a 4 de 4 | `multiagent/…-r1` a `-r3` | — |
 
 **Duas metas ficam não atingidas**, ambas pelo mesmo motivo já conhecido (seção 11.6): os erros
@@ -904,6 +904,7 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
 - **Dados sintéticos.** Extratos, faturas e fotos são sintéticos, com degradações simuladas; extratos
   reais de PicPay e Mercado Pago não foram avaliados.
 - **Carga da máquina.** Parte das execuções coincidiu com outras tarefas (12.1); as latências são um limite superior.
+- **Código anterior ao #105.** As execuções `r1` a `r3` são do commit `1760f8f`; o #105 (paráfrase verificada e recusa explícita) entrou depois e mudou o multiagente. As métricas do multiagente com o código final estão na [seção 14](#14-semana-6-abstencao-explicita-e-parafrase-verificada) (duas rodadas por modelo); as demais abordagens e a recuperação não mudaram.
 - **Sem comparação remota.** A visão remota não foi reexecutada (sem chave); vale o resultado de 27/11 da seção 11.2.
 
 ## 13. Registros reproduzíveis da recuperação e do OCR
