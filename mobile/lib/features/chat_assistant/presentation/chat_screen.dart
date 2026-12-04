@@ -35,9 +35,17 @@ const _monthNames = [
 ];
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key, this.controller, this.importPicker});
+  const ChatScreen({
+    super.key,
+    this.controller,
+    this.importPicker,
+    this.onOpenEntries,
+    this.demonstration = false,
+  });
 
   final ChatController? controller;
+  final VoidCallback? onOpenEntries;
+  final bool demonstration;
 
   /// Troca o seletor de arquivos do fluxo de importação (testes).
   final StatementPicker? importPicker;
@@ -64,7 +72,7 @@ class _ChatScreenState extends State<ChatScreen> {
           store: PrefsConversationStore(),
           baseUrlProvider: settings == null ? null : () => settings.apiBaseUrl,
         );
-    _chat.hasImportedData = () {
+    _chat.hasImportedData ??= () {
       final finance = FinanceScope.read(context);
       if (finance == null) return true;
       return finance.files.isNotEmpty || finance.status != FinanceStatus.ready;
@@ -218,9 +226,9 @@ class _ChatScreenState extends State<ChatScreen> {
       _chat.generative = SettingsScope.of(context).generativeChat;
       _chat.multiAgent = SettingsScope.of(context).multiAgent;
     }
-    final finance = context
-        .dependOnInheritedWidgetOfExactType<FinanceScope>()
-        ?.notifier;
+    final finance = widget.demonstration
+        ? null
+        : context.dependOnInheritedWidgetOfExactType<FinanceScope>()?.notifier;
     final hasData = finance != null && finance.files.isNotEmpty;
     final periodOptions = hasData
         ? _periodOptions(finance)
@@ -234,9 +242,13 @@ class _ChatScreenState extends State<ChatScreen> {
               ('acc:${account.id}', account.displayLabel),
           ]
         : const <(String, String)>[];
-    final suggestions = hasData && _chat.messages.length <= 1
-        ? _suggestions(finance)
-        : const <(String, String)>[];
+    final suggestions = switch ((_chat.messages.length <= 1, finance)) {
+      (true, _) when widget.demonstration => const [
+        ('Parcelas a pagar', 'Quanto falta das parcelas?'),
+      ],
+      (true, final finance?) when hasData => _suggestions(finance),
+      _ => const <(String, String)>[],
+    };
     if (scopeOptions.every((option) => option.$1 != _scopeKey)) {
       _scopeKey = 'todas';
     }
@@ -246,6 +258,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _applyFilters();
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !widget.demonstration,
         title: Row(
           children: [
             const TrokimMark(size: 30),
@@ -368,8 +381,8 @@ class _ChatScreenState extends State<ChatScreen> {
                         );
                         _sendMessage();
                       },
-                      onImport: _openImport,
-                      onOpenEntries: _openEntries,
+                      onImport: widget.demonstration ? null : _openImport,
+                      onOpenEntries: widget.onOpenEntries ?? _openEntries,
                     );
                   },
                 ),

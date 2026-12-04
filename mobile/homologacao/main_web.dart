@@ -3,6 +3,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trokim/core/network/api_client.dart';
+import 'package:trokim/core/network/connection_monitor.dart';
 import 'package:trokim/core/settings/settings_controller.dart';
 import 'package:trokim/core/sharing/shared_file_receiver.dart';
 import 'package:trokim/core/storage/library_sync.dart';
@@ -33,6 +34,10 @@ Future<void> main() async {
         controller: finance,
         child: TrokimApp(
           firstLoad: firstLoad,
+          monitor: ConnectionMonitor(
+            baseUrl: () => settings.apiBaseUrl,
+            interval: const Duration(seconds: 5),
+          )..start(),
           sharedFiles: SharedFileReceiver(),
         ),
       ),

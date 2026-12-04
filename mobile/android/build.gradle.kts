@@ -22,3 +22,13 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// O analisador de lint do AGP quebra (NoSuchMethodError no JavaDocParser) nos plugins ao montar o
+// APK de release. A análise estática do projeto segue no `flutter analyze` do CI.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}

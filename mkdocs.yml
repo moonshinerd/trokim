@@ -72,6 +72,7 @@ nav:
   - Início: index.md
   - Apresentação Executiva: apresentacao.md
   - Planejamento: planejamento.md
+  - Instalação no Android: instalacao.md
   - Guia de Uso: guia-de-uso.md
   - Protótipo do aplicativo: prototipo.md
   - Pesquisa:
@@ -136,3 +137,4 @@ nav:
       - "0025 – Armazenamento no Aparelho e API sem Estado": adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md
       - "0026 – Confirmação e Consulta de Documentos": adr/0026-confirmacao-e-consulta-de-documentos.md
       - "0027 – Cenários, Saúde e Modo Degradado": adr/0027-cenarios-health-e-modo-degradado.md
+      - "0028 – Biblioteca de Demonstração Isolada": adr/0028-biblioteca-de-demonstracao-isolada.md

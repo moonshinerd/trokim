@@ -14,11 +14,19 @@ class SettingsController extends ChangeNotifier {
       _importTutorial = _prefs?.getBool(_kImportTutorial) ?? true,
       _documentEngine = _decodeEngine(_prefs?.getString(_kDocumentEngine)),
       _remoteConsent = _prefs?.getBool(_kRemoteConsent) ?? false,
+      // Quem já tinha preferências salvas (atualizou o app) não vê as boas-vindas.
+      _onboardingDone =
+          _prefs?.getBool(_kOnboarding) ??
+          (_prefs?.getKeys().isNotEmpty ?? false),
       _apiBaseUrl = _decodeUrl(_prefs?.getString(_kApiUrl));
 
   /// Sem persistência (testes).
-  SettingsController.memory()
+  ///
+  /// [onboardingDone] fica `true` por padrão para não aparecer nos testes que
+  /// não tratam da primeira abertura.
+  SettingsController.memory({bool onboardingDone = true})
     : _prefs = null,
+      _onboardingDone = onboardingDone,
       _themeMode = ThemeMode.system,
       _reduceMotion = false,
       _showSplash = true,
@@ -36,6 +44,7 @@ class SettingsController extends ChangeNotifier {
   static const _kMultiAgent = 'multi_agent';
   static const _kImportTutorial = 'import_tutorial';
   static const _kApiUrl = 'api_base_url';
+  static const _kOnboarding = 'onboarding_done';
   static const _kDocumentEngine = 'document_engine';
   static const _kRemoteConsent = 'document_remote_consent';
   static const ocrEngine = 'ocr';
@@ -50,6 +59,7 @@ class SettingsController extends ChangeNotifier {
   bool _importTutorial;
   String _documentEngine;
   bool _remoteConsent;
+  bool _onboardingDone;
   String _apiBaseUrl;
 
   static Future<SettingsController> load() async =>
@@ -72,6 +82,16 @@ class SettingsController extends ChangeNotifier {
   bool get remoteConsent => _remoteConsent;
   bool get allowRemoteDocuments =>
       _documentEngine == visionEngine && _remoteConsent;
+
+  /// As telas de boas-vindas já foram vistas (ou puladas) neste aparelho.
+  bool get onboardingDone => _onboardingDone;
+
+  void setOnboardingDone(bool value) {
+    if (value == _onboardingDone) return;
+    _onboardingDone = value;
+    _prefs?.setBool(_kOnboarding, value);
+    notifyListeners();
+  }
 
   /// Endereço da API local (já normalizado). Padrão: o do emulador Android.
   String get apiBaseUrl => _apiBaseUrl;
