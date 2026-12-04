@@ -37,7 +37,7 @@ help:
 
 setup:
 	@test -f api/.env || cp api/.env.example api/.env
-	cd api && uv sync
+	cd api && uv sync --extra documents
 	@if command -v flutter >/dev/null 2>&1; then \
 		cd mobile && flutter pub get; \
 	fi
