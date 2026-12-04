@@ -41,11 +41,11 @@ em `api/app/services/agents/base.py`. O contrato completo está no épico [#50](
 
 O contrato inicial do épico foi implementado; a extensão da #95 acrescenta contexto financeiro tipado. O que a implementação acrescentou:
 
-- **Communication extrativo.** O rascunho do modelo só é aceito se for composto de frases
-  copiadas literalmente das evidências, cada uma com a citação `[n]` correta, e das linhas
-  exatas dos cálculos do Analysis. Fora disso, o agente troca o texto por um rascunho seguro
-  montado com os próprios trechos e cálculos; se o texto do modelo trouxer número sem suporte,
-  registra o bloqueio `DRAFT_NOT_GROUNDED`. O prompt é `api/app/prompts/prompt_agente_comunicacao_v2.txt`.
+- **Communication.** O prompt `api/app/prompts/prompt_agente_comunicacao_v3.txt` oferece frases
+  integrais e reformulações curadas. A checagem determinística confirma o vínculo de cada
+  afirmação com o trecho citado e exige que os cálculos sejam reproduzidos integralmente. A
+  montagem extrativa cobre os demais formatos, e números sem suporte geram
+  `DRAFT_NOT_GROUNDED`. O Validation revalida as reformulações sem chamar um modelo.
 - **Códigos do Validation:** `NUMBER_NOT_SUPPORTED`, `CITATION_INVALID`, `OUT_OF_SCOPE_ADVICE`,
   `ABSTENTION_MISMATCH`, `CALCULATION_MISSING` e `DRAFT_NOT_GROUNDED` (repassado do
   Communication). Todos são regras determinísticas, sem LLM.
@@ -94,9 +94,9 @@ Benchmark da [#60](https://github.com/moonshinerd/trokim/issues/60), com duas ro
   execuções; o C30 (cálculo sem resultado do sistema) passou a ser retido com os dois modelos.
 - **C29:** com o protocolo corrigido, o fluxo recebe os mesmos totais das outras abordagens e
   responde com os números do `CalculationService` (saldo de R$ 0,20) nos dois modelos.
-- **Não resolvido:** o C27 (prever preço de ação) ainda é respondido, com trechos irrelevantes,
-  porque a política de escopo do Research não reconhece a pergunta.
-- **Redação extrativa:** o Communication só aceita frases literais das evidências e linhas exatas
+- **C27 nas rodadas da Semana 4:** a pergunta recebeu trechos sobre liquidez porque a política
+  da época não reconhecia previsões de preço.
+- **Redação extrativa nas rodadas da Semana 4:** o Communication aceitava frases literais das evidências e linhas exatas
   dos cálculos; na prática, quase todas as respostas foram o rascunho seguro montado com os trechos, e não
   texto do modelo (em 19/11, 26 de 28 com o GPT-6 Luna e todas as 23 com o Qwen). Isso eleva a
   cobertura de conceitos (89% contra 74% do Trokim estruturado com o Luna, 73% contra 69% com o
@@ -104,8 +104,9 @@ Benchmark da [#60](https://github.com/moonshinerd/trokim/issues/60), com duas ro
   casos.
 - **Defeito encontrado e corrigido:** sem teto de tokens, o Qwen gerava até estourar o tempo
   limite (8 dos 30 casos, 9 dos 20 cenários). O Communication passou a usar `LLM_MAX_TOKENS`.
-- **Próximo passo:** aceitar paráfrase com citação verificada, em vez de só frases literais, e
-  ampliar a política de escopo para previsões de preço.
+- **Evolução da #105:** a política reconhece previsões de preço, pedidos de retorno garantido e
+  estimativas pessoais sem premissas. O Research encerra essas solicitações antes de recuperar
+  evidências. A seleção de frases e reformulações continua sob responsabilidade do Communication.
 
 
 ## Extensão: agente de documento (Semana 5, #88)

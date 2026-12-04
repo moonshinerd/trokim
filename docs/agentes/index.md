@@ -155,7 +155,9 @@ cenários do [gabarito multiagente](../pesquisa/gabarito-multiagente.md) (issues
 com o Qwen 2.5 de 1,5 B local e o GPT-6 Luna. Os números, os gráficos e a comparação com o
 Trokim estruturado estão no [Histórico de Resultados](../pesquisa/resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao).
 Em resumo: os rascunhos inválidos injetados foram todos barrados, o C30 foi retido, o C29 saiu
-com os números do sistema (protocolo corrigido de 19/11) e o C27 continua respondido, porque a política de escopo do Research não reconhece previsões de preço.
+com os números do sistema (protocolo corrigido de 19/11). C27 recebeu trechos sobre liquidez
+nessas rodadas. A [#105](https://github.com/moonshinerd/trokim/issues/105) acrescenta a recusa
+explícita e a redação com reformulação verificada.
 
 
 ## Agente de documento (Semana 5)

@@ -36,6 +36,7 @@ from app.clients.fastembed_embeddings import get_default_embedder  # noqa: E402
 from app.clients.llm_factory import get_llm_provider  # noqa: E402
 from app.clients.sqlite_vector_store import SQLiteVectorStore  # noqa: E402
 from app.domain.models import EvidenceChunk  # noqa: E402
+from app.domain.scope_policy import abstention_message, financial_abstention  # noqa: E402
 from app.models.llm_provider import LLMProvider  # noqa: E402
 from app.services.generation_service import ABSTENTION_MESSAGE  # noqa: E402
 from app.services.ingestion_service import parse_document  # noqa: E402
@@ -294,14 +295,16 @@ async def execute_case_grounded(
 
     # 1. Filtro semântico de escopo (ADR 0002/0003)
     if RAGService._outside_scope(query):
+        reason = financial_abstention(query)
         latency_ms = round((time.perf_counter() - t0) * 1000, 2)
         return {
-            "answer": ABSTENTION_MESSAGE,
+            "answer": abstention_message(reason),
             "status": "abstained",
             "answered": False,
             "abstained": True,
             "latency_ms": latency_ms,
             "evidences": [],
+            "scope_abstention": reason,
         }
 
     # 2. Recuperação híbrida calibrada (alpha=0.3)
@@ -335,15 +338,27 @@ async def execute_case_multiagent(
     sintéticos com os mesmos totais que as outras abordagens recebem no prompt; o C30 continua
     sem. Ver ``multiagent_benchmark``.
     """
-    from multiagent_benchmark import ComparisonRAG, execute_multiagent, legacy_transactions
+    from multiagent_benchmark import (
+        ComparisonRAG,
+        delivered_form,
+        execute_multiagent,
+        explicit_scope_abstention,
+        legacy_transactions,
+    )
 
-    return await execute_multiagent(
-        case["query"],
+    query = case["query"]
+    result = await execute_multiagent(
+        query,
         llm,
         ComparisonRAG(retriever),
         temperature=temperature,
         transactions=legacy_transactions(case),
     )
+    reason = financial_abstention(query)
+    if reason and explicit_scope_abstention(result, reason):
+        result["scope_abstention"] = reason
+    result["draft_form"] = delivered_form(result)
+    return result
 
 
 async def run_benchmark(
@@ -579,9 +594,13 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument("--notas", default="", help="Observações para o run.json.")
+    parser.add_argument("--issue", type=int, default=60, help="Issue associada à execução.")
+    parser.add_argument("--rodada", type=int, help="Índice da rodada do mesmo modelo.")
     args = parser.parse_args(argv)
 
     try:
+        if args.issue < 1 or (args.rodada is not None and args.rodada < 1):
+            raise ValueError("Issue e rodada devem ser números positivos.")
         if args.limit is not None and args.limit <= 0:
             raise ValueError("O limite de casos deve ser positivo.")
         if args.run_id:
@@ -675,6 +694,8 @@ def main(argv: list[str] | None = None) -> int:
                 provider=f"{provider_name} (mesma camada do app)",
                 temperature=args.temperature,
                 notes=args.notas,
+                issue=args.issue,
+                round_number=args.rodada,
             )
             print(f"Execução registrada em: {path} (revisão pendente em audit_pending.json)")
 

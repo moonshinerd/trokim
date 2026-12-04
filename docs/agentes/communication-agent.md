@@ -1,13 +1,13 @@
 # Communication Agent
 
 !!! success "Status: implementado e integrado"
-    O agente entrou na branch principal com o PR [#72](https://github.com/moonshinerd/trokim/pull/72). Esta atualização endurece a validação do rascunho e registra a validação manual exigida na issue [#55](https://github.com/moonshinerd/trokim/issues/55).
+    O agente entrou na branch principal com o PR [#72](https://github.com/moonshinerd/trokim/pull/72). A [#105](https://github.com/moonshinerd/trokim/issues/105) introduz reformulações verificáveis para respostas educativas.
 
 O Communication Agent redige a resposta em pt-BR a partir do contexto do orquestrador. É o único agente que usa `LLMProvider`; evidências, cálculos, recuperação e validação permanecem fora do modelo, conforme a [ADR 0009](../adr/0009-sintese-generativa-local.md) e o contrato do [épico #50](https://github.com/moonshinerd/trokim/issues/50).
 
 ## Regras do prompt
 
-O prompt versionado está em `api/app/prompts/prompt_agente_comunicacao_v2.txt`. Ele instrui o modelo a:
+O prompt versionado está em `api/app/prompts/prompt_agente_comunicacao_v3.txt`. Ele instrui o modelo a:
 
 - responder em português do Brasil e usar apenas as evidências numeradas e os cálculos recebidos;
 - citar afirmações de fonte com a referência numérica correspondente;
@@ -20,11 +20,19 @@ Quando `ctx.issues` contém um `BLOCKER`, o prompt inclui código e mensagem par
 
 ## Proteção do rascunho
 
-Após a geração, uma checagem determinística aceita somente frases completas copiadas das evidências com a citação correta e os resultados de cálculo exatamente como fornecidos. Citações inválidas, paráfrases, afirmações adicionais, valores divergentes, respostas incompletas ou premissas pendentes fazem o agente substituir o rascunho por uma montagem segura com as evidências citadas, os cálculos e as perguntas sobre dados faltantes. Se a saída bruta trouxer números sem suporte, o agente adiciona `DRAFT_NOT_GROUNDED`; a Validation Agent preserva o bloqueio e o orquestrador retém a resposta ou solicita a revisão prevista. O passo registra `draft_guard` como `accepted` ou `safe_fallback`.
+Após a geração, a checagem determinística confere cada afirmação com a evidência citada. Uma
+resposta educativa sem premissas pendentes pode incluir frases integrais da fonte ou reformulações
+curadas em `evidence_grounding.py`. Cada reformulação depende da presença da frase de origem no
+trecho recuperado e preserva seu sentido. Os resultados de cálculo são reproduzidos integralmente.
+Uma afirmação fora desse contrato aciona a montagem extrativa. Números sem suporte no rascunho
+educativo geram `DRAFT_NOT_GROUNDED`, que o Validation preserva para revisão ou retenção.
+O passo registra `draft_guard` e, quando aceita o texto do modelo, `draft_form` como
+`literal` ou `paraphrase`.
 
 O prompt, a checagem e o fallback compartilham a mesma formatação tipada de cálculos e frases de evidência, normalizando espaços e quebras de linha. O suporte numérico não utiliza uma lista fixa de constantes: compara representações literais do contexto, incluindo sinal, precisão e unidade. Alterar `123.45 BRL` para `-123.45 BRL` ou `123.45%` gera bloqueio. Premissas são reproduzidas como condições ou limitações. No fluxo educativo, há um pedido de esclarecimento; no fluxo pessoal, limitações não geram uma pergunta genérica quando já há cálculos.
 
-Esse filtro é conservador: uma paráfrase correta também pode ser substituída. Ele não substitui a revisão independente do Validation Agent. A integração dos agentes e do endpoint está no PR #72; a validação independente pertence à issue [#54](https://github.com/moonshinerd/trokim/issues/54).
+O Validation confere novamente a correspondência entre a reformulação e a fonte citada, além
+dos números, do escopo e dos motivos de abstenção.
 
 ## Contexto pessoal agregado
 
@@ -67,14 +75,14 @@ benchmark, o agente usa 300 tokens, o mesmo orçamento das outras abordagens.
 
 ## O que o benchmark mostrou
 
-Como a proteção só aceita frases literais das evidências e linhas exatas dos cálculos, quase toda
-resposta do fluxo multiagente é o rascunho seguro montado com os trechos, e não o texto do modelo
+Com o filtro extrativo usado em novembro, quase toda resposta do fluxo multiagente saiu como
+rascunho seguro montado com os trechos
 (27 de 28 respostas com o GPT-6 Luna e todas com o Qwen em 18/11; 26 de 28 e todas as 23 em
 19/11). Isso evita
 números inventados, mas deixa a resposta pouco natural e o F1 de tokens baixo. O benchmark guarda,
 em cada tentativa, a resposta original do modelo (`llm_responses`) e o rascunho enviado ao
-Validation (`drafts`), o que permite ver o que foi trocado. Aceitar paráfrase com citação
-verificada é o próximo passo ([Histórico de resultados](../pesquisa/resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao)).
+Validation (`drafts`), o que permite ver a versão entregue
+([Histórico de resultados](../pesquisa/resultados.md#8-semana-4-multiagente-nos-30-casos-da-comparacao)).
 
 ## Modelo indisponível (modo degradado)
 
@@ -86,8 +94,12 @@ nem premissa, a API mantém o 503. Decisão na [ADR 0027](../adr/0027-cenarios-h
 
 ## Limitações
 
-Um modelo pequeno pode inventar conteúdo, parafrasear, omitir citações ou alterar números apesar do prompt. A checagem reduz esse risco ao rejeitar formatos que não consegue validar literalmente, mas pode produzir respostas pouco naturais ou incompletas. Os trechos usados na execução são resumos editoriais da base de conhecimento; consulte as fontes originais no [catálogo do RAG](../rag/catalogo.md).
+O conjunto de reformulações é limitado às frases curadas. Reformulações livres ou afirmações
+que dependem de inferência semântica levam à montagem extrativa. A recuperação utiliza resumos
+editoriais da base de conhecimento. As fontes originais constam no [catálogo do RAG](../rag/catalogo.md).
 
 ## Testes automatizados
 
-`api/tests/test_communication_agent.py` usa `MockLLMProvider` para verificar a revisão, a aceitação de frases citadas, o fallback diante de conteúdo sem suporte, o incremento de tentativas e o tratamento seguro de falha do provedor. Não depende de Ollama nem de APIs pagas.
+`api/tests/test_communication_agent.py` usa `MockLLMProvider` para verificar a revisão, a aceitação
+de frases citadas, a montagem extrativa e a falha do provedor. O teste de `POST /v1/agents/ask`
+confere a paráfrase entregue e o descarte de uma citação incorreta ou de uma alteração de sentido.

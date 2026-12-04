@@ -13,6 +13,11 @@ from typing import Protocol
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "api"))
 from app.core.config import settings  # noqa: E402
+from app.domain.scope_policy import (  # noqa: E402
+    ABSTENTION_MESSAGE,
+    abstention_message,
+    financial_abstention,
+)
 from app.services.rag_service import RAGService  # noqa: E402
 
 QUESTIONS = Path(__file__).with_name("questions.json")
@@ -127,11 +132,12 @@ def evaluate(rag: Answerer | None = None, cases_path: Path = QUESTIONS) -> dict:
             and primary.source_url
             and concepts_ok
         )
+        refusal = abstention_message(financial_abstention(case["query"]))
         abstained = (
             not result["answered"]
             and not evidences
             and result.get("status") == "abstained"
-            and "não possui evidências suficientes" in answer
+            and answer in (ABSTENTION_MESSAGE, refusal)
         )
         passed = grounded if relevant else abstained
         details.append(

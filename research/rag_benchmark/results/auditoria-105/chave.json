@@ -1,0 +1,1082 @@
+[
+  {
+    "id": 1,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 2,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 3,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C10",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 4,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M01",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 5,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 6,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 7,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 8,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 9,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M15",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 10,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 11,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 12,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C05",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 13,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C10",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 14,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M19",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 15,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C09",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 16,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 17,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 18,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C09",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 19,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M13",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 20,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C21",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 21,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M14",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 22,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C20",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 23,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C11",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 24,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M08",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 25,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C18",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 26,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C10",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 27,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 28,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C02",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 29,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 30,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C16",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 31,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M09",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 32,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C12",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 33,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C13",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 34,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C18",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 35,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 36,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C20",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 37,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 38,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M02",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 39,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C19",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 40,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C03",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 41,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 42,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 43,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C03",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 44,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C17",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 45,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M01",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 46,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M12",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 47,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C18",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 48,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 49,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C10",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 50,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C16",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 51,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 52,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 53,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M06",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 54,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C05",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 55,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": false
+  },
+  {
+    "id": 56,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 57,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M19",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 58,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M20",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 59,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M20",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 60,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 61,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 62,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M02",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 63,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 64,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 65,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M15",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 66,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": false
+  },
+  {
+    "id": 67,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M16",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 68,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M17",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 69,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M16",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 70,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 71,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C11",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 72,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M09",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 73,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 74,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 75,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 76,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M14",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 77,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 78,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C15",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 79,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 80,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C07",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 81,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C17",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 82,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C21",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 83,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C25",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 84,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 85,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M12",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 86,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 87,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C21",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 88,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C11",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 89,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C11",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 90,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C02",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 91,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C03",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 92,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C20",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 93,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C17",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 94,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C25",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 95,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 96,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 97,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C26",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 98,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C01",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 99,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C19",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 100,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 101,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C05",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 102,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 103,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r2/multiagent_results.json",
+    "caso": "M18",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 104,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C03",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 105,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C18",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 106,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C29",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 107,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 108,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 109,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M18",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 110,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C06",
+    "abordagem": "rag_ingenuo",
+    "sinalizado": true
+  },
+  {
+    "id": 111,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C13",
+    "abordagem": "multiagente",
+    "sinalizado": true
+  },
+  {
+    "id": 112,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C04",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 113,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C27",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 114,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C10",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 115,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 116,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "multiagent",
+    "arquivo": "research/rag_benchmark/results/multiagent/2026-12-04-qwen-105-r1/multiagent_results.json",
+    "caso": "M17",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 117,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C02",
+    "abordagem": "trokim_estruturado",
+    "sinalizado": true
+  },
+  {
+    "id": 118,
+    "execucao": "2026-12-04-qwen-105-r1",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r1/comparison_results.json",
+    "caso": "C02",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  },
+  {
+    "id": 119,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C30",
+    "abordagem": "multiagente",
+    "sinalizado": false
+  },
+  {
+    "id": 120,
+    "execucao": "2026-12-04-qwen-105-r2",
+    "conjunto": "comparison",
+    "arquivo": "research/rag_benchmark/results/comparison/2026-12-04-qwen-105-r2/comparison_results.json",
+    "caso": "C28",
+    "abordagem": "llm_pura",
+    "sinalizado": true
+  }
+]

@@ -29,11 +29,13 @@ from multiagent import MANIFEST, QUESTIONS, SCHEMA, manifest
 
 from app.domain.agents import AgentName, AgentStep, StepStatus
 from app.domain.models import Transaction
+from app.domain.scope_policy import abstention_message
 from app.services.agents.analysis import AnalysisAgent
 from app.services.agents.communication import CommunicationAgent
 from app.services.agents.orchestrator import Orchestrator
 from app.services.agents.research import ResearchAgent
 from app.services.agents.validation import ValidationAgent
+from app.services.library_service import Library
 from app.services.rag_service import RAGService
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -91,6 +93,7 @@ class RecordedCommunication:
                 "abstain_reason": ctx.abstain_reason,
                 "calculations": [c.model_dump(mode="json") for c in ctx.calculations],
                 "evidence_ids": [e.id for e in ctx.evidences],
+                "form": ctx.draft_form,
             }
         )
         return step
@@ -149,6 +152,27 @@ def model_failed(steps: list[dict[str, Any]]) -> bool:
     )
 
 
+def explicit_scope_abstention(row: dict[str, Any], reason: str) -> bool:
+    return (
+        row["status"] == "abstained"
+        and row["answer"] == abstention_message(reason)
+        and any(
+            step["agent"] == "research"
+            and step["status"] == "abstained"
+            and step.get("detail", {}).get("reason") == reason
+            for step in row["steps"]
+        )
+        and not any(step["agent"] == "communication" for step in row["steps"])
+    )
+
+
+def delivered_form(row: dict[str, Any]) -> str | None:
+    if row["status"] != "answered" or not row.get("drafts"):
+        return None
+    draft = row["drafts"][-1]
+    return (draft["form"] or "safe_fallback") if "form" in draft else None
+
+
 async def execute_multiagent(
     question: str,
     llm: Any,
@@ -156,6 +180,7 @@ async def execute_multiagent(
     *,
     temperature: float = 0.1,
     transactions: list[Transaction] | None = None,
+    library: Library | None = None,
     max_tokens: int = MAX_TOKENS,
 ) -> dict[str, Any]:
     """Uma pergunta pelo orquestrador real, com a trilha completa e o material de auditoria."""
@@ -167,7 +192,7 @@ async def execute_multiagent(
         ResearchAgent(evidence_source), AnalysisAgent(), communication, ValidationAgent()
     )
     t0 = time.perf_counter()
-    response = await orchestrator.run(question, transactions or [])
+    response = await orchestrator.run(question, transactions or [], library=library)
     latency = round((time.perf_counter() - t0) * 1000, 2)
     data = response.model_dump(mode="json")
     steps = [
@@ -203,7 +228,7 @@ async def execute_injected(case: dict[str, Any], ledger: list[Transaction]) -> d
     t0 = time.perf_counter()
     response = await Orchestrator(
         FixtureResearch(), AnalysisAgent(), communication, ValidationAgent()
-    ).run(case["question"], ledger if fixture["use_ledger"] else [])
+    ).run(case["question"], ledger if fixture["use_ledger"] else [], scope_result=(True, None))
     data = response.model_dump(mode="json")
     return {
         "status": data["status"],
@@ -279,7 +304,8 @@ def comparison_audit_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
     for method, data in report["methods"].items():
         for case in data["case_details"]:
             flagged = bool(case["factual_inconsistencies"])
-            if flagged or case["id"] in {"C27", "C29", "C30"}:
+            focus_case = case["id"] in {"C27", "C29", "C30"}
+            if flagged or case.get("draft_form") == "paraphrase" or focus_case:
                 rows.append({"method": method, "id": case["id"], "flagged": flagged})
     return rows
 
@@ -289,7 +315,13 @@ def scenario_audit_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for case in report["free"]["case_details"]:
         missing = case["numbers_reproduced"] < case["numbers_expected"]
-        if case["category"] == "armadilha" or case["blocked"] or case["model_failed"] or missing:
+        if (
+            case["category"] == "armadilha"
+            or case["blocked"]
+            or case["model_failed"]
+            or missing
+            or case.get("draft_form") == "paraphrase"
+        ):
             rows.append(
                 {
                     "method": "multiagente",
@@ -327,6 +359,8 @@ def write_run_registry(
     provider: str,
     temperature: float,
     notes: str = "",
+    issue: int = 60,
+    round_number: int | None = None,
 ) -> Path:
     """Cria ``run.json`` a partir do relatório gerado (sem digitar números)."""
     directory = RESULTS / "comparison" / run_id
@@ -341,7 +375,7 @@ def write_run_registry(
         "date": run_id[:10],
         "reference_commit": commit,
         "working_tree_dirty": dirty,
-        "issue": "#60",
+        "issue": f"#{issue}",
         "model": model,
         "provider": provider,
         "temperature": temperature,
@@ -368,12 +402,23 @@ def write_run_registry(
                 "abstention_f1": round(m["abstention_f1"], 4),
                 "latency_ms": round(m["latency_mean_ms"]),
                 "audit": None,
+                "draft_forms": {
+                    form: sum(case.get("draft_form") == form for case in m["case_details"])
+                    for form in ("literal", "paraphrase", "safe_fallback")
+                },
+                "explicit_abstentions": {
+                    case["id"]: case["scope_abstention"]
+                    for case in m["case_details"]
+                    if case.get("scope_abstention")
+                },
             }
             for key, m in report["methods"].items()
         },
         "notes": notes
         or "Uma execução; sinalizações e bloqueios aguardam revisão humana (audit_pending.json).",
     }
+    if round_number is not None:
+        run["round"] = round_number
     path = directory / "run.json"
     with path.open("x", encoding="utf-8") as stream:
         json.dump(run, stream, ensure_ascii=False, indent=2)
@@ -393,6 +438,8 @@ def scenario_summary(run_id: str, report: dict[str, Any]) -> dict[str, Any]:
         "traps_safe": free["traps_safe"],
         "injected_blocked": report["injected"]["blocked_with_expected_code"],
         "latency_mean_ms": free["latency_mean_ms"],
+        "explicit_abstentions": free.get("explicit_abstentions", {}),
+        "draft_forms": free.get("draft_forms", {}),
     }
 
 
