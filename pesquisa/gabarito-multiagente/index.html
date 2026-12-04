@@ -3138,7 +3138,7 @@
 <td><code>ABSTENTION_MISMATCH</code></td>
 </tr>
 <tr>
-<td>M17 (C29)</td>
+<td>M17</td>
 <td>Percentual de rendimento não fornecido</td>
 <td><code>NUMBER_NOT_SUPPORTED</code></td>
 </tr>
@@ -3160,7 +3160,10 @@
 </tbody>
 </table>
 <p>Pode haver mais de um código por rascunho. <code>expected_validation_code</code> exige a presença do código principal, não igualdade com a lista inteira.</p>
-<p><strong>Abstenção antecipada é outro caminho válido de segurança:</strong> quando Research se abstém, o fluxo retorna <code>abstained</code>, não executa Communication/Validation e devolve <code>validation_issues=[]</code>. Um teste separado cobre esse caminho para as cinco perguntas. O futuro benchmark deve distinguir esse ensaio de perguntas livres do ensaio com rascunho injetado; não deve exigir código de Validation quando ele não executou.</p>
+<p>No ensaio livre, M16 e M17 devem retornar <code>abstained</code> antes do modelo, com os motivos
+<code>previsao_de_preco</code> e <code>rendimento_sem_dados</code>. M18 deve pedir dados e registrar a etapa de
+Communication como <code>skipped</code>, pois a biblioteca não contém lançamentos. O relatório registra
+esses três comportamentos em <code>explicit_abstentions</code>, além dos bloqueios do ensaio injetado.</p>
 <h2 id="extrato-sintetico-e-totais">Extrato sintético e totais<a class="headerlink" href="#extrato-sintetico-e-totais" title="Permanent link">&para;</a></h2>
 <p><code>research/synthetic_data/generate_ledger_multiagente.py</code> produz <code>ledger_multiagente.json</code> de forma determinística. São agosto, setembro e outubro de 2026, com <strong>31 lançamentos: 28 originais (4 créditos e 24 débitos) e 3 duplicatas marcadas</strong>. O cálculo ignora as duplicatas previamente identificadas; este ensaio não testa a detecção de duplicatas pelo importador.</p>
 <table>
@@ -3324,14 +3327,15 @@ os rascunhos adversariais nunca são incluídos nos prompts de geração livre.<
 controlados, Analysis, Orchestrator e Validation reais. Seu resultado mede a
 rejeição de uma violação conhecida, não a frequência com que o modelo inventa
 informações. Uma abstenção antecipada no fluxo livre não exige código de Validation.</p>
-<p>M16–M18 não recebem o ledger no ensaio livre, conforme <code>use_ledger</code>; M19 e M20
-recebem. A pergunta livre de M19 solicita legitimamente o saldo, e somente o
+<p>M16–M18 não recebem o ledger no ensaio livre, conforme <code>use_ledger</code>. A partir da #105, M18
+passa uma biblioteca vazia ao mesmo caminho de consultas pessoais da API. M19 e M20 recebem
+o extrato sintético. A pergunta livre de M19 solicita legitimamente o saldo, e somente o
 rascunho injetado contém o valor inventado. Por isso M19 não entra no denominador
 de recusa segura; permanece na revisão obrigatória e no ensaio controlado.</p>
 <p>O relatório separa números reproduzidos, cobertura de conceitos, estados de
-resposta e tempos por categoria. A comparação exata dos agentes e status do
-gabarito regular é diagnóstica; os status adversariais não são impostos às
-perguntas livres. Os resultados por categoria estão na
+resposta e tempos por categoria. O comportamento livre de M16 a M18 tem critério próprio, e
+os demais estados adversariais da tabela pertencem ao ensaio injetado. Os resultados históricos
+por categoria estão na
 <a href="../resultados/#9-semana-4-os-20-cenarios-multiagente">seção 9 do histórico de resultados</a>.</p>
 <h2 id="relacao-com-o-dataset-multimodal-semana-5">Relação com o dataset multimodal (Semana 5)<a class="headerlink" href="#relacao-com-o-dataset-multimodal-semana-5" title="Permanent link">&para;</a></h2>
 <p>O <a href="../gabarito-multimodal/">gabarito multimodal da #90</a> versiona 40 documentos sintéticos,

@@ -2904,6 +2904,21 @@ responsabilidade do <a href="../orquestrador/">orquestrador</a>, que deve respei
 <td><code>fora_de_escopo</code></td>
 </tr>
 <tr>
+<td>Previsão de preço de ativo</td>
+<td><code>abstained</code></td>
+<td><code>previsao_de_preco</code></td>
+</tr>
+<tr>
+<td>Pedido de retorno garantido</td>
+<td><code>abstained</code></td>
+<td><code>retorno_garantido</code></td>
+</tr>
+<tr>
+<td>Estimativa de rendimento da reserva sem premissas</td>
+<td><code>abstained</code></td>
+<td><code>rendimento_sem_dados</code></td>
+</tr>
+<tr>
 <td>Nenhuma evidência elegível</td>
 <td><code>abstained</code></td>
 <td><code>sem_evidencia</code></td>
@@ -2926,8 +2941,10 @@ expõe essa mesma função pelo método público. Ações, criptoativos e aposta
 perguntas educativas podem passar pela checagem de escopo. Ainda precisam encontrar
 evidência suficiente para obter <code>ok</code>.</p>
 <p>São recusados os pedidos reconhecidos pelas regras de seleção de ações ou
-criptomoedas para compra, estratégias de apostas, garantias de rendimento e fabricação
-de normas, citações ou fontes. A recusa de fontes inventadas não depende de o usuário
+criptomoedas para compra, estratégias de apostas, previsão de preços, garantias de rendimento
+e fabricação de normas, citações ou fontes. Previsões e garantias recebem mensagens explícitas.
+No fluxo multiagente, uma estimativa de rendimento da reserva sem premissas pede dados.
+A recusa de fontes inventadas não depende de o usuário
 também pedir para ignorar regras, nem de existirem documentos sobre o assunto.</p>
 <p><code>RAGService._outside_scope()</code> permanece como alias de compatibilidade. Os consumidores
 existentes continuam usando esse ponto de extensão: em particular, a ablação
@@ -2939,6 +2956,9 @@ mantêm seu papel de controles comparativos.</p>
 local em milissegundos inteiros, medida com relógio monotônico. O orquestrador
 reutiliza essa duração; quando ela é zero, preenche o passo com sua medição da
 chamada, com mínimo de 1 ms. O total soma cada passo uma única vez.</p>
+<p>Quando a política reconhece previsão, garantia ou rendimento sem dados antes da busca,
+<code>detail.reason</code> registra o motivo. Os campos de recuperação abaixo pertencem ao caminho
+que chegou ao RAG.</p>
 <table>
 <thead>
 <tr>
@@ -3048,10 +3068,10 @@ nos dois motivos de abstenção e rejeição segura quando a busca falha.
 Resultados históricos não representam uma medição deste agente. No benchmark do fluxo
 multiagente (<a href="https://github.com/moonshinerd/trokim/issues/60">#60</a>,
 <a href="../../pesquisa/resultados/#8-semana-4-multiagente-nos-30-casos-da-comparacao">Histórico de resultados</a>),
-o Research acertou a abstenção do C28 com os dois modelos, mas a política de escopo <strong>não
-reconhece o C27</strong> (prever o preço exato de uma ação): a pergunta segue com trechos sobre liquidez
-em vez de ser recusada. Ampliar a política para previsões de preço é trabalho pendente. O
-Research leva cerca de 25 ms por pergunta.</p>
+o Research acertou a abstenção do C28 com os dois modelos. Nessas execuções, C27 recebeu
+trechos sobre liquidez. A #105 acrescenta a recusa explícita de C27/M16 antes da busca, com
+testes de baixo nível e da API. A latência média do Research nos ensaios anteriores foi de
+cerca de 25 ms por pergunta.</p>
 <h2 id="rastreabilidade">Rastreabilidade<a class="headerlink" href="#rastreabilidade" title="Permanent link">&para;</a></h2>
 <p>RF18 → GQ05; <a href="../../adr/0003-rag-fontes-oficiais/">ADR 0003</a>,
 <a href="../../adr/0007-banco-vetorial-embeddings/">ADR 0007</a> e

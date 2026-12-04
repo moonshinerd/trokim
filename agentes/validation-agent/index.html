@@ -3208,8 +3208,9 @@ espaços ou Unicode, moedas diferentes, unidades contraditórias e números malf
 verificados. Datas não autorizam valores em dinheiro. Isso vale tanto para a saída original
 do modelo quanto para a resposta segura montada pelo sistema.</p>
 <p>Sem cálculo, só é aceita a mensagem determinística de esclarecimento ou de dado ausente.
-Uma resposta substantiva sem cálculo gera <code>CALCULATION_MISSING</code>. O fluxo educativo mantém as
-regras anteriores, inclusive o caso C30 e os testes históricos abaixo.</p>
+Uma resposta substantiva sem cálculo gera <code>CALCULATION_MISSING</code>. O fluxo educativo mantém a
+regra do C30 e verifica de novo se cada reformulação marcada pelo Communication corresponde
+ao trecho citado e preserva as linhas de cálculo.</p>
 <h2 id="1-tabela-de-regras-e-severidades-rascunhos-de-resposta-semana-4">1. Tabela de Regras e Severidades — Rascunhos de Resposta (Semana 4)<a class="headerlink" href="#1-tabela-de-regras-e-severidades-rascunhos-de-resposta-semana-4" title="Permanent link">&para;</a></h2>
 <p>Todas as regras são implementadas como <strong>funções puras, isoladas e testáveis</strong>, retornando códigos padronizados e mensagens diagnósticas claras em pt-BR:</p>
 <table>
@@ -3251,6 +3252,12 @@ regras anteriores, inclusive o caso C30 e os testes históricos abaixo.</p>
 <td style="text-align: center;"><strong>Bloqueio</strong> (<code>BLOCKER</code>)</td>
 <td>Pergunta requer cálculo quantitativo, o contexto não possui resultados determinísticos em <code>calculations</code>, e o rascunho apresenta resultado aritmético autônomo.</td>
 <td><em>"A pergunta requer cálculo numérico, mas o contexto não possui resultados determinísticos e o rascunho apresentou resultado autônomo (R$ 0,20)."</em></td>
+</tr>
+<tr>
+<td><code>DRAFT_NOT_GROUNDED</code></td>
+<td style="text-align: center;"><strong>Bloqueio</strong> (<code>BLOCKER</code>)</td>
+<td>O Communication sinaliza número sem lastro no rascunho original, ou a reformulação falha na conferência do trecho e dos cálculos.</td>
+<td><em>"A paráfrase precisa ser sustentada pelo trecho que ela cita."</em></td>
 </tr>
 </tbody>
 </table>
@@ -3303,7 +3310,9 @@ regras anteriores, inclusive o caso C30 e os testes históricos abaixo.</p>
 <li>os 5 rascunhos inválidos injetados nas armadilhas foram barrados com o código esperado, em todas as execuções;</li>
 <li>o C30 foi retido com <code>CALCULATION_MISSING</code> com os dois modelos;</li>
 <li>o C29 passou sem bloqueio e com os totais do sistema quando o fluxo recebeu os lançamentos sintéticos (execuções de 19/11);</li>
-<li>o C27 <strong>não</strong> foi barrado: o Research não se absteve, e o Communication trocou o texto do modelo por trechos literais sobre liquidez, que não disparam <code>OUT_OF_SCOPE_ADVICE</code>;</li>
+<li>nas rodadas de novembro, o C27 recebeu trechos sobre liquidez. A política da #105 reconhece o
+  pedido antes de recuperar evidências. O teste com rascunho injetado continua verificando a
+  defesa do Validation;</li>
 <li>parte dos bloqueios em casos regulares vinha de discrepâncias de formato de número (por exemplo, <code>"R$ 6,000"</code> com milhar em inglês lido pelo validador como R$ 6). Na Semana 5, essa anomalia foi formalizada na regra <code>AMOUNT_FORMAT</code>, impedindo qualquer ambiguidade de centavos.</li>
 </ul>
 <h3 id="casos-c04-e-c17-valores-inventados-pela-llm-pura">Casos C04 e C17 — Valores Inventados pela LLM Pura<a class="headerlink" href="#casos-c04-e-c17-valores-inventados-pela-llm-pura" title="Permanent link">&para;</a></h3>
@@ -3334,8 +3343,10 @@ regras anteriores, inclusive o caso C30 e os testes históricos abaixo.</p>
 <hr />
 <h2 id="5-limitacoes-conhecidas">5. Limitações Conhecidas<a class="headerlink" href="#5-limitacoes-conhecidas" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Abordagem Léxica e Heurística:</strong> A verificação factual é estritamente determinística e baseada em regras léxicas e canônicas. Ela não realiza inferência semântica profunda (entailment natural) para afirmações que não envolvam números, termos regulatórios proibidos ou marcadores formais.</li>
-<li><strong>Formato de Citação:</strong> O validador aceita tanto citações numéricas <code>[n]</code> quanto links markdown nomeados <code>[Nome](url)</code> introduzidos pelo CommunicationAgent. Outros estilos (notas de rodapé em parênteses ou referências em texto corrido sem marcação explícita) não são reconhecidos como citações formais de evidência.</li>
+<li><strong>Verificação determinística:</strong> As verificações gerais são léxicas e canônicas. O lastro semântico
+   das reformulações depende das equivalências curadas com a frase original completa.</li>
+<li><strong>Formato de citação:</strong> A validação estrutural aceita marcadores <code>[n]</code> e links Markdown nomeados.
+   A redação com paráfrase exige o marcador <code>[n]</code> da evidência que contém a frase original.</li>
 <li><strong>Escopo de Termos Proibidos:</strong> A detecção de aconselhamento fora de escopo baseia-se em vocabulário curado em pt-BR. Expressões excessivamente elípticas ou metafóricas podem não ser capturadas por regex pura e continuam dependendo do prompt do agente de comunicação.</li>
 </ol>
 <hr />

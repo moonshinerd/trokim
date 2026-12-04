@@ -4202,7 +4202,28 @@ comprimido e preparado por <code>make build</code> (<a href="../adr/0020-categor
 <p><strong>Persistência e backup (já em <code>main</code> antes da Fase 1):</strong> a biblioteca do usuário passou a ser gravada no SQLite local e restaurada ao iniciar a API, com backup criptografado <code>.trokim</code> (<a href="https://github.com/moonshinerd/trokim/issues/102">#102</a>, <a href="../adr/0024-persistencia-local-e-backup-criptografado/">ADR 0024</a>). Por isso as issues da semana já nascem sobre dados duráveis. As telas de backup já estão em Ajustes; o armazenamento no aparelho e a API sem estado foram incorporados na #104, conforme a ADR 0025.</p>
 <p><strong>Backend em contêiner (já em <code>main</code>):</strong> <code>deploy/Dockerfile</code> e o <code>docker-compose.yml</code> sobem só a API com o OCR local e os embeddings já baixados, como usuário sem privilégios, com os dados em volume (<a href="../adr/0021-visao-e-ocr-modulares/">ADR 0021</a>, <a href="https://github.com/moonshinerd/trokim/issues/87">#87</a>). O app Flutter segue instalado no aparelho.</p>
 <p><strong>Armazenamento no aparelho e API sem estado (já em <code>main</code>):</strong> o aparelho guarda a biblioteca cifrada e a API a mantém só em memória (<a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">ADR 0025</a>, <a href="https://github.com/moonshinerd/trokim/issues/104">#104</a>).</p>
-<p><strong>Encaminhado para a Semana 6 e herdado pela Semana 7:</strong> as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados (<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a>) — passaram a integrar a milestone da Semana 7.</p>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<strong>Encaminhado para a Semana 6</strong> (milestone "Semana 6 — Integração Completa"): a
+<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a> cobre paráfrase verificada, política de
+escopo e revisão humana. As novas regras e testes estão implementados na branch da issue.
+As rodadas com modelos reais e a revisão cega serão registradas no <a href="../pesquisa/resultados/">Histórico de Resultados</a>.
+=======
+<strong>Encaminhado para a Semana 6 e herdado pela Semana 7:</strong> as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados (<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a>) — passaram a integrar a milestone da Semana 7.</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>origin/main</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
 <h3 id="revisao-da-captura-de-documentos-91">Revisão da captura de documentos (#91)<a class="headerlink" href="#revisao-da-captura-de-documentos-91" title="Permanent link">&para;</a></h3>
 <p>A PR #110 implementou o fluxo inicial com repositório falso e revisão humana. A revisão
 acrescentou validação única para o formulário e a confirmação, tratamento de
