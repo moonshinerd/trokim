@@ -32,7 +32,7 @@ LOG = []
 
 
 def subir_api(visao=False, sem_modelo=False):
-    subprocess.run("fuser -k 8010/tcp", shell=True, capture_output=True)
+    subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
     time.sleep(2)
     env = dict(
         os.environ,
@@ -67,7 +67,7 @@ def subir_api(visao=False, sem_modelo=False):
     raise SystemExit("A API não subiu.")
 
 
-async def abrir(p):
+async def abrir(p, onboarding=False):
     b = await p.chromium.launch(
         channel="chrome",
         headless=True,
@@ -85,6 +85,10 @@ async def abrir(p):
     page.on("pageerror", lambda e: print("ERRO NA PÁGINA", e.message[:200]))
     await page.goto("http://localhost:8091/")
     await page.wait_for_timeout(9000)
+    if not onboarding:  # contexto novo = primeira abertura: pula as boas-vindas
+        if await _achar(page, "Pular", 0) is not None:
+            await tocar(page, "Pular")
+            await page.wait_for_timeout(1500)
     return b, page
 
 
@@ -282,7 +286,7 @@ async def chat_generativo(p):
         "23-abstencao",
         "Fora do escopo: abstenção com perguntas rápidas",
     )
-    subprocess.run("fuser -k 8010/tcp", shell=True, capture_output=True)
+    subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
     await page.wait_for_timeout(3000)
     await perguntar(
         page,
@@ -370,6 +374,35 @@ async def perguntar_rapido(page, pergunta, nome, nota):
     await foto(page, nome, nota)
 
 
+async def primeira_abertura(p):
+    """Onboarding (#131): três telas, última leva a Extratos; segunda abertura não repete."""
+    subir_api(sem_modelo=True)
+    b, page = await abrir(p, onboarding=True)
+    await foto(page, "40-onboarding-1", "Primeira abertura: o que o Trokim faz")
+    await tocar(page, "Próximo")
+    await foto(page, "41-onboarding-2", "Privacidade: o que fica no aparelho")
+    await tocar(page, "Próximo")
+    await foto(page, "42-onboarding-3", "Como importar o primeiro extrato")
+    await tocar(page, "Importar meu primeiro extrato")
+    await page.wait_for_timeout(1500)
+    await foto(page, "43-onboarding-extratos", "Termina em Extratos, pronto para importar")
+    # teste de conexão por componente (API sem modelo de linguagem)
+    await tocar(page, "Ajustes")
+    for _ in range(4):  # a lista de Ajustes é preguiçosa: rola até o cartão de conexão
+        await rolar(page, 600)
+        if await _achar(page, "Testar conexão", 0) is not None:
+            break
+    await tocar(page, "Testar conexão")
+    await page.wait_for_timeout(2500)
+    await foto(page, "44-testar-conexao", "Testar conexão: API no ar, com restrições, e o que cada componente informa")
+    # API desligada: banner de aviso
+    subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
+    await tocar(page, "Testar conexão")
+    await page.wait_for_timeout(5000)
+    await foto(page, "45-api-fora", "API desligada: teste de conexão e banner de aviso com Tentar de novo")
+    await b.close()
+
+
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
@@ -377,10 +410,11 @@ async def main():
         await banco_e_sugestao(p)
         await chat_generativo(p)
         await entrega_final(p)
+        await primeira_abertura(p)
         if VISAO:
             await visao_remota(p)
     (OUT / "roteiro.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1))
-    subprocess.run("fuser -k 8010/tcp", shell=True, capture_output=True)
+    subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
 
 
 if __name__ == "__main__":

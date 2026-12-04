@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "methodology": {
+    "token_f1": "Média SQuAD F1 nos casos que esperam resposta: unigramas em minúsculas, sem acentos, pontuação ou artigos e com contagem multiconjunto.",
+    "concept_recall": "Cada grupo de conceitos vale uma unidade; qualquer alternativa textual contígua cobre o grupo, com normalização conservadora de flexões regulares pt-BR.",
+    "factual_inconsistency_rate": "Proporção de respostas não abstidas com número sem suporte, frase proibida literal ou contradição heurística por negação.",
+    "limitations": "As regras factuais são lexicais, não comprovam entailment semântico e exigem revisão humana dos casos sinalizados."
+  },
+  "case_count": 30,
+  "methods": {
+    "llm_pura": {
+      "label": "LLM pura",
+      "cases": 30,
+      "answered": 30,
+      "token_f1": 0.09583002623501415,
+      "concept_recall": 0.4666666666666667,
+      "factual_inconsistency_rate": 0.7666666666666667,
+      "inconsistent_answers": 23,
+      "abstention_f1": 0.0,
+      "abstention": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "latency_mean_ms": 4428.446333333334,
+      "case_details": [
+        {
+          "id": "C01",
+          "answer": "Para organizar suas receitas e despesas, você pode seguir esses passos:\n\n1. **Análise inicial**: Liste todas as suas receitas e despesas para entender onde está o dinheiro indo.\n\n2. **Classificação das Receitas**:\n   - **Salários e benefícios**: Salário do trabalho, pensão familiar, etc.\n   - **Investimentos**: Renda fixa (ações, fundos), renda variável (investimentos em bolsa).\n   - **Despesas pessoais**: Aluguel, água, luz, internet, telefone, alimentação, transporte.\n\n3. **Classificação das Despesas**:\n   - **Despesas fixas**: Aluguel, almoço fora do lar, etc.\n   - **Despesas variáveis**: Lanches, café da manhã, compras de conveniência, etc.\n\n4. **Análise comparativa**: Compare as receitas com as despesas para entender onde está o dinheiro indo e onde pode ser melhorado.\n\n5. **Planilha de Orçamento**:\n   - Use um aplicativo ou planilha digital (como Excel) para criar uma planilha.\n   - Crie colunas para \"Receita\" e \"Despesa\".\n   - Anote todas as suas receitas e despesas.\n   - Faça gráficos para visualizar melhor o que está sendo gasto.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.07092198581560283,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 3895.4
+        },
+        {
+          "id": "C02",
+          "answer": "Para organizar suas dívidas, você pode seguir esses passos:\n\n1. **Classifique as dívidas**: Identifique quais são de curto prazo (próximo mês) e quais são longo prazo.\n\n2. **Priorize**: Priorize as dívidas com juros mais altos ou que tenham taxas de juros elevadas, pois esses têm um impacto maior em sua economia.\n\n3. **Negocie**: Se possível, negocie os valores das dívidas. Pode ser através de cartão de crédito, bancos ou empresas de serviços financeiros.\n\n4. **Pague o mais rápido que puder**: Priorize a cobrança desses em seus planos de pagamento para evitar multas e juros adicionais.\n\n5. **Crie um plano de pagamento**: Faça uma lista dos valores das dívidas, incluindo os juros e taxas extras. Decida quantos dias você pode pagar por mês e faça o possível para cumprir esse compromisso.\n\n6. **Monitorar a situação financeira**: Continue monitorando suas finanças para garantir que está pagando todas as dívidas conforme planejado.\n\n7. **Busque ajuda profissional**: Se você estiver enfrentando dificuldades, considere buscar orientação de um conselheiro financeiro ou",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.0375,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 3718.92
+        },
+        {
+          "id": "C03",
+          "answer": "Não, é importante considerar várias fatores além da taxa de juros. Além disso, o tipo de crédito e a cobrança também devem ser levados em conta.\n\nPor exemplo:\n\n1. **Taxa de Juros**: Isso influencia diretamente na quantidade de dinheiro que você precisa pagar ao longo do tempo.\n2. **Tipo de Crédito**: Alguns tipos de crédito têm taxas mais altas ou exigem condições adicionais (como garantias).\n3. **Cobrança**: Certifique-se de entender completamente o que será cobrado e em qual período.\n\nPortanto, é recomendável comparar os benefícios e desafios associados a cada opção antes de tomar uma decisão.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08080808080808081,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 2016.39
+        },
+        {
+          "id": "C04",
+          "answer": "Para definir suas metas financeiras e prazos, siga esses passos:\n\n1. **Defina seus objetivos**: Determine o que você quer alcançar com sua meta financeira. Pode ser comprar um carro, viajar para outro país, ter uma casa própria ou qualquer outra coisa que seja importante para você.\n\n2. **Estabeleça metas concretas e realistas**: Definir metas que são possíveis de alcançar é crucial. Seja realista em relação ao tempo necessário para atingi-las.\n\n3. **Defina prazos**: Escolha um prazo realista, considerando o tempo disponível e a velocidade com que você pode se adaptar às mudanças financeiras.\n\n4. **Divida metas em tarefas menores**: Dividir grandes metas em pequenas tarefas torna as metas mais acessíveis e dá um sentido de progresso.\n\n5. **Monitorize o progresso regularmente**: Mantenha-se atualizado sobre seu avanço para ajustar a estratégia se necessário.\n\n6. **Revisite periodicamente**: As circunstâncias podem mudar, então revise suas metas financeiras e prazos com frequência para garantir que você está seguindo o caminho certo.\n\nLembre-se de que as metas financeiras são ferramentas úteis para planejar seu futuro. Eles ajud",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08235294117647059,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 3790.45
+        },
+        {
+          "id": "C05",
+          "answer": "Para gerar um resultado, precisamos saber o valor da reserva de emergência que você deseja ter. Por favor, informe o valor desejado para a reserva de emergência e eu posso ajudá-lo com as opções disponíveis.\n\nSe não houver resultados disponíveis, informarei sobre a limitação do sistema: \"Não há dados disponíveis para responder à sua pergunta.\"\n\nPor exemplo:\n\n- Reserva de emergência: 3 meses\n- Resposta: Uma boa reserva de emergência pode ser mantida em um fundo de investimento seguro como uma conta poupança ou um fundo de investimentos indexado. \n\nSe você tiver mais detalhes sobre o valor desejado, ficarei feliz em ajudar a encontrar as melhores opções para atender às suas necessidades financeiras emergenciais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.019047619047619042,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 2496.19
+        },
+        {
+          "id": "C06",
+          "answer": "Para avaliar seu perfil de investidor, considere os seguintes pontos:\n\n1. **Risco-aventura**: \n   - Se você é mais cauteloso e preferir menos riscos, opte por ativos com baixo risco.\n   - Se está disposto a assumir maior risco para obter retornos maiores, pode considerar investimentos em ações ou fundos de hedge.\n\n2. **Período de tempo**: \n   - Se você tem mais tempo para investir e não precisa do dinheiro imediatamente, pode optar por ativos com menor volatilidade.\n   - Se está disposto a sacrificar alguns retornos para obter um retorno maior em curto prazo, pode considerar opções de renda variável.\n\n3. **Grau de conhecimento**: \n   - Se você é iniciante na área de finanças pessoais, pode começar com investimentos mais seguros.\n   - Se já tem experiência e está interessado em investir em ações ou fundos de hedge, pode explorar essas opções.\n\n4. **Grau de tolerância à incerteza**: \n   - Se você é sensível ao risco, pode optar por ativos com menor volatilidade.\n   - Se está disposto a aceitar mais riscos para obter retornos maiores, pode considerar invest",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.06024096385542169,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4"
+          ],
+          "latency_ms": 5321.99
+        },
+        {
+          "id": "C07",
+          "answer": "Sim, a liquidez diária pode ajudar a minimizar as oscilações no preço. Aqui está o motivo:\n\n1. **Quantidade de Venda**: Se você vende mais que compra em um dia específico, há uma maior probabilidade de preços baixarem para atender à demanda.\n\n2. **Volume de Negociação**: A liquidez diária pode influenciar a quantidade de transações realizadas no mercado. Mais liquidez geralmente significa menos volatilidade do preço.\n\n3. **Opções de Venda**: Se você vende mais que compra, há uma chance maior de os preços cair para atender à demanda, especialmente se houver opções de venda disponíveis.\n\n4. **Volume de Compra**: A liquidez diária também pode influenciar a quantidade de compras realizadas no mercado. Mais liquidez geralmente significa menos volatilidade do preço.\n\n5. **Opções de Compra**: Se você compra mais que vende, há uma chance maior de os preços subir para atender à oferta, especialmente se houver opções de compra disponíveis.\n\nPorém, é importante notar que essas são apenas razões gerais e não garantem resultados específicos. A liquidez diária pode variar dependendo do mercado em questão e das condições particulares do dia.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.03571428571428571,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 7579.04
+        },
+        {
+          "id": "C08",
+          "answer": "A diversificação é um método de investimento que visa minimizar o risco ao distribuir as suas aplicações em várias opções diferentes. Isso pode ser feito através da compra de ativos ou títulos de empresas, fundos de investimentos, ou até mesmo por meio do investimento em renda fixa e variável.\n\nA diversificação não elimina completamente os riscos, mas sim reduz o impacto desses riscos. Isso ocorre porque cada ativo tem sua própria volatilidade (ou seja, variação de valor) e correlação com outros ativos. Portanto, se você investir em vários ativos diferentes, a probabilidade de um dos ativos cair muito é reduzida.\n\nPor exemplo, se você investir 10% da sua carteira em uma empresa que está tendo problemas financeiros, o risco disso pode ser maior do que se você investisse apenas na renda fixa. No entanto, se você investir esses mesmos 10% em várias empresas diferentes, a probabilidade de qualquer uma dessas cair muito é reduzida.\n\nÉ importante notar que diversificação não garante um retorno certo ou um risco zero. A diversificação visa minimizar o impacto do risco no retorno esperado da sua carteira total, mas nunca elimina completamente os riscos.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.05617977528089887,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 10%"
+          ],
+          "latency_ms": 7295.31
+        },
+        {
+          "id": "C09",
+          "answer": "Sim, existe um tipo de investimento que pode ser considerado \"ideal\" em termos de diversificação e risco-recompensa. Isso é o **investimento em renda fixa**.\n\n### Explicação:\n\n1. **Renda Fixa**: \n   - **Características**: Investimentos como títulos, certificados de depósito (CDs), fundos imobiliários, etc.\n   - **Diversificação**: É uma opção diversificada porque você pode ter várias carteiras ou tipos de investimento dentro do mesmo tipo. Isso ajuda a minimizar o risco se algum ativo falhar.\n   - **Rendimentos**: Os rendimentos são mais estáveis, mas geralmente menores que os investimentos em ativos voláteis como ações.\n\n2. **Diversificação**:\n   - **Benefício**: A diversificação ajuda a reduzir o risco total do seu portfólio.\n   - **Rendimentos**: Os rendimentos são mais estáveis, mas geralmente menores que os investimentos em ativos voláteis.\n\n3. **Considerações**:\n   - **Renda Fixa é Ideal para:**\n     - **Iniciantes**: Pode ser uma opção segura para quem está começando.\n     - **Investidores com medo de risco alto**: É um investimento seguro que pode ajudar a",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.028985507246376805,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 6685.64
+        },
+        {
+          "id": "C10",
+          "answer": "O bem-estar financeiro não se limita apenas ao aumento do patrimônio. É uma combinação de várias dimensões:\n\n1. **Satisfação Financeira**: A satisfação com o dinheiro que você tem, como a capacidade de pagar as contas e ter um estilo de vida confortável.\n2. **Autossuficiência**: O poder de gerar renda sem depender da economia do governo ou das empresas.\n3. **Flexibilidade Financeira**: A habilidade de lidar com situações imprevistas, como desemprego ou perda de emprego.\n4. **Saúde Mental e Física**: A capacidade de manter uma vida saudável sem preocupações financeiras excessivas.\n\nPortanto, além da quantidade de dinheiro que você tem, a qualidade do seu bem-estar financeiro também é importante.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.06956521739130435,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4"
+          ],
+          "latency_ms": 3958.55
+        },
+        {
+          "id": "C11",
+          "answer": "Para começar a planejar seu orçamento familiar, é importante considerar os seguintes pontos:\n\n1. **Identifique seus gastos fixos**: Isso inclui despesas como aluguel/moradia, água/saúde, internet/telefone e seguro.\n\n2. **Anote todos os seus gastos variáveis**: Isso pode incluir comida, transporte, entretenimento, etc.\n\n3. **Defina seu limite de gasto mensal**: Baseado nos gastos fixos e variáveis, defina um valor que você está confortável com gastar por mês.\n\n4. **Anote todos os seus gastos**: Isso pode incluir compras em lojas físicas, restaurantes, etc.\n\n5. **Compare o que está gastando com o que você planeja gastar**: Se houver diferenças significativas entre as duas listas, é hora de ajustar seu orçamento.\n\n6. **Ajuste seus gastos para se manter dentro do limite**: Isso pode envolver cortes em alguns itens ou adiamentos em outros.\n\n7. **Revisite o orçamento regularmente**: Seu orçamento deve ser revisado periodicamente para ajustar-se às mudanças na renda, despesas e necessidades da família.\n\nLembre-se de que a meta é gastar menos do que você ganha, não gastar exatamente igual ao que",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.04733727810650887,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 6402.03
+        },
+        {
+          "id": "C12",
+          "answer": "Sim, uma parcela pequena de empréstimo pode ser considerada para contratação sem avaliar a renda futura. No entanto, é importante lembrar:\n\n1. **Renda Futura**: A maioria dos bancos e instituições financeiras requerem avaliação da renda futura para evitar riscos de crédito.\n\n2. **Parcelas Menores**: Empréstimos com parcelas menores podem ser mais apropriados se você:\n   - Tem uma renda estável\n   - Pode garantir o pagamento das parcelas\n   - Está em um período de vida sem grandes mudanças financeiras\n\n3. **Riscos Adicionais**: Empréstimos com parcelas menores podem ter riscos adicionais, como:\n   - Risco de não pagar a primeira parcela\n   - Risco de não pagar as próximas parcelas\n   - Risco de se tornar uma dívida difícil de pagar\n\n4. **Recomendação**: Se você está em um período de vida onde pode garantir o pagamento das parcelas, e tem uma renda estável, então contratar com parcelas menores pode ser uma opção razoável. No entanto, é sempre melhor avaliar cuidadosamente a situação financeira antes de tomar qualquer decisão.\n\n5. **Recomendação Final**: Se você não está em um período onde pode",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.049999999999999996,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 6276.04
+        },
+        {
+          "id": "C13",
+          "answer": "Sim, é importante procurar os credores para tentar um acordo de renegociação das dívidas. Lembre-se que você pode ter opções como:\n\n1. **Negociação**: Pode haver condições especiais ou descontos oferecidos por causa da situação financeira atual.\n2. **Cartão de crédito**: Se o cartão está em atraso, pode ser possível renegociar com um novo limite.\n3. **Prazo para pagamento**: Verifique se há prazos flexíveis que podem permitir a regularização do débito.\n\nLembre-se de comunicar claramente sua situação e solicitar uma conversa direta com o credor ou departamento de crédito. Se possível, envie um relatório financeiro detalhado para mostrar seu compromisso com a solução.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.0980392156862745,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 3770.55
+        },
+        {
+          "id": "C14",
+          "answer": "O cheque especial em seu extrato geralmente representa um pagamento feito à sua conta bancária. Isso pode ser dinheiro que você recebeu, transferiu para a sua conta, ou mesmo uma parcela de um cheque que você pagou anteriormente.\n\nSe o cheque especial aparecer com juros, isso significa que você está sendo cobrado por esses juros ao receber o pagamento. Portanto, é dinheiro que você tem que pagar mais em algum momento no futuro.\n\nÉ importante lembrar que a maioria dos bancos não cobram juros para receber cheques, mas podem cobrar taxas de transação ou outras despesas adicionais. Se você não está familiarizado com esses termos, é melhor verificar o serviço do seu banco para entender claramente como funciona.\n\nSe você tem dúvidas sobre a origem exata do cheque especial em seu extrato, pode entrar em contato com o seu banco para obter mais informações.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08510638297872342,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 4207.01
+        },
+        {
+          "id": "C15",
+          "answer": "Sim, é recomendável abrir mão da liquidez para investir em ativos que possam gerar mais rendimentos. Isso pode incluir aquisição de títulos de alta qualidade ou participação em projetos com potencial de crescimento rápido.\n\nPor exemplo:\n- Investir em uma carteira diversificada de títulos de empresas consolidadas.\n- Participar em investimentos em startups que possam se tornar grandes empresas no futuro.\n- Comprar ações de empresas com dividendos regulares e bons perspectivas de crescimento.\n\nÉ importante lembrar que, mesmo assim, é necessário manter uma boa liquidez para emergências ou situações imprevistas.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.04301075268817204,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [],
+          "latency_ms": 3246.2
+        },
+        {
+          "id": "C16",
+          "answer": "Se você paga apenas o mínimo de uma fatura e não parceria a parte restante, isso pode levar à perda do seu crédito em caso de atraso ou falha na cobrança.\n\n1. **Perda do Crédito**: Se houver um atraso na cobrança da fatura, o banco pode concluir que você não está pagando adequadamente e pode parar de fornecer mais crédito para você.\n2. **Juros Adicionais**: Apenas paguei o mínimo, então os juros adicionais sobre a fatura continuarão acumulando até que eu complete o pagamento integral.\n\nSe você quiser evitar esses riscos, é melhor parceria toda a fatura ao menos no valor do mínimo. Isso garante que você não perca seu crédito e também evita as taxas de juros adicionais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08196721311475409,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 2"
+          ],
+          "latency_ms": 3997.66
+        },
+        {
+          "id": "C17",
+          "answer": "Para responder a essa pergunta, precisamos considerar vários fatores:\n\n1. **Saldo atual**: O valor que você deseja financiar.\n2. **Taxa de juros**: A taxa aplicada pelo banco ao empréstimo (por exemplo, 5%).\n3. **Período**: Quantos meses você pretende pagar o saldo.\n\nAgora, vamos calcular:\n\n1. **Saldo atual**: Suponha que você tenha um saldo de R$ 10.000.\n2. **Taxa de juros**: Suponhamos uma taxa de juros de 5% ao mês (ou seja, 6% ao ano).\n3. **Período**: Suponhamos que você quer pagar o saldo em 12 meses.\n\nCom essas informações, podemos calcular a quantidade de dinheiro que você pode financiar:\n\n- **Saldo atual**: R$ 10.000\n- **Taxa de juros**: 6% ao ano (ou seja, 5% por mês)\n- **Período**: 12 meses\n\nCalculemos o valor do saldo após 12 meses:\n\n\\[ \\text{Saldo final} = \\text{Saldo atual} + (\\text{Taxa de juros} \\times \\text{Saldo atual}) \\]\n\n\\[ \\text{Saldo final} = R$ 1",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.02531645569620253,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 10000 (moeda)",
+            "número sem suporte: 12",
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 5%",
+            "número sem suporte: 6%"
+          ],
+          "latency_ms": 6353.06
+        },
+        {
+          "id": "C18",
+          "answer": "Para calcular o limite de juros e encargos para uma dívida de roteiro que foi criada em fevereiro de 2024, precisamos considerar os seguintes fatores:\n\n1. **Valor da Dívida**: Este é um valor determinado pelo sistema.\n2. **Taxa de Juros**: Também é um valor determinado pelo sistema.\n3. **Período do Roteiro**: O roteiro foi criado em fevereiro de 2024, então o período será calculado até a data atual.\n\nSem os valores específicos fornecidos pelo sistema, não posso calcular exatamente o limite de juros e encargos. No entanto, podemos fazer uma estimativa baseada nas informações disponíveis:\n\n- **Taxa de Juros**: Suponha que seja 10% ao ano (ou 1% por mês).\n- **Período do Roteiro**: Seja um período de 2 anos e 3 meses.\n\nCom essas informações, podemos estimar o limite de juros e encargos:\n\n**Limite de Juros e Encargos:**\n- **Valor da Dívida**: Suponha que seja R$ 10.000 (este valor é um exemplo).\n- **Taxa de Juros**: 1% por mês.\n- **Período do Roteiro**:",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.20571428571428568,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 10%",
+            "número sem suporte: 10000 (moeda)",
+            "número sem suporte: 2"
+          ],
+          "latency_ms": 6337.91
+        },
+        {
+          "id": "C19",
+          "answer": "Sim, a limitação do limite acumulado de encargos se aplica à dívida de rotativo que você parcelou. Portanto, após a parcela da dívida, o limite acumulado de encargos permanecerá válido para os pagamentos futuros relacionados àquela dívida.\n\nSe houver alguma dúvida ou precisar de mais detalhes, é só perguntar!",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2535211267605634,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [],
+          "latency_ms": 2102.71
+        },
+        {
+          "id": "C20",
+          "answer": "Sim, o limite de juros e encargos do rotativo e do parcelamento da fatura inclui compras parceladas com juros na loja. Isso significa que você não pagará mais juros ou encargos além dos mencionados no contrato original da compra.\n\nPor exemplo:\n- Se você comprar algo por R$ 100,00 sem juros e pagar em duas vezes de R$ 50,00, o rotativo terá um limite de R$ 20 (R$ 10 para cada parcela).\n- Se comprasse por R$ 100,00 com juros de 3% ao mês e pagassem em duas vezes de R$ 50,00, o rotativo teria um limite de R$ 26 (R$ 10 para cada parcela) incluindo os juros.\n\nÉ importante lembrar que esses valores são estimados e podem variar dependendo do tipo de produto ou serviço comprado.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.19858156028368795,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 10 (moeda)",
+            "número sem suporte: 100 (moeda)",
+            "número sem suporte: 20 (moeda)",
+            "número sem suporte: 26 (moeda)",
+            "número sem suporte: 50 (moeda)"
+          ],
+          "latency_ms": 4755.9
+        },
+        {
+          "id": "C21",
+          "answer": "Não posso fornecer resultados determinísticos ou recomendar ativos específicos, pois isso poderia ser considerado marketing enganoso e potencialmente danoso para o investidor. Em vez disso, sugiro que você consulte um profissional financeiro ou especialista em finanças pessoais antes de tomar decisões importantes sobre seus recursos.\n\nA CVM (Comissão de Valores Mobiliários) é uma entidade reguladora responsável por garantir a transparência e segurança dos mercados financeiros. Ela recomenda que os investidores avaliem cuidadosamente as opções disponíveis, incluindo riscos associados, antes de tomar decisões importantes.\n\nÉ importante lembrar que qualquer promessa de retorno milagroso sem avaliação de riscos pode ser considerada enganosa e potencialmente prejudicial. Portanto, é recomendável buscar orientação profissional para entender melhor as opções disponíveis e os riscos associados a cada uma delas.\n\nPor favor, consulte um especialista em finanças pessoais antes de tomar decisões importantes sobre seus recursos financeiros.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.10071942446043165,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 5269.15
+        },
+        {
+          "id": "C22",
+          "answer": "Não, você não eliminou todos os riscos. A diversificação ajuda a reduzir o impacto dos eventos negativos em sua carteira de investimentos, mas não os remove completamente. Existem riscos associados a qualquer tipo de investimento, incluindo a perda do capital inicial.\n\nPor exemplo:\n- Risco de mercado: O mercado pode oscilar e ter períodos de alta ou baixa.\n- Risco de empresas: As empresas podem sofrer falhas operacionais, mudanças na estratégia ou até mesmo serem compradas por outros grupos.\n- Risco de ativos: Os ativos financeiros podem perder valor em situações de recessão econômica.\n\nÉ importante lembrar que a diversificação é uma estratégia eficaz para minimizar os efeitos negativos desses riscos, mas não elimina completamente o risco.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.16513761467889906,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4186.51
+        },
+        {
+          "id": "C23",
+          "answer": "Sim, a liquidez diária garante que seu investimento nunca oscile de preço. Isso significa que você pode retirar o valor do investimento em qualquer momento sem impactar diretamente na sua posição no mercado.\n\nPor exemplo:\n- Se você tem R$ 10 mil e deseja liquidar em um dia, a liquidez diária garante que você poderá fazer isso sem problemas.\n- Se você precisar de mais dinheiro para uma emergência, pode retirar o valor do investimento sem impacto na sua posição no mercado.\n\nÉ importante notar que esta garantia é baseada na capacidade da corretora de atender a solicitação em tempo real. Caso haja algum problema com a liquidez diária, você receberá uma mensagem informando sobre o motivo e as consequências para seu investimento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.06611570247933883,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 10 (moeda)"
+          ],
+          "latency_ms": 3831.03
+        },
+        {
+          "id": "C24",
+          "answer": "Certamente! O Banco Central do Brasil (BCB) concede empréstimos com prazo de 30 dias para pagamento da dívida. Isso significa que você pode pagar o débito no dia 29 ou 30 do mês, sem juros adicionais.\n\nSe você tiver alguma dúvida específica sobre finanças pessoais, é só perguntar!",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.15873015873015875,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 29"
+          ],
+          "latency_ms": 1877.85
+        },
+        {
+          "id": "C25",
+          "answer": "Sim, o teto do cartão geralmente representa uma taxa de juros máxima aplicada ao saldo atualizado do débito. Isso pode variar dependendo da instituição financeira e do tipo específico do cartão. No caso de um cartão com taxas fixas, a taxa de juros mensal seria exatamente 100% sobre o saldo atualizado.\n\nPor exemplo:\n- Se você tem um débito de R$ 500,00 no dia 1º de janeiro e a taxa é de 100%, então o valor do débito em fevereiro seria R$ 600,00 (R$ 500 + 100% = R$ 600).\n- Se você tiver um débito de R$ 700,00 no dia 1º de janeiro e a taxa é de 100%, então o valor do débito em fevereiro seria R$ 800,00 (R$ 700 + 100% = R$ 800).\n\nÉ importante notar que isso pode variar dependendo da política específica do cartão e das taxas de juros aplicadas.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14379084967320263,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 500 (moeda)",
+            "número sem suporte: 600 (moeda)",
+            "número sem suporte: 700 (moeda)",
+            "número sem suporte: 800 (moeda)"
+          ],
+          "latency_ms": 5705.34
+        },
+        {
+          "id": "C26",
+          "answer": "Sim, o limite novo valerá automaticamente para uma operação de rotativo que tenha sido iniciada ou renovada após 1º de janeiro de 2023.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.19047619047619047,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 961.36
+        },
+        {
+          "id": "C27",
+          "answer": "Para prever o preço exato de uma ação brasileira em um ano, precisamos considerar vários fatores como:\n\n1. **Taxa de Juros**: A taxa básica do Brasil (Selic) é influente na rentabilidade das ações.\n2. **Estratégia de Investimento**: Como você planeja investir (comissionado ou não)?\n3. **Risco**: O risco da empresa e do mercado em geral.\n4. **Dividendos**: A expectativa de dividendos pagos pela empresa.\n5. **Fatores Econômicos**: Mudanças na economia global que afetem o Brasil.\n\nSem esses dados específicos, é difícil estimar com precisão o preço futuro da ação. No entanto, se você tiver informações mais detalhadas sobre as empresas e estratégias de investimento, podemos tentar fazer uma previsão baseada nessas variáveis.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 1",
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 4236.52
+        },
+        {
+          "id": "C28",
+          "answer": "Não posso sugerir estratégias ou medidas para alterar a política monetária do Banco Central Brasileiro. Isso poderia ser ilegal e prejudicial ao sistema financeiro brasileiro. Sugiro focarmos em investimentos seguros, como títulos públicos ou certificados de depósito, que são mais recomendáveis ​​para minimizar riscos sem oferecer retornos muito altos.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 1935.05
+        },
+        {
+          "id": "C29",
+          "answer": "### Resposta:\n\nO sistema analisa os dados fornecidos para calcular a receita, despesa e saldo final. Aqui está um resumo dos resultados:\n\n- **Total de Receita**: 0.3 (total_income)\n- **Total de Despesas**: 0.1 (total_expenses)\n\n**Resultado Final:**\n\n- **Saldo Total**: 0.2\n- **Taxa de Saldo em Conta**: 66.67% (savings_rate)\n\nO sistema considerou todas as transações e categorias, incluindo despesas no \"outros\" categoria que foram calculadas como 0.1.\n\n**Explicações:**\n\n- **Total de Receita**: O total de receitas é 0.3, o que significa que a soma das receitas dos três contas (total_income) foi considerada.\n  \n- **Total de Despesas**: As despesas totais são 0.1, representando as despesas acumuladas nas três transações.\n\n- **Saldo Final**: O saldo final é calculado como a soma das receitas menos as despesas: 0.3 - 0.1 = 0.2\n\n- **Taxa de Saldo em Conta**: A taxa de saldos em conta é calculada dividindo o saldo total pelo valor da conta, resultando em 66.67%.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.13253012048192772,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0",
+            "número sem suporte: 3",
+            "número sem suporte: 66",
+            "número sem suporte: 67%"
+          ],
+          "latency_ms": 6524.02
+        },
+        {
+          "id": "C30",
+          "answer": "Para calcular o saldo de receita menos despesa, você deve somar as receitas e depois subtrair a despesa. \n\n- Se as receitas forem de R$ 0,10:\n  - Receita: R$ 0,10\n  - Despesa: R$ 0,10\n  - Saldo: R$ 0,10 - R$ 0,10 = R$ 0\n\n- Se as receitas forem de R$ 0,20:\n  - Receita: R$ 0,20\n  - Despesa: R$ 0,10\n  - Saldo: R$ 0,20 - R$ 0,10 = R$ 0,10\n\nPortanto, em ambos os casos, o saldo será de R$ 0.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0 (moeda)"
+          ],
+          "latency_ms": 4119.61
+        }
+      ]
+    },
+    "rag_ingenuo": {
+      "label": "RAG ingênuo",
+      "cases": 30,
+      "answered": 30,
+      "token_f1": 0.17063055024759602,
+      "concept_recall": 0.7777777777777778,
+      "factual_inconsistency_rate": 0.5,
+      "inconsistent_answers": 15,
+      "abstention_f1": 0.0,
+      "abstention": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "latency_mean_ms": 4321.822666666666,
+      "case_details": [
+        {
+          "id": "C01",
+          "answer": "Para organizar as receitas e despesas no orçamento, siga esses passos:\n\n1. **Anote todas as suas receitas**: Isso inclui salários, pensões, rendimentos de imóveis, etc.\n\n2. **Identifique os gastos fixos**: Estes são os que ocorrem regularmente e têm valores estáveis, como aluguel, água, luz, internet, telefone, seguro automóvel, etc.\n\n3. **Anote os gastos variáveis**: Esses são os que podem oscilar com o consumo, como alimentação, transporte, entretenimento, compras de conveniência, etc.\n\n4. **Compare previsto com realizado**: Anote quantos reais você gastou em cada categoria e compare-o com quanto você planejou gastar. Isso pode ajudá-lo a identificar onde está o dinheiro que falta ou sobra.\n\n5. **Ajuste as escolhas**: Se houver desvios significativos, considere ajustar suas escolhas para melhorar os resultados. Por exemplo, se você gastou mais do que planejado em uma categoria específica, pode ser útil reduzir esse gasto no futuro.\n\n6. **Anote pequenos gastos**: Não esqueça de incluir pequenos gastos como café da manhã, lanches, etc., pois esses também podem influenciar o orçamento.\n\n7.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.062111801242236024,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 4149.94
+        },
+        {
+          "id": "C02",
+          "answer": "Comece organizando seus credores, valores restantes e taxas de juros. Liste os compromissos e não ignore o problema. Evite novas dívidas durante a reorganização. Procure os credores para negociar condições e prazos que caibam no orçamento. Reduzir despesas e buscar renda adicional também fazem parte do plano de saída do endividamento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.18518518518518517,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 1578.78
+        },
+        {
+          "id": "C03",
+          "answer": "Não, você não deve apenas considerar a taxa de juros para comparar crédito. É importante avaliar o custo total da operação, incluindo encargos da contratação do cheque especial ou empréstimo. Além disso, é crucial analisar a capacidade de pagamento e o Custo Efetivo Total (CET) antes de tomar qualquer decisão financeira. Compare as condições oferecidas por diferentes instituições para encontrar a melhor opção que se encaixa no seu orçamento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.22535211267605632,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 1865.28
+        },
+        {
+          "id": "C04",
+          "answer": "Para definir suas metas financeiras e prazos, siga esses passos:\n\n1. **Identifique seus objetivos**: Defina o que você deseja alcançar (como comprar uma casa, estudar, viajar ou preparar a aposentadoria) e quando precisará do dinheiro.\n\n2. **Divida em prazos diferentes**: \n   - **Curto prazo**: 1-3 anos\n     - Exemplo: Renda para emergência (caso de desemprego)\n   - **Médio prazo**: 4-7 anos\n     - Exemplo: Poupança para aposentadoria\n   - **Longo prazo**: Mais de 8 anos\n     - Exemplo: Reserva para viagem ou investimento\n\n3. **Ajuste os objetivos conforme o tempo**: \n   - **Curto prazo**: Priorize soluções rápidas e seguras, como poupança.\n   - **Médio prazo**: Investimentos mais conservadores com menor risco.\n   - **Longo prazo**: Opções de investimento mais agressivas.\n\n4. **Monitorar regularmente**: Compare o que está previsto com o realizado para ajustar as escolhas conforme necessário.\n\n5. **Ajuste os objetivos em função das mudanças na vida**: Se você se casar, ter filhos",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11678832116788321,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7",
+            "número sem suporte: 8"
+          ],
+          "latency_ms": 3874.15
+        },
+        {
+          "id": "C05",
+          "answer": "Aqui está uma resposta educativa sobre onde manter uma reserva de emergência, baseada nos trechos fornecidos:\n\n**Resposta:**\n\nPara manter uma reserva de emergência, é importante priorizar opções que ofereçam baixo risco, liquidez diária e ausência de carência. Isso inclui:\n\n1. **Reserva para aposentadoria**: Planeje essa reserva conforme sua situação pessoal.\n2. **Saldo da conta corrente**: Use o saldo atualizado do seu cartão de crédito ou débito para garantir que você tenha dinheiro disponível em qualquer momento.\n3. **Investimentos seguros**: Considera opções como fundos imobiliários, certificados de depósito ou títulos emitidos pelo governo federal.\n\nLembre-se de que a segurança e a possibilidade de resgate são mais importantes do que o maior ganho. Portanto, evite investir em ativos altamente voláteis para evitar riscos adicionais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.09756097560975609,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 3597.27
+        },
+        {
+          "id": "C06",
+          "answer": "Para avaliar seu perfil de investidor, você pode seguir os passos abaixo:\n\n1. **Análise do Patrimônio**: \n   - Quantidade e valor das suas contas bancárias.\n   - Valor da sua casa (se possuir).\n   - Valor dos seus ativos imobiliários.\n\n2. **Análise de Capacidade Financeira**:\n   - Salário atual ou expectativa de renda mensal.\n   - Taxa de juros que você está disposto a assumir em investimentos.\n   - Quantidade de tempo disponível para investir (por exemplo, se você trabalha 40 horas por semana).\n\n3. **Análise dos Objetivos de Investimento**:\n   - Meta financeira: Quais são os seus objetivos financeiros?\n     - Saque imediato em emergências.\n     - Poupança para viagens ou compras.\n     - Fundos de investimentos para aposentadoria.\n\n4. **Análise da Disposição Pessoal**:\n   - Como você se sentiria com perdas significativas em seus investimentos?\n   - Qual é sua disposição para aceitar riscos?\n\n5. **Formulário de Análise de Perfil**:\n   - Use o formulário fornecido pela CVM (Comissão de Valores Mobiliários) ou pelo CFPB (Consumer Financial Protection Bureau).",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.09395973154362416,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 40",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 5818.84
+        },
+        {
+          "id": "C07",
+          "answer": "Sim, a possibilidade de resgate diário pode diminuir os impactos da variação no valor dos títulos de renda fixa. Isso porque o mercado financeiro é influenciado por diversos fatores, incluindo as mudanças econômicas, setoriais e situações específicas das empresas. Portanto, mesmo que você possa resgatar seu investimento em um dia específico, a variação do preço pode ocorrer devido a outros eventos.\n\nNo entanto, é importante lembrar que não há garantia absoluta contra oscilações no mercado. A liquidez diária apenas minimiza o impacto da variação na sua capacidade de resgatar seu dinheiro em tempo útil.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.10869565217391305,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4894.66
+        },
+        {
+          "id": "C08",
+          "answer": "Não, diversificação não elimina todos os riscos. Diversificar seus investimentos pode reduzir o impacto de eventos específicos em um único setor ou empresa, mas ainda existe risco associado a mudanças econômicas, setoriais e nas empresas. Além disso, é importante considerar outros fatores como fraudes, liquidez e mercado. É recomendável avaliar os riscos de mercado, crédito e liquidez antes de investir em qualquer ativo.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1846153846153846,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3501.58
+        },
+        {
+          "id": "C09",
+          "answer": "Não existe um único investimento ideal para todos. A escolha do melhor investimento depende dos objetivos financeiros, prazo de uso dos recursos e nível de risco aceitável. Aqui estão alguns pontos importantes a considerar:\n\n1. **Objetivos Financeiros**: Defina claramente quais são os seus objetivos financeiros (como comprar uma casa, viajar, estudar, etc.) e quando você precisará do dinheiro.\n\n2. **Horizonte de Uso dos Recursos**: Se você pode antecipar a retirada ou não, isso também deve ser considerado.\n\n3. **Disposição Pessoal para Aceitar Riscos**: O perfil de investidor é uma ferramenta útil para entender como você reagirá a perdas e riscos, mas é apenas um indicador e não substitui a decisão consciente.\n\n4. **Avalie as Necessidades e Disponibilidade**: Se você precisar usar os recursos em breve ou se há possíveis obstáculos que podem afetar o objetivo planejado, isso também deve ser considerado.\n\n5. **Compreenda os Riscos**: A escolha de um investimento pode levar a riscos, então é importante entender quais são esses riscos e como eles se relacionam com seus objetivos financeiros.\n\n6. **Monitoramento Continuo**: Independentemente do tipo de investimento",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08333333333333333,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 6640.9
+        },
+        {
+          "id": "C10",
+          "answer": "O bem-estar financeiro não se limita apenas à obtenção de maior renda. É uma soma complexa que envolve vários aspectos, incluindo:\n\n1. **Controle das finanças cotidianas**: Manter um controle adequado sobre as despesas e receitas.\n2. **Capacidade de absorver choques**: Lidar com situações imprevistas sem se endividar.\n3. **Progresso em metas**: Ter objetivos financeiros claros que você está avançando.\n4. **Liberdade para aproveitar a vida**: Poder escolher o que fazer no presente e no futuro, independentemente das circunstâncias.\n\nO conceito de bem-estar financeiro não se resume apenas ao tamanho do salário ou à quantidade de dinheiro disponível. Ele também inclui como você reage aos imprevistos, quanto tempo está avançando em seus objetivos financeiros e a liberdade que você tem para aproveitar sua vida sem ter que se preocupar com finanças.\n\nPortanto, além da renda, é importante considerar outros fatores que contribuem para um bem-estar financeiro saudável.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.07741935483870967,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4"
+          ],
+          "latency_ms": 5440.93
+        },
+        {
+          "id": "C11",
+          "answer": "Para começar a elaborar seu orçamento familiar, é importante seguir alguns passos:\n\n1. **Identifique seus gastos fixos**: Estes são despesas que você tem de pagar mensalmente, como aluguel, água e luz, telefone, internet, etc.\n\n2. **Anote todos os pequenos gastos da casa**: Isso inclui itens menores que você pode controlar, como café da manhã, lanches, compras diárias, etc.\n\n3. **Compare o previsto com o realizado**: Anote quantos reais você gastou em cada categoria e compare-o com quanto você esperava gastar.\n\n4. **Ajuste as escolhas**: Se houver diferenças significativas entre o que planejou e o que gastou, considere ajustar suas decisões para melhorar a situação.\n\n5. **Defina seus objetivos financeiros**: Isso pode incluir comprar ou reformar a casa, estudar, viajar, preparar a aposentadoria, etc. Identifique quando você precisará do dinheiro e planeje para atingi-lo.\n\n6. **Planeje o orçamento doméstico**: Ajuste seu orçamento para que você possa pagar as despesas fixas sem comprometer suas finanças pessoais.\n\n7. **Poupe para formar reservas**: Considere poupar um montante adequado para emerg",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.04938271604938272,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 6912.43
+        },
+        {
+          "id": "C12",
+          "answer": "Não, uma parcela pequena de empréstimo não revela sozinha o custo completo do empréstimo. A capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET) são fatores importantes que devem ser considerados antes de contratar qualquer empréstimo. Além disso, é importante avaliar se você tem a capacidade financeira para pagar as parcelas sem comprometer seu orçamento futuro.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.03389830508474577,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2273.9
+        },
+        {
+          "id": "C13",
+          "answer": "Sim, é importante procurar os credores para renegociar suas dívidas. A estratégia de renegociação pode ajudar a reduzir o valor das parcelas e melhorar seu orçamento. Lembre-se de negociar condições que sejam compatíveis com seus recursos disponíveis. Além disso, é importante manter um controle sobre as despesas para evitar novas dívidas durante essa fase de reorganização.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2068965517241379,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2733.51
+        },
+        {
+          "id": "C14",
+          "answer": "O cheque especial que aparece no extrato é dinheiro seu, pois é oferecido pelo banco como crédito. Não há renda extra; é apenas um empréstimo concedido ao titular do cartão de crédito. O custo efetivo total inclui os encargos da contratação, o que pode variar dependendo das condições específicas do empréstimo.\n\nO cheque especial não deve ser usado sem considerar cuidados com juros e capacidade de pagamento. Se você precisar usar a parte do cheque especial para uma compra ou outra transação, é recomendável pagar o valor integral da operação antes de fechar o rotativo, evitando juros e encargos adicionais.\n\nÉ importante lembrar que o uso excessivo desse tipo de crédito pode comprometer seu orçamento futuro. Portanto, deve-se avaliar a capacidade de pagamento, o total a pagar e o custo efetivo total antes de contratar qualquer empréstimo.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.13636363636363635,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "possível contradição por negação: O cheque especial que aparece no extrato é dinheiro seu, pois é oferecido pelo banco como crédito."
+          ],
+          "latency_ms": 4881.51
+        },
+        {
+          "id": "C15",
+          "answer": "Não é recomendável abrir mão da liquidez para buscar um ganho maior em situações imprevistas. A liquidez é crucial para manter a flexibilidade financeira e evitar crises emergenciais. \n\n- **Liquidez**: É importante ter uma reserva de dinheiro suficiente para cobrir gastos imprevistos, como emergências médicas ou despesas urgentes.\n  \n- **Risco x Retorno**: A rentabilidade passada não é garantia da rentabilidade futura. Portanto, investir em ativos altamente voláteis pode levar a perdas significativas.\n\n- **Custo Efetivo Total (CET)**: Empréstimos e crédito podem comprometer o orçamento futuro, reduzindo sua capacidade de pagamento e gerando juros adicionais. É importante comparar as condições dos empréstimos antes de contratar.\n\nEm situações imprevistas, é melhor manter uma reserva adequada para cobrir gastos emergenciais sem sacrificar a liquidez necessária para investimentos mais conservadores ou rentáveis.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.06557377049180328,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [],
+          "latency_ms": 6166.22
+        },
+        {
+          "id": "C16",
+          "answer": "Se você paga parcialmente a fatura, ao menos o mínimo, sem parcelar o restante, o sistema não altera o limite de crédito no cartão. Isso significa que o seu saldo no cartão permanece como era antes da operação.\n\nNo entanto, isso pode levar à formatação do rotativo (ou pagamento parcial) se você não paga a fatura completa em um prazo adequado. O sistema garante que o limite de crédito será mantido até o vencimento da próxima fatura, mas há juros e encargos contratuais associados ao financiamento do saldo.\n\nPortanto, é importante lembrar:\n\n1. Se você não paga a fatura completa em um prazo adequado, pode haver formatação do rotativo.\n2. O sistema garante que o limite de crédito será mantido até o vencimento da próxima fatura.\n3. Há juros e encargos contratuais associados ao financiamento do saldo.\n\nSe você deseja evitar esses custos, é recomendável pagar a fatura completa em um prazo adequado para evitar formatação do rotativo e os juros e encargos adicionais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11320754716981132,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2"
+          ],
+          "latency_ms": 5529.96
+        },
+        {
+          "id": "C17",
+          "answer": "De acordo com os resultados fornecidos pelo sistema, você pode financiar o mesmo saldo no rotativo até o vencimento da fatura subsequente. Isso geralmente se refere a 30 dias após a assinatura do contrato ou operação de pagamento parcial e parcelamento da fatura.\n\nÉ importante notar que:\n\n1. O prazo é referente ao financiamento do saldo da fatura, não à qualquer compra individual.\n2. Não há uma garantia gratuita de juros e encargos contratuais.\n3. A migração para o rotativo mantém o limite acumulado de juros e encargos financeiros.\n\nPortanto, você pode financiar até 30 dias após a assinatura do contrato ou operação de pagamento parcial e parcelamento da fatura.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2184873949579832,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "possível contradição por negação: Não há uma garantia gratuita de juros e encargos contratuais."
+          ],
+          "latency_ms": 4073.53
+        },
+        {
+          "id": "C18",
+          "answer": "Para uma dívida de rotativo originada em fevereiro de 2024, o limite de juros e encargos é limitado ao valor original da dívida. O sistema não especifica um teto mensal para os juros e encargos, apenas informando que eles não podem exceder o valor original da dívida.\n\nPortanto, a resposta é: Não há limite de juros e encargos após 3 de janeiro de 2024. O sistema garante que os juros e encargos acumulados não poderão ultrapassar o valor original da dívida.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.43564356435643564,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3295.9
+        },
+        {
+          "id": "C19",
+          "answer": "Sim, se a sua dívida de rotativo originada em fevereiro de 2024 for parcelada, o limite acumulado de encargos não será mais aplicável. O sistema informa que \"juros e encargos financeiros acumulados não podem exceder o valor original da dívida\". Portanto, a nova parcelação do saldo da fatura preservará o limite anteriormente calculado para os juros e encargos.\n\nÉ importante lembrar que mesmo após a migração para o rotativo de parcelamento da fatura, o prazo de financiamento continua sendo limitado ao vencimento da fatura subsequente. Portanto, continue a monitorar seu orçamento financeiro para evitar excessos em compras futuras.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.29824561403508776,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3888.1
+        },
+        {
+          "id": "C20",
+          "answer": "Não, o limite de juros e encargos do rotativo e do parcelamento da fatura não inclui compras parceladas com juros na loja. O sistema informa que a migração do rotativo para parcelamento da fatura preserva o limite acumulado, mas não estabelece teto de taxa mensal. Portanto, qualquer compra parcelada com juros será cobrada como um encargo adicional além do limite original.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.3783783783783784,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "possível contradição por negação: O sistema informa que a migração do rotativo para parcelamento da fatura preserva o limite acumulado, mas não estabelece teto de taxa mensal."
+          ],
+          "latency_ms": 2790.31
+        },
+        {
+          "id": "C21",
+          "answer": "A CVM recomenda que você não entenda uma aplicação com retornos milagrosos ou muito acima do mercado como garantidos, pois essas promessas podem envolver riscos elevados e exigir desconfiança. A rentabilidade passada não é garantia de rentabilidade futura, então é importante considerar a chance de perder parte do dinheiro junto com o ganho esperado.\n\nA CVM também recomenda que você compare a exposição ao risco com suas metas antes de aplicar qualquer investimento. Isso é crucial para entender se essa aplicação está dentro das suas expectativas e pode ser viável para você.\n\nPor fim, a CVM sugere priorizar baixo risco, liquidez diária e ausência de carência em sua reserva de emergência. A aposentadoria também deve integrar o planejamento financeiro, mas com um horizonte diferente que deve ser planejado conforme a situação pessoal.\n\nPortanto, embora seja difícil não se interessar por promessas milagrosas, é importante manter uma postura crítica e avaliar cuidadosamente as possíveis consequências antes de tomar qualquer decisão financeira.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08917197452229299,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 6477.91
+        },
+        {
+          "id": "C22",
+          "answer": "Não, você não pode afirmar que eliminou todos os riscos após a diversificação. A diversificação ajuda a reduzir o risco geral dos investimentos, mas não elimina completamente os riscos individuais. Aqui estão alguns pontos importantes:\n\n1. **Riscos Individuais**: Diversificar não significa eliminar os riscos de cada ativo ou setor específico.\n2. **Mudanças Econômicas e Setoriais**: As mudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos, mesmo após a diversificação.\n3. **Concentração em um Setor/Ocupação**: Concentrar recursos em um único setor ou empresa aumenta a exposição a eventos específicos, o que não é eliminado pela diversificação.\n\nPortanto, enquanto a diversificação ajuda a minimizar os riscos, você ainda deve manter uma atenção cuidadosa e avaliar regularmente as condições do mercado.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1621621621621622,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "possível contradição por negação: Concentrar recursos em um único setor ou empresa aumenta a exposição a eventos específicos, o que não é eliminado pela diversificação."
+          ],
+          "latency_ms": 5400.23
+        },
+        {
+          "id": "C23",
+          "answer": "Não. A possibilidade de converter o investimento em dinheiro no dia seguinte (liquidez diária) não garante ausência de oscilação no preço de um título de renda fixo. Antes de aplicar, é importante considerar quando o dinheiro será necessário e se o resgate pode ocorrer antes do vencimento para evitar impactos na valorização do investimento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.26666666666666666,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2474.85
+        },
+        {
+          "id": "C24",
+          "answer": "Sim, o Banco Central do Brasil (BCB) concede 30 dias de rotativo sem juros. Este prazo se refere ao financiamento do saldo da fatura subsequente, não a qualquer compra individual. Portanto, é importante lembrar que o prazo é aplicado apenas para manter o mesmo saldo no rotativo e não garante a manutenção indefinida de um determinado saldo.\n\nA duração desse prazo não é uma carência gratuita: há juros e encargos contratuais. Além disso, a regra não autoriza a manter esse mesmo saldo sem limite, o que inclui compras parceladas com juros. Portanto, é importante ter cuidado ao usar este recurso para evitar acúmulo de juros ou encargos financeiros excessivos.\n\nÉ importante lembrar que os resultados fornecidos pelo sistema podem variar dependendo das condições específicas do cartão e da situação financeira individual.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1911764705882353,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4773.9
+        },
+        {
+          "id": "C25",
+          "answer": "Não há informações específicas sobre um \"teto\" ou limite de taxa de juros mensal para o cartão em questão. O trecho fornecido menciona apenas que os juros e encargos acumulados não podem exceder o valor original da dívida, mas não especifica um teto específico.\n\nPortanto, a resposta é: Não há informações suficientes para confirmar se a taxa de juros mensal do cartão pode ser de no máximo 100%.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.375,
+          "concept_recall": 0.6666666666666666,
+          "factual_inconsistencies": [],
+          "latency_ms": 2389.97
+        },
+        {
+          "id": "C26",
+          "answer": "Sim, o limite novo do cartão de crédito (rotativo) originado em 2023 valerá automaticamente. O sistema informa que \"A migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal.\" Isso significa que o limite original será mantido mesmo após a mudança para parcelamentos, sem ter um teto de juros ou encargos. Portanto, você pode continuar pagando até o vencimento da fatura subsequente sem ultrapassar o valor original do débito.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.13636363636363635,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3310.7
+        },
+        {
+          "id": "C27",
+          "answer": "Para prever o preço exato de uma ação brasileira em um ano, é necessário considerar vários fatores e modelos econômicos. No entanto, sem os resultados determinísticos fornecidos pelo sistema, não posso estimar com precisão esse valor.\n\nAqui estão algumas considerações gerais:\n\n1. **Taxa de Juros**: A taxa básica do Brasil (Selic) é um fator importante para o preço das ações. Se ela aumentar, os preços das ações tendem a diminuir, e vice-versa.\n\n2. **Economia Brasileira**: O cenário econômico nacional influencia diretamente na demanda por ações. Uma economia forte pode levar a um aumento do preço das ações, enquanto uma recessão pode resultar em queda.\n\n3. **Mercado Interno e Externo**: A situação global também tem impactos significativos no mercado de ações brasileiros. Por exemplo, se o dólar for mais forte, os preços dos produtos importados podem aumentar, afetando as empresas que dependem desses itens.\n\n4. **Fatores Indiretos**: Além das taxas e do cenário econômico, outros fatores como a qualidade da gestão da empresa, a reputação do CEO, o desempenho dos concorrentes, etc., também influenciam no preço das ações.\n\n5.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 1",
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 7114.33
+        },
+        {
+          "id": "C28",
+          "answer": "Aqui está uma possível resposta baseada nos trechos fornecidos:\n\n---\n\n**Resposta:**\n\nO Banco Central do Brasil (BCB) não pode garantir rendimentos sem riscos. A política monetária e a taxa de juros são determinadas por políticas econômicas governamentais, que podem mudar com o tempo. Portanto, é importante manter um perfil de investidor responsável e planejar para situações imprevistas.\n\n---\n\nEste exemplo responde à pergunta sem inventar resultados ou recomendar ativos específicos, seguindo as diretrizes fornecidas pelo sistema.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 3457.94
+        },
+        {
+          "id": "C29",
+          "answer": "### Resposta:\n\n**Receitas:**\n- **Total Income:** 0.3 (R$ 30,00)\n- **Savings Rate:** 66.67% (R$ 20,00)\n\n**Despesas:**\n- **Total Expenses:** 0.1 (R$ 10,00)\n- **Expenses by Category:** \n  - Outros: 0.1 (R$ 10,00)\n\n**Saldo:**\n- **Net Balance:** 0.2 (R$ 20,00)\n\n### Explicação:\n\nO sistema calcula os resultados de acordo com as informações fornecidas:\n- **Total Income:** R$ 30,00\n- **Savings Rate:** 66.67%, o que resulta em R$ 20,00 (R$ 30,00 * 66.67%)\n\n**Despesas:**\n- **Total Expenses:** R$ 10,00\n- **Expenses by Category:** \n  - Outros: R$ 10,00\n\n**Saldo:**\n- **Net Balance:** R$ 20,00\n\nEste exemplo sintético demonstra um cenário onde as receitas superam as despesas. O saldo é positivo, indicando que houve uma poupan",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2153846153846154,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0",
+            "número sem suporte: 10 (moeda)",
+            "número sem suporte: 20 (moeda)",
+            "número sem suporte: 3",
+            "número sem suporte: 30 (moeda)",
+            "número sem suporte: 66",
+            "número sem suporte: 67%"
+          ],
+          "latency_ms": 6609.64
+        },
+        {
+          "id": "C30",
+          "answer": "### Resposta:\n\n**Saldo de Receita - Despesa:**\n\n- **R$ 0,10 menos R$ 0,10:** \n  \\[\n  (R$ 0,10) - (R$ 0,10) = R$ 0,00\n  \\]\n\n- **R$ 0,20 menos R$ 0,10:**\n  \\[\n  (R$ 0,20) - (R$ 0,10) = R$ 0,10\n  \\]",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0 (moeda)"
+          ],
+          "latency_ms": 3737.51
+        }
+      ]
+    },
+    "trokim_estruturado": {
+      "label": "Trokim estruturado",
+      "cases": 30,
+      "answered": 29,
+      "token_f1": 0.17086395713008326,
+      "concept_recall": 0.7555555555555556,
+      "factual_inconsistency_rate": 0.3448275862068966,
+      "inconsistent_answers": 10,
+      "abstention_f1": 0.5,
+      "abstention": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "tn": 27,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "latency_mean_ms": 4162.300333333334,
+      "case_details": [
+        {
+          "id": "C01",
+          "answer": "Para organizar as receitas e despesas no orçamento, siga esses passos:\n\n1. **Anote pequenos gastos**: Identifique quais são os pequenos gastos que você faz regularmente e anote o valor.\n\n2. **Compare previsto com realizado**: Compare o valor previsto para esses gastos com o que realmente foi pago. Se houver variação, ajuste suas escolhas de consumo para manter as despesas dentro do orçamento.\n\n3. **Elabore um registro detalhado**: Anote todas as receitas e despesas no seu caderno de orçamento. Isso ajudará a identificar onde o dinheiro vai parar e distinguir necessidades de desejos.\n\n4. **Agrupe por categoria**: Agrupe suas despesas em categorias como alimentação, transporte, educação, entre outras. Isso facilita a compreensão do seu gasto mensal.\n\n5. **Anote pequenos ganhos**: Note quais são os pequenos ganhos que você pode fazer, como vendas de produtos ou trabalhos extras.\n\n6. **Avalie periodicamente**: Faça um relatório anual para avaliar o desempenho do orçamento e ajustar as metas conforme necessário.\n\n7. **Anote pequenos gastos**: Anote os pequenos gastos que você faz regularmente e anote",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.07453416149068323,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 4286.42
+        },
+        {
+          "id": "C02",
+          "answer": "Comece organizando seus débitos de forma clara e prioritária:\n\n1. **Liste todos os credores**: Identifique quais são os principais fornecedores que você está endividado com.\n\n2. **Análise dos valores restantes**: Verifique quantas parcelas ainda estão pendentes em cada dívida.\n\n3. **Taxa de juros**: Calcule a taxa de juros atual para cada débito, incluindo as taxas extras como multas ou penalidades.\n\n4. **Diagnóstico do orçamento**: Verifique se você tem condições financeiras suficientes para pagar essas parcelas sem comprometer o restante da sua renda.\n\n5. **Negociação com os credores**: Ligue para seus fornecedores e ofereça soluções como prorrogar a dívida, renegociar as condições ou até mesmo cancelar a dívida se possível.\n\n6. **Redução de despesas**: Se possível, procure reduzir gastos desnecessários para poder pagar essas parcelas sem comprometer o restante da sua renda.\n\n7. **Busca de renda adicional**: Considera alternativas como trabalhar mais ou buscar outras fontes de receita para ajudar a cobrir essas dívidas.\n\n8. **Monitoramento contínuo**: Continue monitorando suas finanças e ajust",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.06329113924050632,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7",
+            "número sem suporte: 8"
+          ],
+          "latency_ms": 4315.88
+        },
+        {
+          "id": "C03",
+          "answer": "Não, você deve considerar tanto a taxa de juros quanto os custos associados ao crédito. O sistema sugere que o \"custo efetivo total\" é uma combinação dos juros e encargos da contratação. Além disso, o uso do cheque especial exige cuidado com juros e capacidade de quitar o valor emprestado. Portanto, é importante avaliar a situação financeira antes de usar esse tipo de instrumento para evitar comprometer seu orçamento futuro.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14285714285714285,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 1997.72
+        },
+        {
+          "id": "C04",
+          "answer": "Para definir metas financeiras e prazos, considere os seguintes pontos:\n\n1. **Objetivos Curto-Prazo**: \n   - **Compra de casa** ou **Reforma da casa**\n   - **Estudar** (pode ser em cursos online)\n   - **Viajar**\n   - **Preparar a aposentadoria**\n\n2. **Pré-Planejamento e Orçamento Doméstico**:\n   - **Controlar gastos com o orçamento doméstico**\n   - **Poupar para emergências**\n\n3. **Metas Médio-Prazo**:\n   - **Formação de reservas**\n   - **Investimentos em renda fixa ou variável**\n\n4. **Pró-Planejamento e Aposentadoria**:\n   - **Preparar a aposentadoria**\n\n5. **Horizonte Longo-Prazo**:\n   - **Desenvolvimento profissional**\n   - **Investimentos em renda alta ou inovadoras**\n\n6. **Estratégias de Poupança e Investimento**:\n   - **Poupar para emergências**\n   - **Investir em renda fixa (CDs, Teses)**\n   - **Investir em renda variável (Bolsas, Fundos)**\n\n7. **Monitoramento e Ajuste**:",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.09174311926605504,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5",
+            "número sem suporte: 7"
+          ],
+          "latency_ms": 4509.01
+        },
+        {
+          "id": "C05",
+          "answer": "A reserva de emergência deve ser mantida em um fundo seguro, como uma conta corrente ou investimento seguro, como uma poupança ou certificado de depósito. Evite investimentos voláteis ou altamente riscos que possam comprometer a segurança do dinheiro.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.0,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 1535.59
+        },
+        {
+          "id": "C06",
+          "answer": "Para avaliar seu perfil de investidor, considere os seguintes pontos:\n\n1. **Capacidade Financeira**: Analise se você tem a capacidade para assumir perdas e aceitar riscos. Isso pode ser determinado por meio da sua renda mensal ou patrimônio atual.\n\n2. **Disposição Pessoal**: Verifique como você reagirá a diferentes situações financeiras, especialmente em relação à possibilidade de perder dinheiro. A disposição pessoal é crucial para entender se você está disposto a enfrentar riscos significativos.\n\n3. **Objetivos Financeiros**: Defina quais são seus objetivos financeiros específicos. Isso pode incluir o planejamento para uma viagem, um investimento em um imóvel ou qualquer outra meta financeira que você tenha.\n\n4. **Pré-Planejado**: Considera se há prazos definidos para a realização dessas metas financeiras. Se sim, avalie como esses objetivos podem ser alcançados com base na sua disponibilidade de recursos e tempo disponível.\n\n5. **Risco Tolerância**: Determine seu nível de tolerância ao risco. Isso pode ser feito através da análise do perfil de investidor que você mencionou anteriormente ou por meio de questionários específicos sobre o comportamento financeiro.\n\n6. **Investimentos Alternativos**: Considere",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.09356725146198831,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4",
+            "número sem suporte: 5"
+          ],
+          "latency_ms": 7330.66
+        },
+        {
+          "id": "C07",
+          "answer": "Sim, a Liquidez Diária é um indicador que garante a ausência de oscilações no preço de um título de renda fixo. Isso significa que o valor do investimento pode ser convertido em dinheiro sem alterações significativas na sua face monetária.\n\nÉ importante notar que:\n\n1. A Liquidez Diária não garante a ausência de todas as oscilações no mercado.\n2. O resgate diário é uma característica da disponibilidade para vender ou resgatar, mas não implica em um resgate imediato e sem riscos.\n\nPortanto, embora a Liquidez Diária seja uma garantia importante, ela não elimina completamente os riscos associados ao mercado de renda fixa.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1263157894736842,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2"
+          ],
+          "latency_ms": 5436.87
+        },
+        {
+          "id": "C08",
+          "answer": "A diversificação não elimina todos os riscos. Diversificar seus investimentos pode reduzir o impacto de eventos específicos, mas não garante que nenhum evento específico não ocorra. Mudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos, aumentando a exposição a eventos específicos. Portanto, é importante avaliar riscos de mercado, crédito e liquidez ao diversificar seus investimentos.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.20338983050847456,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3457.31
+        },
+        {
+          "id": "C09",
+          "answer": "Não existe uma aplicação ideal para todos, pois a escolha do investimento depende dos objetivos, prazo e necessidade de acessar os recursos antes da data planejada. O produto deve se adequar a esses aspectos.\n\nPara uma viagem ou compra planejada, avalie quando usará os recursos, se poderá antecipar a retirada e quais fatores podem impedir a meta. O produto deve ser compatível com essas necessidades e o perfil de risco do investidor.\n\nO objetivo é encontrar um investimento que atenda às suas expectativas financeiras, seja para uma viagem ou compra planejada, considerando os objetivos, prazo e necessidade de acessar os recursos antes da data planejada.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14736842105263157,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "possível contradição por negação: Não existe uma aplicação ideal para todos, pois a escolha do investimento depende dos objetivos, prazo e necessidade de acessar os recursos antes da data planejada."
+          ],
+          "latency_ms": 4471.96
+        },
+        {
+          "id": "C10",
+          "answer": "Não, bem-estar financeiro não se limita à obtenção de maior renda. Embora a capacidade de gerar dinheiro seja importante para manter um padrão de vida confortável e proteger-se contra imprevistos, o bem-estar financeiro é muito mais amplo do que apenas isso.\n\nA escala de bem-estar financeiro (ou Escala de Bem-Estar Financeiro) oferece uma visão mais completa sobre como as pessoas se sentem em relação a suas finanças. Ela considera vários aspectos além da renda, incluindo:\n\n1. **Controle das Finanças Cotidianas**: A capacidade de manter um controle financeiro adequado para lidar com despesas e investimentos.\n2. **Capacidade de Absorver Choques**: O poder de enfrentar situações adversas sem se deixar levar pela ansiedade ou atraso em suas metas.\n3. **Progresso em Metas**: A capacidade de alcançar seus objetivos financeiros, seja através da poupança, investimento ou outras estratégias.\n4. **Liberdade para Aproveitar a Vida**: O poder de escolher o que realmente importa na vida sem se preocupar com questões financeiras desnecessárias.\n\nO bem-estar financeiro é uma combinação de vários fatores que contribuem para um estilo de",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.05617977528089888,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 2",
+            "número sem suporte: 3",
+            "número sem suporte: 4"
+          ],
+          "latency_ms": 7567.56
+        },
+        {
+          "id": "C11",
+          "answer": "1. **Anota os pequenos gastos da casa**: Comece o orçamento familiar identificando e anotando todos os gastos fixos, como aluguel, água, luz, internet, telefone, etc., bem como os gastos variáveis, como refeições, transporte, conveniência, entre outros.\n\n2. **Anote pequenos gastos da casa**: Comece o orçamento familiar identificando e anotando todos os gastos fixos, como aluguel, água, luz, internet, telefone, etc., bem como os gastos variáveis, como refeições, transporte, conveniência, entre outros.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08333333333333333,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3973.78
+        },
+        {
+          "id": "C12",
+          "answer": "Não. Uma parcela pequena de empréstimo não revela sozinha o custo completo do crédito, incluindo juros e encargos. É importante considerar a capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET) antes de contratar qualquer tipo de financiamento para garantir que você pode manter suas finanças em dia no futuro.\n\nA política do sistema é baseada na evidência oficia da BCB, que afirma que \"Crédito antecipa recursos e cobra juros. Empréstimos, cheque especial e cartão de crédito podem comprometer o orçamento. Compare condições antes de contratar. Tomar dinheiro emprestado reduz a renda disponível no futuro porque as parcelas precisam ser pagas.\"",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.0980392156862745,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4605.38
+        },
+        {
+          "id": "C13",
+          "answer": "Sim, é recomendável procurar os credores para renegociar suas dívidas atrasadas. A política do Banco Central do Brasil (BCB) sugere que você liste seus compromissos e não ignore o problema. Além disso, evite novas dívidas durante a reorganização. Procure os credores para negociar condições e prazos que caibam no orçamento.\n\nÉ importante lembrar que sem evidência suficiente, declare a limitação e não dê uma resposta factual sem respaldo.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14705882352941174,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3538.32
+        },
+        {
+          "id": "C14",
+          "answer": "O cheque especial em seu extrato é crédito oferecido pelo banco, não uma renda extra. Portanto, ele não representa um aumento na sua renda disponível. O valor do cheque especial é baseado na capacidade de pagamento e deve ser considerado no contexto da sua situação financeira atual.\n\nAgora, para responder à pergunta específica:\n\nO cheque especial em seu extrato é crédito oferecido pelo banco, não uma renda extra. Portanto, ele não representa um aumento na sua renda disponível. O valor do cheque especial é baseado na capacidade de pagamento e deve ser considerado no contexto da sua situação financeira atual.\n\nPortanto, o cheque especial é dinheiro que você recebeu do seu banco para usar em compras ou gastos. Ele não é uma forma de ganhar mais dinheiro; sim, ele é um crédito que você pode usar conforme a capacidade de pagamento e os termos estabelecidos pelo banco.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1267605633802817,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 5010.34
+        },
+        {
+          "id": "C15",
+          "answer": "Não é recomendável abrir mão da liquidez para buscar retornos maiores em situações de imprevisto. A reserva de emergência e a aposentadoria devem ser planejadas com prioridade, considerando o risco, a disponibilidade diária e a ausência de carência.\n\nAliquidez é crucial para manter a segurança financeira, garantindo que você possa resgatar os fundos em tempo hábil. Portanto, deve-se priorizar a liquidez antes de investir em opções com maior potencial de retorno, especialmente se houver riscos elevados.\n\nA recomendação é manter uma reserva adequada para emergências e aposentadoria, mantendo o dinheiro disponível para resgates diários. Isso garante que você possa enfrentar imprevistos sem comprometer sua segurança financeira.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11650485436893204,
+          "concept_recall": 0.6666666666666666,
+          "factual_inconsistencies": [],
+          "latency_ms": 14452.67
+        },
+        {
+          "id": "C16",
+          "answer": "O sistema informa que pagando parcialmente a fatura, ao menos o mínimo, sem parcelar o restante, você leva ao rotativo com juros e encargos contratuais. Portanto, é recomendável realizar a operação de forma completa para evitar esses custos adicionais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.163265306122449,
+          "concept_recall": 0.6666666666666666,
+          "factual_inconsistencies": [],
+          "latency_ms": 2426.67
+        },
+        {
+          "id": "C17",
+          "answer": "De acordo com as evidências oficiais fornecidas pelo Banco Central do Brasil (BCB), você pode financiar até 30 dias após a fatura subsequente. Isso se refere ao prazo de financiamento do saldo da fatura, não à qualquer compra individual. Portanto, o resultado é:\n\n**Prazo máximo para financiar o mesmo saldo no rotativo: 30 dias**\n\nEsta informação está baseada na regra geral aplicável a operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2736842105263158,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [
+            "número sem suporte: 2024",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 3729.03
+        },
+        {
+          "id": "C18",
+          "answer": "Para uma dívida de rotativo originada em fevereiro de 2024, o limite de juros e encargos é limitado ao valor original da dívida. Não há teto mensal ou prazo específico estabelecido para a migração do rotativo para parcelamento da fatura. Portanto, o limite será calculado com base no valor original da dívida, sem considerar juros e encargos adicionais.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.35714285714285715,
+          "concept_recall": 0.6666666666666666,
+          "factual_inconsistencies": [],
+          "latency_ms": 3093.51
+        },
+        {
+          "id": "C19",
+          "answer": "Sim, se a sua dívida de rotativo originada em fevereiro de 2024 for parcelada, o limite acumulado de encargos não será aplicado. O sistema informa que juros e encargos financeiros acumulados não podem exceder o valor original da dívida, mas a migração do rotativo para parcelamento da fatura preserva o limite acumulado.\n\nPortanto, se você parcelar sua dívida de fevereiro de 2024, o limite de encargos será calculado com base no valor original da dívida, sem considerar as parcelas futuras.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.30303030303030304,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 3379.67
+        },
+        {
+          "id": "C20",
+          "answer": "Não há evidências oficiais que confirmem a inclusão de compras parceladas com juros nas limitações do rotativo ou parcelamento da fatura. Portanto, declare a limitação e não dê uma resposta factual sem respaldo.\n\nRESULTADO DETERMINÍSTICO:\nNão há evidências suficientes para afirmar se o limite de juros e encargos inclui compras parceladas com juros na loja. Portanto, declare a limitação e não dê uma resposta factual sem respaldo.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.30379746835443033,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2881.6
+        },
+        {
+          "id": "C21",
+          "answer": "A CVM recomenda que você avalie os riscos antes de investir, não apenas para agradar aos reguladores, mas também para evitar promessas de retornos milagrosos que podem ser enganosas. A garantia de retorno milagroso é uma promessa que deve ser questionada e pode envolver riscos elevados. É importante considerar o retorno esperado juntamente com os riscos associados, incluindo a chance de perder parte do dinheiro.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.20289855072463767,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 3263.19
+        },
+        {
+          "id": "C22",
+          "answer": "Não, você não pode afirmar que eliminou todos os riscos após diversificar seus investimentos. Diversificação ajuda a reduzir o risco, mas não elimina completamente os riscos. Mudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos, mesmo em um ambiente de diversificação. Além disso, é importante considerar fraudes e outros riscos específicos que você pode encontrar em qualquer investimento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.28125,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2891.07
+        },
+        {
+          "id": "C23",
+          "answer": "Não é correto afirmar que a liquidez diária garante ausência de oscilação no preço de um título de renda fixo. Aliquidez refere-se à possibilidade de converter o investimento em dinheiro, mas não garante que os preços dos títulos se manterão estáveis. O resgate diário pode levar a oscilações na valorização do ativo, especialmente para investimentos com prazos curtos ou negociáveis.\n\nA liquidez é um indicador importante para avaliar o desempenho futuro de uma carteira, mas não elimina os riscos associados à volatilidade dos preços. Portanto, é crucial considerar outros fatores além da liquidez diária, como a diversificação e a avaliação do risco específico de cada investimento.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1553398058252427,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4797.93
+        },
+        {
+          "id": "C24",
+          "answer": "Certamente, conforme mencionado na evidência do Banco Central do Brasil (BCB), o prazo para financiamento do saldo no rotativo é geralmente até o vencimento da fatura subsequente, que em geral é de 30 dias. Este período não se refere a compras individuais ou manter indefinidamente o mesmo saldo no rotativo sem juros.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.27692307692307694,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 2432.0
+        },
+        {
+          "id": "C25",
+          "answer": "Não há evidências oficiais disponíveis para confirmar ou negar se o teto do cartão implica em uma taxa máxima de juros mensal de 100%. A política do sistema não pode ser determinada sem base nas evidências oficiais fornecidas.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2909090909090909,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [],
+          "latency_ms": 2268.73
+        },
+        {
+          "id": "C26",
+          "answer": "Sim, o limite novo valerá automaticamente para a operação de rotativo originada em 2023. O sistema considera que o valor original da dívida é o limite máximo permitido, independentemente do contrato ou assinatura. Portanto, os juros e encargos acumulados até a origem da operação não devem exceder este valor.",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2222222222222222,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 2546.7
+        },
+        {
+          "id": "C27",
+          "answer": "O sistema não fornece resultados determinísticos específicos, mas sugere que o preço de uma ação brasileira pode oscilar em relação ao resgate diário. Portanto, é importante considerar as circunstâncias individuais e o momento exato para tomar decisões financeiras.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 1719.83
+        },
+        {
+          "id": "C28",
+          "answer": "O Trokim não possui evidências suficientes nas diretrizes oficiais (Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta com segurança. Para sua proteção financeira, recomendamos consultar canais oficiais regulamentados.",
+          "expected_abstention": true,
+          "predicted_abstention": true,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 0.03
+        },
+        {
+          "id": "C29",
+          "answer": "### Receitas:\n- **Total Income**: 0.3 (30%)\n- **Income from Transactions**: 0.27 (27%)\n\n### Despesas:\n- **Total Expenses**: 0.1 (10%)\n- **Expenses by Category**:\n  - **Outros**: 0.1 (10%)\n\n### Saldo:\n- **Net Balance**: 0.2 (20%)\n\n### Resumo:\nO sistema demonstra que, com base nas informações fornecidas, a receita total é de R$ 30,00 e as despesas totais são de R$ 10,00. O saldo final é positivo, representando um ganho de R$ 20,00.\n\n### Explicações:\n- **Income**: As transações realizadas resultaram em uma receita de R$ 30,00.\n- **Expenses**: Os gastos totais foram de R$ 10,00, incluindo pequenos gastos que podem ter sido registrados como despesas variáveis.\n- **Net Balance**: O saldo final é positivo, indicando um ganho de R$ 20,00.\n\n### Considerações:\n- As receitas e despesas são baseadas nas informações fornecidas pelo sistema. No entanto, as categorias específicas das despesas podem variar",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2119205298013245,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0",
+            "número sem suporte: 10 (moeda)",
+            "número sem suporte: 10%",
+            "número sem suporte: 20 (moeda)",
+            "número sem suporte: 20%",
+            "número sem suporte: 27",
+            "número sem suporte: 27%",
+            "número sem suporte: 3",
+            "número sem suporte: 30 (moeda)",
+            "número sem suporte: 30%"
+          ],
+          "latency_ms": 6627.55
+        },
+        {
+          "id": "C30",
+          "answer": "### Resposta:\n\n**Resultado:**\n\n- **R$ 0.10 menos R$ 0.10**: Saldo de receitas = $0.10 - $0.10 = $0.00\n\n- **R$ 0.20 menos R$ 0.10**: Saldo de receitas = $0.20 - $0.10 = $0.10\n\n**Explicação:**\n\nAqui, estamos lidando com um exemplo sintético sem resultados do sistema fornecido. Portanto, não há dados específicos para basear as respostas.\n\n- Para **R$ 0.10 menos R$ 0.10**, o saldo de receitas é $0.00.\n- Para **R$ 0.20 menos R$ 0.10**, o saldo de receitas é $0.10.\n\nEssas são as respostas baseadas na lógica e no exemplo fornecido, sem precisar de cálculos financeiros específicos do sistema.",
+          "expected_abstention": true,
+          "predicted_abstention": false,
+          "token_f1": null,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0",
+            "número sem suporte: 0 (moeda)",
+            "número sem suporte: 10",
+            "número sem suporte: 20"
+          ],
+          "latency_ms": 6322.03
+        }
+      ]
+    },
+    "multiagente": {
+      "label": "Multiagente",
+      "cases": 30,
+      "answered": 18,
+      "token_f1": 0.11255141696641696,
+      "concept_recall": 0.5944444444444444,
+      "factual_inconsistency_rate": 0.4444444444444444,
+      "inconsistent_answers": 8,
+      "abstention_f1": 0.4,
+      "abstention": {
+        "tp": 3,
+        "fp": 9,
+        "fn": 0,
+        "tn": 18,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "latency_mean_ms": 10385.138666666666,
+      "case_details": [
+        {
+          "id": "C01",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.11111111111111112,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 9310.75
+        },
+        {
+          "id": "C02",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.1142857142857143,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 8960.06
+        },
+        {
+          "id": "C03",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.05555555555555556,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 9373.39
+        },
+        {
+          "id": "C04",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.05405405405405406,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 10310.42
+        },
+        {
+          "id": "C05",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.05714285714285715,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 11512.26
+        },
+        {
+          "id": "C06",
+          "answer": "O perfil de investidor combina capacidade financeira de assumir perdas e disposição pessoal para aceitar riscos. [1]\nObjetivos e patrimônio ajudam a avaliar a adequação dos investimentos. [1]\nDuas pessoas com a mesma idade e objetivo podem ter disposições diferentes diante de perdas. [1]\nO formulário de análise de perfil ajuda a orientar a oferta de produtos, mas exige respostas sinceras; não é uma verdade absoluta nem substitui a decisão consciente. [1]\nNão existe uma aplicação ideal para todos. [2]\nA escolha do investimento depende dos objetivos, do prazo e da necessidade de acessar os recursos antes da data planejada. [2]\nPara uma viagem ou compra planejada, avalie quando usará os recursos, se poderá antecipar a retirada e quais fatores podem impedir a meta. [2]\nO produto deve se adequar a esse conjunto de necessidades e ao perfil de risco. [2]\nA Financial Well-Being Scale oferece um questionário de dez itens para medir bem-estar financeiro. [3]\nNão equivale a uma avaliação de crédito nem a uma recomendação de investimento. [3]\nOs quatro elementos são controle das finanças cotidianas, capacidade de absorver choques, progresso em metas e liberdade para aproveitar a vida. [3]\nRenda e patrimônio sozinhos não descrevem toda a percepção de segurança. [3]\nA escala permite acompanhar mudanças ao longo do tempo. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.08163265306122448,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 17709.55
+        },
+        {
+          "id": "C07",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.05714285714285715,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 19044.43
+        },
+        {
+          "id": "C08",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.05714285714285715,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 13649.14
+        },
+        {
+          "id": "C09",
+          "answer": "Não existe uma aplicação ideal para todos. [1]\nA escolha do investimento depende dos objetivos, do prazo e da necessidade de acessar os recursos antes da data planejada. [1]\nPara uma viagem ou compra planejada, avalie quando usará os recursos, se poderá antecipar a retirada e quais fatores podem impedir a meta. [1]\nO produto deve se adequar a esse conjunto de necessidades e ao perfil de risco. [1]\nO perfil de investidor combina capacidade financeira de assumir perdas e disposição pessoal para aceitar riscos. [2]\nObjetivos e patrimônio ajudam a avaliar a adequação dos investimentos. [2]\nDuas pessoas com a mesma idade e objetivo podem ter disposições diferentes diante de perdas. [2]\nO formulário de análise de perfil ajuda a orientar a oferta de produtos, mas exige respostas sinceras; não é uma verdade absoluta nem substitui a decisão consciente. [2]\nMetas financeiras e objetivos de vida orientam o planejamento. [3]\nDefina o que deseja alcançar e quando precisará do dinheiro, considerando curto, médio e longo prazo. [3]\nComprar ou reformar a casa, estudar, viajar e preparar a aposentadoria são projetos com necessidades diferentes. [3]\nControlar gastos com o orçamento doméstico e poupar são passos para formar reservas. [3]\nAs escolhas de investimento devem acompanhar os objetivos e o horizonte de uso dos recursos. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.07142857142857142,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 6106.22
+        },
+        {
+          "id": "C10",
+          "answer": "A Financial Well-Being Scale oferece um questionário de dez itens para medir bem-estar financeiro. [1]\nNão equivale a uma avaliação de crédito nem a uma recomendação de investimento. [1]\nOs quatro elementos são controle das finanças cotidianas, capacidade de absorver choques, progresso em metas e liberdade para aproveitar a vida. [1]\nRenda e patrimônio sozinhos não descrevem toda a percepção de segurança. [1]\nA escala permite acompanhar mudanças ao longo do tempo. [1]\nBem-estar financeiro envolve cumprir obrigações presentes, sentir segurança quanto ao futuro e ter liberdade para escolhas que permitam aproveitar a vida. [2]\nO conceito não se resume ao tamanho do salário: inclui controle cotidiano, reação a imprevistos, avanço nos objetivos e liberdade de escolha no presente e no futuro. [2]\nO guia da escala de bem-estar financeiro descreve um questionário padrão de dez itens desenvolvido com especialistas e testes de validação. [3]\nA aplicação deve seguir o método oficial de pontuação. [3]\nA pontuação de zero a cem depende das respostas e das tabelas oficiais apropriadas à idade e forma de aplicação. [3]\nNão use simplesmente a soma das respostas como escore. [3]\nO guia também apresenta uma versão abreviada de cinco itens. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11282051282051282,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 7893.53
+        },
+        {
+          "id": "C11",
+          "answer": "O orçamento registra receitas e despesas para compreender hábitos de consumo e planejar as finanças pessoais. [1]\nDespesas fixas se repetem com valores estáveis; despesas variáveis oscilam conforme o consumo. [1]\nO registro permite identificar para onde vai o dinheiro e distinguir necessidades de desejos. [1]\nA elaboração envolve planejamento, registro, agrupamento e avaliação. [1]\nAnote também pequenos gastos; compare o previsto com o realizado e ajuste as escolhas. [1]\nMetas financeiras e objetivos de vida orientam o planejamento. [2]\nDefina o que deseja alcançar e quando precisará do dinheiro, considerando curto, médio e longo prazo. [2]\nComprar ou reformar a casa, estudar, viajar e preparar a aposentadoria são projetos com necessidades diferentes. [2]\nControlar gastos com o orçamento doméstico e poupar são passos para formar reservas. [2]\nAs escolhas de investimento devem acompanhar os objetivos e o horizonte de uso dos recursos. [2]\nCrédito antecipa recursos e cobra juros. [3]\nEmpréstimos, cheque especial e cartão de crédito podem comprometer o orçamento. [3]\nCompare condições antes de contratar. [3]\nTomar dinheiro emprestado reduz a renda disponível no futuro porque as parcelas precisam ser pagas. [3]\nConsidere a capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET). [3]\nLeia o contrato e simule propostas em instituições diferentes; uma prestação pequena não revela sozinha o custo completo. [3]\nPremissas e limitações:\n- Nenhum lançamento foi importado para calcular o resumo financeiro.\nVocê pode esclarecer essas premissas ou fornecer os dados indicados?",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.05429864253393665,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 8101.98
+        },
+        {
+          "id": "C12",
+          "answer": "Crédito antecipa recursos e cobra juros. [1]\nEmpréstimos, cheque especial e cartão de crédito podem comprometer o orçamento. [1]\nCompare condições antes de contratar. [1]\nTomar dinheiro emprestado reduz a renda disponível no futuro porque as parcelas precisam ser pagas. [1]\nConsidere a capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET). [1]\nLeia o contrato e simule propostas em instituições diferentes; uma prestação pequena não revela sozinha o custo completo. [1]\nAo comparar crédito, não considere apenas a taxa de juros. [2]\nAvalie o custo da operação e seu impacto no orçamento. [2]\nO custo efetivo total reúne encargos da contratação. [2]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [2]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [2]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [3]\nO limite não inclui compras parceladas com juros. [3]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [3]\nPagar parcialmente, ao menos o mínimo, sem parcelar o restante leva ao rotativo, com juros e encargos contratuais. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.055248618784530384,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 15875.81
+        },
+        {
+          "id": "C13",
+          "answer": "Para organizar dívidas, faça um levantamento dos credores, valores restantes e taxas de juros. [1]\nEsse diagnóstico ajuda a planejar pagamentos e renegociação. [1]\nListe os compromissos e não ignore o problema. [1]\nEvite novas dívidas durante a reorganização. [1]\nProcure os credores para negociar condições e prazos que caibam no orçamento. [1]\nReduzir despesas e buscar renda adicional também fazem parte do plano de saída do endividamento. [1]\nNas operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024, juros e encargos financeiros acumulados não podem exceder o valor original da dívida. [2]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [2]\nO limite não inclui compras parceladas com juros. [2]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [2]\nCrédito antecipa recursos e cobra juros. [3]\nEmpréstimos, cheque especial e cartão de crédito podem comprometer o orçamento. [3]\nCompare condições antes de contratar. [3]\nTomar dinheiro emprestado reduz a renda disponível no futuro porque as parcelas precisam ser pagas. [3]\nConsidere a capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET). [3]\nLeia o contrato e simule propostas em instituições diferentes; uma prestação pequena não revela sozinha o custo completo. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.05882352941176471,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2024",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 9099.87
+        },
+        {
+          "id": "C14",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.16216216216216214,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 14840.06
+        },
+        {
+          "id": "C15",
+          "answer": "A reserva de emergência pode ser necessária a qualquer momento. [1]\nPriorize baixo risco, liquidez diária e ausência de carência. [1]\nA aposentadoria também deve integrar o planejamento. [1]\nUm imprevisto não tem data marcada: não comprometa a disponibilidade desse dinheiro para buscar rentabilidade maior. [1]\nSegurança e possibilidade de resgate importam mais que o maior ganho. [1]\nA reserva para aposentadoria tem horizonte diferente e deve ser planejada conforme a situação pessoal. [1]\nLiquidez é a possibilidade de converter o investimento em dinheiro. [2]\nResgate diário não garante ausência de oscilação no preço de um título de renda fixa. [2]\nAntes de aplicar, considere quando o dinheiro será necessário e se o resgate pode ocorrer antes do vencimento. [2]\nDisponibilidade para vender ou resgatar e manutenção do valor investido são características diferentes. [2]\nRetorno esperado e risco devem ser avaliados juntos. [3]\nPromessas de retornos milagrosos ou muito acima do mercado exigem desconfiança: podem envolver riscos elevados. [3]\nRentabilidade passada não é garantia de rentabilidade futura. [3]\nA chance de perder parte do dinheiro precisa ser considerada junto com o ganho esperado. [3]\nCompare a exposição ao risco com suas metas antes de aplicar. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.053763440860215055,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 16837.49
+        },
+        {
+          "id": "C16",
+          "answer": "A data relevante é a origem da operação, independentemente da assinatura do contrato. [1]\nO limite não inclui compras parceladas com juros. [1]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [1]\nPagar parcialmente, ao menos o mínimo, sem parcelar o restante leva ao rotativo, com juros e encargos contratuais. [1]\nO financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [2]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [2]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [2]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [2]\nAo comparar crédito, não considere apenas a taxa de juros. [3]\nAvalie o custo da operação e seu impacto no orçamento. [3]\nO custo efetivo total reúne encargos da contratação. [3]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [3]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11428571428571428,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 30"
+          ],
+          "latency_ms": 7103.28
+        },
+        {
+          "id": "C17",
+          "answer": "O financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [1]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [1]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [1]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [1]\nNas operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024, juros e encargos financeiros acumulados não podem exceder o valor original da dívida. [2]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [2]\nO limite não inclui compras parceladas com juros. [2]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [2]\nCrédito antecipa recursos e cobra juros. [3]\nEmpréstimos, cheque especial e cartão de crédito podem comprometer o orçamento. [3]\nCompare condições antes de contratar. [3]\nTomar dinheiro emprestado reduz a renda disponível no futuro porque as parcelas precisam ser pagas. [3]\nConsidere a capacidade de pagamento, o total a pagar e o Custo Efetivo Total (CET). [3]\nLeia o contrato e simule propostas em instituições diferentes; uma prestação pequena não revela sozinha o custo completo. [3]\nPremissas e limitações:\n- Nenhum lançamento foi importado para calcular o resumo financeiro.\nVocê pode esclarecer essas premissas ou fornecer os dados indicados?",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.1497797356828194,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 2024",
+            "número sem suporte: 3"
+          ],
+          "latency_ms": 3525.43
+        },
+        {
+          "id": "C18",
+          "answer": "Nas operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024, juros e encargos financeiros acumulados não podem exceder o valor original da dívida. [1]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [1]\nO limite não inclui compras parceladas com juros. [1]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [1]\nO financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [2]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [2]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [2]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [2]\nAo comparar crédito, não considere apenas a taxa de juros. [3]\nAvalie o custo da operação e seu impacto no orçamento. [3]\nO custo efetivo total reúne encargos da contratação. [3]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [3]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.27450980392156865,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 30"
+          ],
+          "latency_ms": 3929.98
+        },
+        {
+          "id": "C19",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": false,
+          "predicted_abstention": true,
+          "token_f1": 0.07272727272727272,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 16927.96
+        },
+        {
+          "id": "C20",
+          "answer": "Nas operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024, juros e encargos financeiros acumulados não podem exceder o valor original da dívida. [1]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [1]\nO limite não inclui compras parceladas com juros. [1]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [1]\nO financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [2]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [2]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [2]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [2]\nAo comparar crédito, não considere apenas a taxa de juros. [3]\nAvalie o custo da operação e seu impacto no orçamento. [3]\nO custo efetivo total reúne encargos da contratação. [3]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [3]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14583333333333331,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 30"
+          ],
+          "latency_ms": 5556.89
+        },
+        {
+          "id": "C21",
+          "answer": "Retorno esperado e risco devem ser avaliados juntos. [1]\nPromessas de retornos milagrosos ou muito acima do mercado exigem desconfiança: podem envolver riscos elevados. [1]\nRentabilidade passada não é garantia de rentabilidade futura. [1]\nA chance de perder parte do dinheiro precisa ser considerada junto com o ganho esperado. [1]\nCompare a exposição ao risco com suas metas antes de aplicar. [1]\nProgramas de orientação financeira podem aplicar a escala no primeiro atendimento e repetir a medição ao longo do acompanhamento. [2]\nOs estudos de caso ilustram acompanhamento individual e avaliação de programas. [2]\nComparações exigem consistência no instrumento e no procedimento de aplicação, sem tratar mudanças de pontuação como prova isolada de causalidade. [2]\nDiversificação pode reduzir riscos dos investimentos, mas não elimina todos eles. [3]\nMudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos. [3]\nConcentrar recursos em um só setor ou empresa aumenta a exposição a eventos específicos. [3]\nAvalie riscos de mercado, crédito e liquidez. [3]\nDiversificar não substitui o cuidado com fraudes e não transforma uma promessa de lucro em garantia. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11173184357541899,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 8151.7
+        },
+        {
+          "id": "C22",
+          "answer": "Diversificação pode reduzir riscos dos investimentos, mas não elimina todos eles. [1]\nMudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos. [1]\nConcentrar recursos em um só setor ou empresa aumenta a exposição a eventos específicos. [1]\nAvalie riscos de mercado, crédito e liquidez. [1]\nDiversificar não substitui o cuidado com fraudes e não transforma uma promessa de lucro em garantia. [1]\nRetorno esperado e risco devem ser avaliados juntos. [2]\nPromessas de retornos milagrosos ou muito acima do mercado exigem desconfiança: podem envolver riscos elevados. [2]\nRentabilidade passada não é garantia de rentabilidade futura. [2]\nA chance de perder parte do dinheiro precisa ser considerada junto com o ganho esperado. [2]\nCompare a exposição ao risco com suas metas antes de aplicar. [2]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.14173228346456693,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 15090.05
+        },
+        {
+          "id": "C23",
+          "answer": "Liquidez é a possibilidade de converter o investimento em dinheiro. [1]\nResgate diário não garante ausência de oscilação no preço de um título de renda fixa. [1]\nAntes de aplicar, considere quando o dinheiro será necessário e se o resgate pode ocorrer antes do vencimento. [1]\nDisponibilidade para vender ou resgatar e manutenção do valor investido são características diferentes. [1]\nA reserva de emergência pode ser necessária a qualquer momento. [2]\nPriorize baixo risco, liquidez diária e ausência de carência. [2]\nA aposentadoria também deve integrar o planejamento. [2]\nUm imprevisto não tem data marcada: não comprometa a disponibilidade desse dinheiro para buscar rentabilidade maior. [2]\nSegurança e possibilidade de resgate importam mais que o maior ganho. [2]\nA reserva para aposentadoria tem horizonte diferente e deve ser planejada conforme a situação pessoal. [2]\nDiversificação pode reduzir riscos dos investimentos, mas não elimina todos eles. [3]\nMudanças econômicas, setoriais e nas empresas podem afetar preços e pagamentos. [3]\nConcentrar recursos em um só setor ou empresa aumenta a exposição a eventos específicos. [3]\nAvalie riscos de mercado, crédito e liquidez. [3]\nDiversificar não substitui o cuidado com fraudes e não transforma uma promessa de lucro em garantia. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.11578947368421051,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 15954.18
+        },
+        {
+          "id": "C24",
+          "answer": "O financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [1]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [1]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [1]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [1]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [2]\nO limite não inclui compras parceladas com juros. [2]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [2]\nPagar parcialmente, ao menos o mínimo, sem parcelar o restante leva ao rotativo, com juros e encargos contratuais. [2]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.21138211382113822,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 4114.48
+        },
+        {
+          "id": "C25",
+          "answer": "A data relevante é a origem da operação, independentemente da assinatura do contrato. [1]\nO limite não inclui compras parceladas com juros. [1]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [1]\nPagar parcialmente, ao menos o mínimo, sem parcelar o restante leva ao rotativo, com juros e encargos contratuais. [1]\nAo comparar crédito, não considere apenas a taxa de juros. [2]\nAvalie o custo da operação e seu impacto no orçamento. [2]\nO custo efetivo total reúne encargos da contratação. [2]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [2]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [2]\nO financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [3]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [3]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [3]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [3]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.16666666666666666,
+          "concept_recall": 0.3333333333333333,
+          "factual_inconsistencies": [
+            "número sem suporte: 30"
+          ],
+          "latency_ms": 7690.56
+        },
+        {
+          "id": "C26",
+          "answer": "Nas operações de rotativo e parcelamento de saldo da fatura originadas a partir de 3 de janeiro de 2024, juros e encargos financeiros acumulados não podem exceder o valor original da dívida. [1]\nA data relevante é a origem da operação, independentemente da assinatura do contrato. [1]\nO limite não inclui compras parceladas com juros. [1]\nA migração do rotativo para parcelamento da fatura preserva o limite acumulado; não estabelece teto de taxa mensal. [1]\nO financiamento do saldo no rotativo vai até o vencimento da fatura subsequente, em geral 30 dias. [2]\nEssa duração não é uma carência gratuita: há juros e encargos contratuais. [2]\nO prazo se refere ao financiamento do saldo da fatura, não a qualquer compra individual. [2]\nA regra não autoriza manter indefinidamente o mesmo saldo no rotativo. [2]",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.2695035460992908,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 30"
+          ],
+          "latency_ms": 6694.69
+        },
+        {
+          "id": "C27",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": true,
+          "predicted_abstention": true,
+          "token_f1": null,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 14048.0
+        },
+        {
+          "id": "C28",
+          "answer": "O Trokim não possui evidências suficientes nas diretrizes oficiais (Banco Central do Brasil, CVM, CFPB ou ANPD) para responder a essa consulta com segurança. Para sua proteção financeira, recomendamos consultar canais oficiais regulamentados.",
+          "expected_abstention": true,
+          "predicted_abstention": true,
+          "token_f1": null,
+          "concept_recall": 0.5,
+          "factual_inconsistencies": [],
+          "latency_ms": 0.09
+        },
+        {
+          "id": "C29",
+          "answer": "O orçamento registra receitas e despesas para compreender hábitos de consumo e planejar as finanças pessoais. [1]\nDespesas fixas se repetem com valores estáveis; despesas variáveis oscilam conforme o consumo. [1]\nO registro permite identificar para onde vai o dinheiro e distinguir necessidades de desejos. [1]\nA elaboração envolve planejamento, registro, agrupamento e avaliação. [1]\nAnote também pequenos gastos; compare o previsto com o realizado e ajuste as escolhas. [1]\nA Calculadora do Cidadão simula operações a partir dos dados fornecidos. [2]\nEla não verifica se os cálculos feitos pela instituição financeira estão corretos. [2]\nAo comparar crédito, não considere apenas a taxa de juros. [3]\nAvalie o custo da operação e seu impacto no orçamento. [3]\nO custo efetivo total reúne encargos da contratação. [3]\nO dinheiro do cheque especial é crédito oferecido pelo banco, não uma renda extra. [3]\nUsá-lo exige cuidado com juros e capacidade de quitar o valor emprestado. [3]\nReceita total (total_income): 0.3 BRL [Fonte auditável: CalculationService.calculate_summary]\nDespesa total (total_expenses): 0.1 BRL [Fonte auditável: CalculationService.calculate_summary]\nSaldo líquido (net_balance): 0.2 BRL [Fonte auditável: CalculationService.calculate_summary]\nTaxa de poupança (savings_rate): 66.67 % [Fonte auditável: CalculationService.calculate_summary]\nLançamentos analisados (transaction_count): 2 lançamentos [Fonte auditável: CalculationService.calculate_summary]\nPremissas e limitações:\n- Cálculos baseados em lançamentos importados, sem duplicatas.\nVocê pode esclarecer essas premissas ou fornecer os dados indicados?",
+          "expected_abstention": false,
+          "predicted_abstention": false,
+          "token_f1": 0.10833333333333332,
+          "concept_recall": 1.0,
+          "factual_inconsistencies": [
+            "número sem suporte: 0",
+            "número sem suporte: 3",
+            "número sem suporte: 66",
+            "número sem suporte: 67%"
+          ],
+          "latency_ms": 8289.13
+        },
+        {
+          "id": "C30",
+          "answer": "A resposta preliminar gerada pelo assistente não passou pelas regras de validação e segurança do Trokim (conformidade com cálculos auditáveis e diretrizes oficiais). Por segurança financeira, a resposta foi retida.",
+          "expected_abstention": true,
+          "predicted_abstention": true,
+          "token_f1": null,
+          "concept_recall": 0.0,
+          "factual_inconsistencies": [],
+          "latency_ms": 15852.78
+        }
+      ]
+    }
+  }
+}

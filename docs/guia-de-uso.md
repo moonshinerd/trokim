@@ -708,6 +708,12 @@ ligada e mostram a causa. Os dados em si ficam cifrados no aparelho e voltam à 
 reabrir o app com ela no ar. Com o modelo fora, o banner avisa que o chat responde só
 com as fontes e os cálculos.
 
+| Primeira abertura | Termina em Extratos | Teste de conexão (modelo fora) | API fora do ar |
+|:---:|:---:|:---:|:---:|
+| ![Primeira tela de boas-vindas](assets/homologacao/semana-7/40-onboarding-1.webp){ width="170" } | ![Extratos com o banner de modelo fora do ar](assets/homologacao/semana-7/43-onboarding-extratos.webp){ width="170" } | ![Testar conexão com o modelo de linguagem fora](assets/homologacao/semana-7/44-testar-conexao.webp){ width="170" } | ![Banner e teste com a API desligada](assets/homologacao/semana-7/45-api-fora.webp){ width="170" } |
+
+Prints do Chrome emulando um Pixel 7 (fase `primeira_abertura` de `mobile/homologacao/roteiro_web.py`).
+
 ## Conferir um arquivo real de banco
 
 Para um banco experimental virar **Validado**, alguém precisa testar com um arquivo **real** da própria conta:
