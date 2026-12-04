@@ -576,7 +576,9 @@ ficam sem cobertura no aparelho a foto da câmera, o modo avião e os extratos r
 Mercado Pago), #128 (três execuções e a [tabela final](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada),
 com duas metas de acerto por campo **não atingidas**), #131 (primeira abertura, teste de conexão por
 componente e banner, [RF33](requisitos.md)) e #133 (modo demonstração, [RF35](requisitos.md)).
-Suítes verdes juntas: 866 testes na API, 283 em pesquisa e 339 no app.
+Suítes verdes juntas: 866 testes na API, 285 em pesquisa e 341 no app.
+
+**#134 e #136 (04/12/2026).** Relatório final em [`relatorio-final.md`](relatorio-final.md) e revisão geral do MkDocs contra o código: RF33 a RF35 e a rastreabilidade de RNF03 a RNF05 (sem teste automatizado, dito na tabela), contagens de testes atuais (API 866, pesquisa 285, app 341), README e índice com o estado final. Seguem abertas a #135 (apresentação), a #137 (congelamento e release) e a #105.
 
 **#132 (fechada em 04/12/2026).** `make up` validado em clone limpo com o Docker: a API sobe em `:8000` com os seis componentes do `/health` informando o estado. A validação achou um defeito: o índice vetorial não era gerado no contêiner (`vector_store` indisponível); o `deploy/entrypoint.sh` agora o gera na primeira subida.
 | [#134](https://github.com/moonshinerd/trokim/issues/134) | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129) e [#132](https://github.com/moonshinerd/trokim/issues/132)** |

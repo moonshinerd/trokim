@@ -17,7 +17,7 @@ Este documento reúne a visão consolidada das **Entregas 1 a 6** do projeto **T
 | **Acerto por campo na leitura de documentos** | ≥ 90% | **Não atingido no critério exato:** 82,5% a 86,0% (calibração) e 77,2% a 78,9% (verificação), em duas execuções de 04/12; valor, total e datas 100% | Avaliação final de 04/12 ([resultados, seção 12](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)) |
 | **Abstenção em imagem ilegível** | 100% | **100%** (7 de 7, nenhum campo inventado) | Mesma avaliação |
 | **Número inventado na resposta final do chat** | 0 | **0** (o validador barrou 54 números inventados pelo modelo) | Chat com os dados, 04/12 |
-| **Testes Automatizados** | Passando | **866 passados (+1 pulado) na API, 283 (+1) em pesquisa e 339 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
+| **Testes Automatizados** | Passando | **866 passados (+1 pulado) na API, 285 (+1) em pesquisa e 341 no app** | CI no GitHub Actions na `main` (jobs api, research, docs e mobile) |
 
 A [avaliação consolidada da Semana 7](pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)
 traz a tabela final de métricas contra as metas, com média e variação de três execuções; a revisão humana da alucinação confirmada segue pendente.

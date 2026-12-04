@@ -21,7 +21,9 @@ O **Trokim** é um assistente financeiro de código aberto (*open-source*) proje
 
 ---
 
-## Destaques do Projeto (Entregas 1 a 6 Concluídas)
+## Destaques do Projeto (Entregas 1 a 6 e Semana 7 concluídas)
+
+O [Relatório Final](relatorio-final.md) reúne o problema, as decisões, os resultados contra as metas, os riscos e as limitações. Para instalar, veja a [Instalação no Android](instalacao.md).
 
 <div class="grid cards" markdown>
 
