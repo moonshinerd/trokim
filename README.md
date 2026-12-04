@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://moonshinerd.github.io/trokim/">Documentação</a> ·
+  <a href="docs/instalacao.md">Instalação no Android</a> ·
   <a href="docs/guia-de-uso.md">Guia de uso</a> ·
   <a href="docs/pesquisa/resultados.md">Resultados</a> ·
   <a href="docs/seguranca-e-riscos.md">Segurança e riscos</a> ·
@@ -51,6 +52,12 @@ Versões das bibliotecas fixadas em [`api/uv.lock`](api/uv.lock); requisitos dos
 
 [Arquitetura e fluxo de dados](docs/arquitetura/mapa-do-sistema.md) · [Decisões técnicas](docs/adr/index.md) · [Benchmarks reproduzíveis](docs/pesquisa/resultados.md) · [Segurança e riscos](docs/seguranca-e-riscos.md)
 
+## Instale e experimente
+
+O [guia de instalação](docs/instalacao.md) mostra como instalar o APK, subir a API com
+Docker e abrir **Ajustes → Demonstração**. O exemplo inclui três meses de lançamentos,
+duas contas, um comprovante Pix e um chat separado da biblioteca pessoal.
+
 ## Execute localmente
 
 **Pré-requisitos:** Python **3.12+**, [uv](https://docs.astral.sh/uv/) (ou Docker) e, para o app Android, Flutter **3.50.0** (mesma versão do CI), JDK **17** e Android SDK **36**. Veja a [configuração completa](docs/guia-de-uso.md#1-pré-requisitos).
@@ -77,7 +84,7 @@ make mobile-run
 
 A API oferece [Swagger](http://127.0.0.1:8000/docs) e [health check](http://127.0.0.1:8000/v1/health). O emulador Android usa `http://10.0.2.2:8000/v1`.
 
-Para respostas generativas, configure o Ollama conforme o [guia de uso](docs/guia-de-uso.md#3-síntese-generativa-local-litellm-e-ollama). A primeira consulta RAG fora do Docker pode baixar o modelo de embeddings. Use `make synthetic-data` para gerar arquivos de demonstração; configuração, conexão com aparelho físico, leitura de documentos e importação estão no guia.
+Para respostas generativas, configure o Ollama conforme o [guia de uso](docs/guia-de-uso.md#3-síntese-generativa-local-litellm-e-ollama). A primeira consulta RAG fora do Docker pode baixar o modelo de embeddings. Use `make synthetic-data` para gerar extratos e faturas fictícios para testar a importação; configuração, conexão com aparelho físico, leitura de documentos e importação estão no guia.
 
 > **Estágio atual:** aplicação integrada ponta a ponta (Entregas 1 a 6 concluídas; Semana 7 de testes e refinamento em andamento), voltada à execução local. No aplicativo, a biblioteca do usuário fica **cifrada no aparelho** (AES-256-GCM, com chave no armazenamento seguro do sistema) e é restaurada à API ao abrir; em uso direto da API sem o app, a persistência em SQLite local é controlada por `LIBRARY_PERSISTENCE` e há exportação/restauração em backup cifrado `.trokim`. Veja o [planejamento](docs/planejamento.md) e as ADRs [0024](docs/adr/0024-persistencia-local-e-backup-criptografado.md) e [0025](docs/adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md).
 

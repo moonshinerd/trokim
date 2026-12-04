@@ -29,7 +29,9 @@ TextEmbedding('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
 COPY api/app ./app
 COPY api/migrations ./migrations
 COPY api/alembic.ini ./alembic.ini
-COPY research/knowledge_base /srv/research/knowledge_base
+COPY research/knowledge_base /research/knowledge_base
+COPY research/synthetic_data/demo_snapshot.json /research/synthetic_data/demo_snapshot.json
+COPY research/synthetic_data/document_images/D01.png /research/synthetic_data/document_images/D01.png
 
 # Descomprime o índice CNPJ versionado (ADR 0020); a API refaz sozinha se o pacote mudar.
 RUN python -m app.services.cnpj_index

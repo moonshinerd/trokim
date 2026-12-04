@@ -1,7 +1,7 @@
 name: trokim
 description: "Trokim — Assistente financeiro pessoal open-source com foco em privacidade local-first e RAG (Challenge 2)."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.13.0 <4.0.0'

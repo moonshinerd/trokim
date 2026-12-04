@@ -61,6 +61,8 @@ class ApiClient {
     return _decode(response);
   }
 
+  Future<Map<String, dynamic>> getDemoOverview() => _getMap('/demo');
+
   Future<Map<String, dynamic>> _getMap(String endpoint) async => _decode(
     await _client.get(Uri.parse('$baseUrl$endpoint')).timeout(timeout),
   );
