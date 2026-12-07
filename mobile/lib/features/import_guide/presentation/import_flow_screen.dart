@@ -617,6 +617,14 @@ class _BankStep extends StatelessWidget {
     return _StepLayout(
       title: 'Bancos suportados',
       subtitle: 'De qual banco é o arquivo?',
+      actions: [
+        const DocumentImportButton(),
+        OutlinedButton.icon(
+          onPressed: onHaveFile,
+          icon: const Icon(Icons.upload_file_rounded),
+          label: const Text('Já tenho o arquivo'),
+        ),
+      ],
       children: [
         for (final bank in supportedBanks)
           _SupportedBankCard(bank: bank, onTap: () => onSelectBank(bank.bank)),
@@ -668,14 +676,6 @@ class _BankStep extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ],
-      actions: [
-        const DocumentImportButton(),
-        OutlinedButton.icon(
-          onPressed: onHaveFile,
-          icon: const Icon(Icons.upload_file_rounded),
-          label: const Text('Já tenho o arquivo'),
         ),
       ],
     );
@@ -774,6 +774,10 @@ class _KindStep extends StatelessWidget {
     return _StepLayout(
       title: 'O que você quer importar?',
       subtitle: subtitle,
+      actions: [
+        FilledButton(onPressed: onSkip, child: const Text('Pular tutorial')),
+        TextButton(onPressed: onBack, child: const Text('Voltar')),
+      ],
       children: [
         if (info?.isExperimental == true) ...[
           Container(
@@ -815,10 +819,6 @@ class _KindStep extends StatelessWidget {
           subtitle: accSub,
           onTap: () => onSelected(NubankStatementKind.account),
         ),
-      ],
-      actions: [
-        FilledButton(onPressed: onSkip, child: const Text('Pular tutorial')),
-        TextButton(onPressed: onBack, child: const Text('Voltar')),
       ],
     );
   }

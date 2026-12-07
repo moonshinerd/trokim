@@ -46,18 +46,17 @@ delimita a avaliação de planejamento (GQ13). [Requisitos](requisitos.md) ·
 - **API, espelhamento ou passo bloqueado por 15 segundos.** Abra o MP4 local já posicionado no
   primeiro passo que falhou. O vídeo deve caber nos três minutos da demonstração e exibir dados
   sintéticos, versão do APK, chat com trilha, foto legível e recusa da foto ilegível.
-- **Vídeo indisponível.** Use, na ordem, as capturas de homologação abaixo e descreva o resultado
-  esperado. As capturas mostram a execução anterior da Semana 5, em que os dados das parcelas
-  diferem do cenário atual. A captura da auditoria pedagógica também é histórica. Ao gravar o vídeo, gere as capturas da sessão final, incluindo a trilha do cálculo das parcelas.
+- **Vídeo indisponível.** Use, na ordem, as capturas abaixo e descreva o resultado esperado. A
+  trilha das parcelas e a foto ilegível vêm da gravação do vídeo da release; a revisão da foto
+  legível vem da homologação da Semana 5.
 - **Antes de sair para a banca.** Rode `make docs-build` e sirva a pasta `site` com
   `python3 -m http.server 8765 --bind 127.0.0.1 --directory site`. Abra a apresentação pela
   página inicial local. Salve também o vídeo e as capturas em disco e abra os arquivos
   com a internet desligada. Anexe o MP4 à release e registre aqui o link direto após publicar.
 
-[Chat com parcelas](assets/homologacao/semana-5/13-chat-parcelas.webp) ·
-[Auditoria pedagógica da Semana 5](assets/homologacao/semana-5/22-auditoria.webp) ·
+[Parcelas da demonstração com a trilha do cálculo](assets/homologacao/semana-7/50-video-trilha.webp) ·
 [Revisão de foto](assets/homologacao/semana-5/03-revisao-ocr.webp) ·
-[Foto ilegível](assets/homologacao/semana-5/06-ilegivel.webp)
+[Foto ilegível](assets/homologacao/semana-7/51-video-ilegivel.webp)
 
 ## Perguntas da banca
 
@@ -79,4 +78,10 @@ desligando a API durante a demonstração. Cronometre da primeira fala ao encerr
 | 1 | Demonstração ao vivo | Pendente | Pendente | Pendente |
 | 2 | Internet desligada e troca para o plano B | Pendente | Pendente | Pendente |
 
-**Vídeo da release:** pendente de gravação e publicação.
+**Vídeo da release:** [`trokim-demonstracao-v1.0.0.mp4`](https://github.com/moonshinerd/trokim/releases/download/v1.0.0/trokim-demonstracao-v1.0.0.mp4)
+(2 min 30 s, 07/12/2026). Gravado no Chrome emulando um Pixel 7 com o app web da `main`, não
+no APK; o chat usou o Gemini 2.5 Flash Lite pelo OpenRouter. Mostra a versão 1.0.0 em Ajustes,
+a demonstração com dados fictícios, as parcelas a pagar (R$ 95,00) com a trilha do cálculo, a
+leitura do `D02.png` pelo OCR local (R$ 546,40) e o pedido de nova foto para o `D32.png`. Para
+gravar de novo: `mobile/homologacao/preparar_web.sh` e
+`uv run --project api --with playwright python mobile/homologacao/roteiro_web.py <pasta> --video`.

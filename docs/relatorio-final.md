@@ -6,7 +6,7 @@ Relatório final do **Challenge 2 — Big Idea: Qualidade de Vida (TIC-IA 2026)*
 
 !!! info "Estado deste relatório"
     Escrito em 04/12/2026, na última semana de desenvolvimento (épico [#125](https://github.com/moonshinerd/trokim/issues/125)).
-    Reflete a `main` depois dos PRs #138 a #141. A versão em PDF fica anexada à release (#137).
+    Reflete a `main` depois dos PRs #138 a #144; a contagem de testes foi conferida no clone limpo da release `v1.0.0` (#137), que traz este relatório em PDF.
 
 ## 1. Resumo executivo
 
@@ -131,7 +131,7 @@ Tabela completa, com a média e a variação das três execuções, em
 | Abstenção em imagem ilegível | 100% | **7 de 7**, nenhum campo inventado | Sim |
 | Inconsistência factual, Trokim estruturado frente à LLM pura | menor | média **39,1%** (34,5% a 48,3%) contra **76,7%**; heurística lexical, sem revisão humana | Sim, com ressalva |
 | Alucinação **confirmada** por revisão humana na nova série | 0% | **Não revisada** | Pendente |
-| Testes automatizados | passando | API 866, pesquisa 285 e app 341 verdes | Sim |
+| Testes automatizados | passando | API 890, pesquisa 293 e app 341 verdes no clone limpo da `v1.0.0` | Sim |
 
 **O que não se sustenta com o modelo local de 1,5 bilhão de parâmetros:** o acerto por campo de
 90% no critério exato (os erros são de espaço e acento em nomes; valor, total e data acertam
