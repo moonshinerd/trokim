@@ -6,6 +6,9 @@ A API sobe sozinha na porta 8010 com um banco temporário, só com dados sintét
 
 Uso: uv run --with playwright python mobile/homologacao/roteiro_web.py <pasta-dos-prints> [--visao]
 `--visao` também testa o modelo remoto (OpenRouter); a chave vem de OPENROUTER_API_KEY.
+`--video` grava só o vídeo de reserva da demonstração (plano B da #135) em
+`<pasta>/demonstracao.webm`; com OPENROUTER_API_KEY o chat usa o Gemini 2.5 Flash Lite
+pelo OpenRouter, sem ela, o modo sem modelo de linguagem.
 """
 
 import asyncio
@@ -28,10 +31,12 @@ UA = (
 )
 OUT = Path(sys.argv[1])
 VISAO = "--visao" in sys.argv
+VIDEO = "--video" in sys.argv
+MODELO_REMOTO = "openrouter/google/gemini-2.5-flash-lite"
 LOG = []
 
 
-def subir_api(visao=False, sem_modelo=False):
+def subir_api(visao=False, sem_modelo=False, modelo_remoto=False):
     subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
     time.sleep(2)
     env = dict(
@@ -42,6 +47,13 @@ def subir_api(visao=False, sem_modelo=False):
     )
     if sem_modelo:  # Ollama apontado para uma porta sem serviço: o modelo fica indisponível
         env["LLM_API_BASE"] = "http://127.0.0.1:9"
+    if modelo_remoto:  # sem Ollama: o mesmo modelo barato da visão, pelo OpenRouter
+        env.update(
+            LLM_MODEL=MODELO_REMOTO,
+            LLM_TITLE_MODEL=MODELO_REMOTO,
+            LLM_API_BASE="",
+            LLM_API_KEY=os.environ["OPENROUTER_API_KEY"],
+        )
     if visao:
         env.update(
             VISION_PROVIDER="litellm",
@@ -84,12 +96,22 @@ async def abrir(p, onboarding=False):
     page = await ctx.new_page()
     page.on("pageerror", lambda e: print("ERRO NA PÁGINA", e.message[:200]))
     await page.goto("http://localhost:8091/")
-    await page.wait_for_timeout(9000)
+    await pronto(page)
     if not onboarding:  # contexto novo = primeira abertura: pula as boas-vindas
         if await _achar(page, "Pular", 0) is not None:
             await tocar(page, "Pular")
             await page.wait_for_timeout(1500)
     return b, page
+
+
+async def pronto(page, ms=90000):
+    """Espera o app desenhar a primeira tela (boas-vindas ou barra de navegação)."""
+    for _ in range(ms // 1000):
+        if await _achar(page, "Pular", 0) or await _achar(page, "Resumo", 0):
+            await page.wait_for_timeout(1000)
+            return
+        await page.wait_for_timeout(1000)
+    raise SystemExit("O app não abriu.")
 
 
 async def rolar(page, dy):
@@ -394,17 +416,109 @@ async def primeira_abertura(p):
             break
     await tocar(page, "Testar conexão")
     await page.wait_for_timeout(2500)
-    await foto(page, "44-testar-conexao", "Testar conexão: API no ar, com restrições, e o que cada componente informa")
+    await foto(
+        page,
+        "44-testar-conexao",
+        "Testar conexão: API no ar, com restrições, e o que cada componente informa",
+    )
     # API desligada: banner de aviso
     subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
     await tocar(page, "Testar conexão")
     await page.wait_for_timeout(5000)
-    await foto(page, "45-api-fora", "API desligada: teste de conexão e banner de aviso com Tentar de novo")
+    await foto(
+        page, "45-api-fora", "API desligada: teste de conexão e banner de aviso com Tentar de novo"
+    )
     await b.close()
+
+
+async def gravar_demonstracao(p):
+    """Vídeo de reserva (#135): demonstração por texto, foto legível e foto ilegível.
+
+    Com OPENROUTER_API_KEY, o chat usa o modelo remoto; sem ela, o modo sem modelo.
+    """
+    remoto = bool(os.environ.get("OPENROUTER_API_KEY"))
+    subir_api(sem_modelo=not remoto, modelo_remoto=remoto)
+    b = await p.chromium.launch(
+        channel="chrome",
+        headless=True,
+        args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    )
+    ctx = await b.new_context(
+        viewport={"width": 412, "height": 915},
+        device_scale_factor=2,
+        is_mobile=True,
+        has_touch=True,
+        user_agent=UA,
+        locale="pt-BR",
+        record_video_dir=str(OUT / "video"),
+        record_video_size={"width": 412, "height": 915},
+    )
+    page = await ctx.new_page()
+    await page.goto("http://localhost:8091/")
+    await pronto(page)
+    if await _achar(page, "Pular", 0) is not None:
+        await tocar(page, "Pular")
+    pausa = 2500
+    # 1. Versão do app e modo demonstração
+    await tocar(page, "Ajustes")
+    for _ in range(4):  # até o fim de Ajustes: versão do app e o cartão da demonstração
+        await rolar(page, 1500)
+    await page.wait_for_timeout(pausa)
+    # Na compilação web, o cartão fica fora da árvore de acessibilidade: com a lista no
+    # fim, ele está sempre na mesma posição da tela de 412 × 915.
+    await page.mouse.click(206, 520)
+    await esperar(page, "Conversar com o assistente")
+    await page.wait_for_timeout(pausa)
+    # 2. Texto: parcelas a pagar com a trilha do cálculo
+    await tocar(page, "Conversar com o assistente")
+    await page.wait_for_timeout(pausa)
+    await tocar(page, "Parcelas a pagar")
+    await esperar(page, "Como cheguei a essa resposta")
+    await page.wait_for_timeout(pausa)
+    await tocar(page, "Como cheguei a essa resposta")
+    await page.wait_for_timeout(pausa * 2)
+    await foto(page, "50-video-trilha", "Vídeo: parcelas da demonstração com a trilha do cálculo")
+    await page.keyboard.press("Escape")
+    await page.wait_for_timeout(1000)
+    if await _achar(page, "Voltar aos dados de demonstração", 0) is not None:
+        await tocar(page, "Voltar aos dados de demonstração")
+    await tocar(page, "Limpar demonstração")
+    await page.wait_for_timeout(pausa)
+    # 3. Foto legível e 4. foto ilegível, com OCR local
+    await tocar(page, "Extratos")
+    await tocar(page, "Fotografar ou escolher documento")
+    await escolher(page, "Escolher imagem", DADOS / "document_images" / "D02.png")
+    await page.wait_for_timeout(pausa)
+    await tocar(page, "Ler documento")
+    await esperar(page, "Confirmar")
+    await page.wait_for_timeout(pausa * 2)
+    await rolar(page, 400)
+    await page.wait_for_timeout(pausa)
+    await tocar(page, "Back")
+    await page.wait_for_timeout(1500)
+    if await _achar(page, "Fotografar ou escolher documento", 0) is None:
+        await tocar(page, "Extratos")
+    await tocar(page, "Fotografar ou escolher documento")
+    await escolher(page, "Escolher imagem", DADOS / "document_images" / "D32.png")
+    await tocar(page, "Ler documento")
+    await page.wait_for_timeout(8000)
+    await page.wait_for_timeout(pausa * 2)
+    await foto(page, "51-video-ilegivel", "Vídeo: foto ilegível, pedido de nova foto")
+    video = page.video
+    await ctx.close()
+    await b.close()
+    destino = OUT / "demonstracao.webm"
+    Path(await video.path()).rename(destino)
+    print("VÍDEO", destino)
 
 
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if VIDEO:
+        async with async_playwright() as p:
+            await gravar_demonstracao(p)
+        subprocess.run("lsof -ti tcp:8010 | xargs kill -9", shell=True, capture_output=True)
+        return
     async with async_playwright() as p:
         await documentos_e_chat(p)
         await banco_e_sugestao(p)

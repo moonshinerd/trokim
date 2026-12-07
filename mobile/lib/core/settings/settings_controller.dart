@@ -26,6 +26,8 @@ class SettingsController extends ChangeNotifier {
   /// não tratam da primeira abertura.
   SettingsController.memory({bool onboardingDone = true})
     : _prefs = null,
+      // Parâmetro nomeado público para um campo privado.
+      // ignore: prefer_initializing_formals
       _onboardingDone = onboardingDone,
       _themeMode = ThemeMode.system,
       _reduceMotion = false,
