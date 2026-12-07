@@ -203,5 +203,5 @@ recusas explícitas de previsão de preço e de retorno garantido. RF19, GQ05 e 
 pelos testes do endpoint multiagente, que exercitam a correspondência da paráfrase com o trecho
 citado, o suporte numérico e a saída segura diante de dados ausentes. A
 [ADR 0016](adr/0016-arquitetura-multiagente.md) documenta a política de escopo e a verificação
-determinística. O [Histórico de resultados da #105](pesquisa/resultados.md#12-semana-6-abstencao-explicita-e-parafrase-verificada)
+determinística. O [Histórico de resultados da #105](pesquisa/resultados.md#14-semana-6-abstencao-explicita-e-parafrase-verificada)
 descreve a repetição do benchmark e a revisão humana que complementam as métricas de RNF09.
