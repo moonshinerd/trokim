@@ -3034,7 +3034,7 @@
 <td><code>filelock 3.32.7</code> possui 13 CVEs conhecidas relacionadas a permissões de diretórios de lock (<code>StrictSoftFileLock</code> sob <code>umask 000</code> em hosts multiusuário)</td>
 <td style="text-align: center;"><strong>Média</strong></td>
 <td><code>uv run --with pip-audit pip-audit</code> (dependência transitiva de <code>huggingface-hub 1.33.0</code> e <code>litellm 1.108.0</code>)</td>
-<td><strong>Aberto (mitigado no uso local/contêiner):</strong> no uso monousuário ou no contêiner Docker com usuário dedicado <code>trokim</code>, o vetor local de outro usuário não se aplica. Recomendação: atualizar <code>filelock&gt;=4.2.1</code> em <code>api/uv.lock</code>; ficou fora da <code>v1.0.0</code> e segue na <a href="https://github.com/moonshinerd/trokim/issues/149">#149</a>.</td>
+<td><strong>Aberto (mitigado no uso local/contêiner):</strong> no uso monousuário ou no contêiner Docker com usuário dedicado <code>trokim</code>, o vetor local de outro usuário não se aplica. Recomendação: atualizar <code>filelock&gt;=4.2.1</code> em <code>api/uv.lock</code>; ficou fora da <code>v1.0.0</code> como limitação aceita no prazo do projeto.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>SEC-02</strong></td>
@@ -3066,7 +3066,7 @@
 <td>Ausência de arquivo <code>LICENSE</code> na raiz do repositório</td>
 <td style="text-align: center;"><strong>Baixa</strong></td>
 <td>Raiz do repositório sem <code>LICENSE</code>; arte da mascote sob <strong>CC0</strong> e fonte <em>Plus Jakarta Sans</em> sob <strong>SIL OFL 1.1</strong> (<a href="../referencias/#6-creditos-de-arte">Referências</a>, RNF11 atendido)</td>
-<td><strong>Aberto:</strong> já sinalizado no rodapé do <code>README.md</code>. A escolha da licença é decisão da equipe e ficou fora da <code>v1.0.0</code>; segue na <a href="https://github.com/moonshinerd/trokim/issues/148">#148</a>.</td>
+<td><strong>Aberto:</strong> já sinalizado no rodapé do <code>README.md</code>. A escolha da licença é decisão da equipe e ficou fora da <code>v1.0.0</code>, como limitação aceita no prazo do projeto.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>SEC-06</strong></td>
