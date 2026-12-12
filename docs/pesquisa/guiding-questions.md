@@ -15,7 +15,7 @@ As **13 Perguntas Norteadoras (GQ01 a GQ13)** estruturam as hipóteses investiga
 ### Dados Encontrados e Fundamentação Científica
 - O [Caderno de Cidadania Financeira do Banco Central](https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf) apresenta o orçamento como instrumento de registro, organização e avaliação de receitas e despesas. A CVM, em Defina seus objetivos, relaciona o planejamento às prioridades de vida da família. Essas referências sustentam partir dos dados e das metas informadas pelo usuário, em vez de oferecer sugestões genéricas.
 
-- O CFPB define bem-estar financeiro por controle cotidiano, capacidade de enfrentar imprevistos, progresso em metas e liberdade de escolha. Seu relatório [Chatbots in Consumer Finance (CFPB)](https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/) também registra riscos de respostas inexatas e assistência insuficiente. Logo, conversar com uma IA ou reduzir gastos não comprova, por si só, melhora na qualidade de vida. A aplicação ao Pierre é uma hipótese de projeto, não um resultado demonstrado por essas publicações.
+- O CFPB define bem-estar financeiro por controle cotidiano, capacidade de enfrentar imprevistos, progresso em metas e liberdade de escolha. Seu relatório [Chatbots in Consumer Finance (CFPB)](https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/) também registra riscos de respostas inexatas e assistência insuficiente. Logo, conversar com uma IA ou reduzir gastos não comprova, por si só, melhora na qualidade de vida. A aplicação ao Trokim é uma hipótese de projeto, não um resultado demonstrado por essas publicações.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
@@ -39,7 +39,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0003](../adr/0
 
 ## GQ02 — Como delimitar o escopo da integração com o Open Finance para garantir a entrega das tecnologias exigidas pelo roadmap, como o primeiro mecanismo RAG na semana 2, o sistema multiagentes na semana 4 e os agentes multimodais na semana 5?
 
-> **Hipótese:** A proposta inicial considerava conectar contas bancárias e analisar transações com IA. Como alternativa de integração, foi avaliada a [Pluggy Sandbox API](https://docs.pluggy.ai/), em comparação com o fluxo de importação manual. Também foi considerada a fricção de exigir cadastro e === PAGE 22 === autorização em serviço externo. A hipótese inicial era preservar a facilidade de reunir contas sem deixar que a obtenção dos dados consumisse o prazo do projeto. A alternativa de solução local reformula essa hipótese; ela não torna irrelevante a dificuldade de uso da importação manual.
+> **Hipótese:** A proposta inicial considerava conectar contas bancárias e analisar transações com IA. Como alternativa de integração, foi avaliada a [Pluggy Sandbox API](https://docs.pluggy.ai/), em comparação com o fluxo de importação manual. Também foi considerada a fricção de exigir cadastro e autorização em serviço externo. A hipótese inicial era preservar a facilidade de reunir contas sem deixar que a obtenção dos dados consumisse o prazo do projeto. A alternativa de solução local reformula essa hipótese; ela não torna irrelevante a dificuldade de uso da importação manual.
 
 ### Dados Encontrados e Fundamentação Científica
 - A documentação da [Pluggy Sandbox API](https://docs.pluggy.ai/) confirma os mecanismos de integração, credenciais e autenticação. Na página oficial de preços, consultada em 28/10/2026, o plano Dados aparece a partir de R$
@@ -73,7 +73,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0005](../adr/0
 ### Dados Encontrados e Fundamentação Científica
 - A pesquisa indica que é necessário distinguir tratamento de dados pessoais, participação regulada em Open Finance e decisões de arquitetura. Os riscos não tornam todo protótipo uma instituição financeira. As evidências abaixo orientam o recorte inicial e deverão ser aplicadas conforme o fluxo efetivo de dados.
 
-- A LGPD prevê finalidade, necessidade, transparência, segurança e não discriminação; a base legal depende do tratamento. Dados financeiros não integram automaticamente a definição legal de dados sensíveis. O art. 38 permite à autoridade === PAGE 23 === determinar um RIPD, sem torná-lo obrigação automática para todo protótipo. Fonte: LGPD, arts. 5º, 6º, 7º, 11, 38 e
+- A LGPD prevê finalidade, necessidade, transparência, segurança e não discriminação; a base legal depende do tratamento. Dados financeiros não integram automaticamente a definição legal de dados sensíveis. O art. 38 permite à autoridade determinar um RIPD, sem torná-lo obrigação automática para todo protótipo. Fonte: LGPD, arts. 5º, 6º, 7º, 11, 38 e
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
@@ -106,7 +106,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0002](../adr/0
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
-Propõe-se começar com três cenários financeiros sintéticos e vinte perguntas com respostas e fontes de referência. Como critérios iniciais de aceite, todas as somas determinísticas do conjunto deverão coincidir com o gabarito; nenhuma divergência de conciliação poderá ser aceita silenciosamente; e toda resposta educacional deverá trazer uma fonte que sustente a afirmação ou reconhecer a falta de evidência. Esses critérios são escolhas do projeto, não patamares extraídos de estudos. === PAGE 24 ===
+Propõe-se começar com três cenários financeiros sintéticos e vinte perguntas com respostas e fontes de referência. Como critérios iniciais de aceite, todas as somas determinísticas do conjunto deverão coincidir com o gabarito; nenhuma divergência de conciliação poderá ser aceita silenciosamente; e toda resposta educacional deverá trazer uma fonte que sustente a afirmação ou reconhecer a falta de evidência. Esses critérios são escolhas do projeto, não patamares extraídos de estudos.
 
 Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0004-calculos-deterministicos.md).
 
@@ -135,7 +135,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
-Propõe-se um RAG local com corpus institucional pequeno, versionado e verificável. A resposta deverá exibir o nome da fonte com link direto e, quando disponível, a página ou seção utilizada. Se a evidência for insuficiente, o Pierre deverá informar isso e solicitar os dados que faltam. Essa é uma especificação de comportamento a implementar e avaliar; não uma garantia de eliminação de alucinações.
+Propõe-se um RAG local com corpus institucional pequeno, versionado e verificável. A resposta deverá exibir o nome da fonte com link direto e, quando disponível, a página ou seção utilizada. Se a evidência for insuficiente, o Trokim deverá informar isso e solicitar os dados que faltam. Essa é uma especificação de comportamento a implementar e avaliar; não uma garantia de eliminação de alucinações.
 
 Esta decisão está formalizada no repositório através de: [ADR 0003](../adr/0003-rag-fontes-oficiais.md).
 
@@ -155,12 +155,12 @@ Esta decisão está formalizada no repositório através de: [ADR 0003](../adr/0
 
 ## GQ06 — Como a inteligência artificial pode ajudar as pessoas a gerenciar melhor suas finanças pessoais sem comprometer sua qualidade de vida?
 
-> **Hipótese:** Qualidade de vida é tratada neste projeto como algo amplo e dependente da pessoa, incluindo saúde, relações, produtividade e previsibilidade financeira. Depois, delimitou uma dor financeira concreta. A hipótese inicial é que ajudar a organizar o dinheiro pode contribuir para essa dimensão da vida, mas não substitui todas as outras. O planejamento deve ser compatível com prioridades individuais; reduzir gastos indiscriminadamente não equivale a melhorar a vida.
+> **Hipótese:** Qualidade de vida é tratada neste projeto como algo amplo e dependente da pessoa, incluindo saúde, relações, produtividade e previsibilidade financeira. A partir dessa visão ampla, o grupo delimitou uma dor financeira concreta. A hipótese inicial é que ajudar a organizar o dinheiro pode contribuir para essa dimensão da vida, mas não substitui todas as outras. O planejamento deve ser compatível com prioridades individuais; reduzir gastos indiscriminadamente não equivale a melhorar a vida.
 
 ### Dados Encontrados e Fundamentação Científica
-- A página Organize a sua vida financeira, da CVM, relaciona organização, despesas presentes e objetivos futuros. Já a definição de bem-estar financeiro do CFPB inclui liberdade de escolha. Essas referências apoiam avaliar a adequação do planejamento à vida do usuário, sem presumir que toda economia represente melhora. === PAGE 25 ===
+- A página Organize a sua vida financeira, da CVM, relaciona organização, despesas presentes e objetivos futuros. Já a definição de bem-estar financeiro do CFPB inclui liberdade de escolha. Essas referências apoiam avaliar a adequação do planejamento à vida do usuário, sem presumir que toda economia represente melhora.
 
-- No Pierre, propõe-se que o usuário informe compromissos, metas e despesas que deseja preservar. A IA explicará onde há margem de ajuste e comparará alternativas calculadas pelo sistema. Se o orçamento não comportar uma meta, deverá mostrar a insuficiência e permitir rever o prazo ou o objetivo. A prioridade atribuída a uma despesa será declarada pela pessoa, sem ser inferida apenas pelo estabelecimento.
+- No Trokim, propõe-se que o usuário informe compromissos, metas e despesas que deseja preservar. A IA explicará onde há margem de ajuste e comparará alternativas calculadas pelo sistema. Se o orçamento não comportar uma meta, deverá mostrar a insuficiência e permitir rever o prazo ou o objetivo. A prioridade atribuída a uma despesa será declarada pela pessoa, sem ser inferida apenas pelo estabelecimento.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
@@ -213,7 +213,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0
 
 ## GQ08 — Como desenvolver um sistema de recomendações personalizadas considerando renda, despesas, dívidas e objetivos pessoais?
 
-> **Hipótese:** O escopo inicial prevê uma análise que faça sentido para a rotina financeira da pessoa, começando por entradas, transferências e gastos fixos. A hipótese derivada para recomendações é que os mesmos totais não justificam o mesmo plano para todos: compromissos, renda e prioridades precisam ser conhecidos. Ainda é necessário testar como transformar o diagnóstico em alternativas úteis. O desenho de regras e === PAGE 26 === cenários abaixo é uma proposta para esse passo, não uma decisão detalhada já registrada pelo grupo.
+> **Hipótese:** O escopo inicial prevê uma análise que faça sentido para a rotina financeira da pessoa, começando por entradas, transferências e gastos fixos. A hipótese derivada para recomendações é que os mesmos totais não justificam o mesmo plano para todos: compromissos, renda e prioridades precisam ser conhecidos. Ainda é necessário testar como transformar o diagnóstico em alternativas úteis. O desenho de regras e cenários abaixo é uma proposta para esse passo, não uma decisão detalhada já registrada pelo grupo.
 
 ### Dados Encontrados e Fundamentação Científica
 - A CVM, em Defina seus objetivos, coloca as prioridades de vida no centro do planejamento. Em Planeje os seus gastos, descreve o orçamento como projeção ajustável. A documentação de validadores do Pydantic permite definir verificações de campos e de conjuntos de dados; no projeto, essa capacidade poderá verificar as restrições calculáveis do plano, sem provar que a recomendação é adequada por si só.
@@ -247,11 +247,11 @@ Esta decisão está formalizada no repositório através de: [ADR 0003](../adr/0
 ### Dados Encontrados e Fundamentação Científica
 - A CVM descreve o orçamento doméstico como projeção que permite antecipar ajustes. A documentação do TimeSeriesSplit alerta para o uso incorreto de dados futuros no treinamento de avaliações temporais. Já o MAE permite expressar o erro absoluto das previsões na unidade dos valores avaliados. Essas referências orientam uma projeção com premissas claras e teste em períodos posteriores.
 
-- Propõe-se somar compromissos futuros conhecidos e estimar despesas variáveis a partir de períodos anteriores comparáveis. Saldo inicial e receitas previstas precisarão estar disponíveis e identificados; sem eles, o Pierre poderá projetar despesas, mas não prometer um saldo futuro completo. Eventos extraordinários serão separados das recorrências. Cenários conservador e habitual poderão variar premissas explícitas, sem apresentar faixas arbitrárias como intervalos estatísticos de confiança.
+- Propõe-se somar compromissos futuros conhecidos e estimar despesas variáveis a partir de períodos anteriores comparáveis. Saldo inicial e receitas previstas precisarão estar disponíveis e identificados; sem eles, o Trokim poderá projetar despesas, mas não prometer um saldo futuro completo. Eventos extraordinários serão separados das recorrências. Cenários conservador e habitual poderão variar premissas explícitas, sem apresentar faixas arbitrárias como intervalos estatísticos de confiança.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
-O MVP utilizará inicialmente projeção por regras e uma referência como repetir o último período comparável. Modelos de regressão ou séries temporais só serão adotados se houver histórico suficiente e melhora observada em teste cronológico. Na ausência desse histórico, a entrega demonstrará a lógica com dados sintéticos e registrará que a precisão preditiva em uso real ainda não foi validada. === PAGE 27 ===
+O MVP utilizará inicialmente projeção por regras e uma referência como repetir o último período comparável. Modelos de regressão ou séries temporais só serão adotados se houver histórico suficiente e melhora observada em teste cronológico. Na ausência desse histórico, a entrega demonstrará a lógica com dados sintéticos e registrará que a precisão preditiva em uso real ainda não foi validada.
 
 Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0004-calculos-deterministicos.md).
 
@@ -305,7 +305,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0003](../adr/0
 ### Dados Encontrados e Fundamentação Científica
 - O scikit-learn documenta MAE para erros absolutos, MAPE para erros relativos e F1 para classificação. O MAPE pode assumir valores muito elevados quando o valor real é próximo de zero. Por isso, a avaliação principal de despesas será o MAE em reais, acompanhado do tamanho da amostra e da comparação com uma estimativa simples.
 
-- Na classificação de despesas, propõe-se reportar precisão, revocação e F1 por categoria e média macro, além da matriz de erros. Isso permitirá observar categorias pouco frequentes e distinguir erros de classificação de dados faltantes. Para as respostas, serão medidos acerto numérico, sustentação da afirmação pela fonte e reconhecimento de perguntas sem evidência. Repetições de uma mesma pergunta não deverão inflar a avaliação de generalização. === PAGE 28 ===
+- Na classificação de despesas, propõe-se reportar precisão, revocação e F1 por categoria e média macro, além da matriz de erros. Isso permitirá observar categorias pouco frequentes e distinguir erros de classificação de dados faltantes. Para as respostas, serão medidos acerto numérico, sustentação da afirmação pela fonte e reconhecimento de perguntas sem evidência. Repetições de uma mesma pergunta não deverão inflar a avaliação de generalização.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
@@ -334,7 +334,7 @@ Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0
 ### Dados Encontrados e Fundamentação Científica
 - A CVM, em Planejamento e gestão de reservas financeiras, observa que destinar toda a sobra à poupança sem considerar qualidade de vida pode afetar a motivação de longo prazo. A página Momentos da vida também discute o equilíbrio entre despesas presentes e objetivos futuros. Essas referências apoiam cenários que preservem prioridades explícitas, sem uma regra única para todas as pessoas.
 
-- Propõe-se que o Pierre pergunte quais despesas são indispensáveis e quais podem ser ajustadas. O usuário poderá comparar, por exemplo, uma contribuição mensal menor para uma meta com prazo maior ou uma redução escolhida em uma categoria ajustável. Quando não houver margem, o sistema explicará o conflito e permitirá rever a meta, sem sugerir que uma despesa essencial seja sacrificada automaticamente.
+- Propõe-se que o Trokim pergunte quais despesas são indispensáveis e quais podem ser ajustadas. O usuário poderá comparar, por exemplo, uma contribuição mensal menor para uma meta com prazo maior ou uma redução escolhida em uma categoria ajustável. Quando não houver margem, o sistema explicará o conflito e permitirá rever a meta, sem sugerir que uma despesa essencial seja sacrificada automaticamente.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:
@@ -361,9 +361,9 @@ Esta decisão está formalizada no repositório através de: [ADR 0004](../adr/0
 > **Hipótese:** O problema de pesquisa combina desorganização das informações, incerteza sobre a fatura e desconforto com essa falta de clareza. A hipótese inicial é que consolidar e explicar os dados aumentará a percepção de controle. Isso precisa ser observado: uma interface considerada agradável não prova melhoria financeira. A avaliação proposta separará compreensão imediata, percepção relatada e mudanças que só podem aparecer ao longo do tempo.
 
 ### Dados Encontrados e Fundamentação Científica
-- O guia da [Financial Well-Being Scale do CFPB](https://www.consumerfinance.gov/data-research/research-reports/financial-well-being-scale/) apresenta um instrumento para medir segurança e liberdade de escolha percebidas. A CVM relaciona organização financeira a objetivos e bem-estar. Esses materiais sustentam combinar indicadores objetivos de tarefa e relato do usuário; o uso de um questionário adaptado pelo projeto exige identificação própria, sem alegar validação equivalente ao instrumento original. === PAGE 29 ===
+- O guia da [Financial Well-Being Scale do CFPB](https://www.consumerfinance.gov/data-research/research-reports/financial-well-being-scale/) apresenta um instrumento para medir segurança e liberdade de escolha percebidas. A CVM relaciona organização financeira a objetivos e bem-estar. Esses materiais sustentam combinar indicadores objetivos de tarefa e relato do usuário; o uso de um questionário adaptado pelo projeto exige identificação própria, sem alegar validação equivalente ao instrumento original.
 
-- Propõe-se um teste exploratório em que cada participante execute tarefas com o mesmo cenário antes e depois de receber apoio do Pierre. Serão registrados acertos, tempo, necessidade de ajuda e capacidade de justificar uma escolha. Perguntas curtas de compreensão e controle percebido complementarão o teste. A ordem das tarefas e a familiaridade prévia serão registradas para reconhecer possíveis efeitos de aprendizagem.
+- Propõe-se um teste exploratório em que cada participante execute tarefas com o mesmo cenário antes e depois de receber apoio do Trokim. Serão registrados acertos, tempo, necessidade de ajuda e capacidade de justificar uma escolha. Perguntas curtas de compreensão e controle percebido complementarão o teste. A ordem das tarefas e a familiaridade prévia serão registradas para reconhecer possíveis efeitos de aprendizagem.
 
 ### Decisão de Engenharia no Trokim
 A conclusão desta pergunta norteadora estabelece que:

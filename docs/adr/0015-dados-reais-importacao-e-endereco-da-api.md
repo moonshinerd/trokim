@@ -40,9 +40,10 @@ calculados pelo backend, nunca pelo aplicativo.
 ## Consequências
 
 O primeiro quadro do Resumo já traz os números quando a API está no ar. Os lançamentos
-continuam **na memória da API** (`_LOCAL_TRANSACTIONS`), então somem quando ela reinicia (superado pela [ADR 0024](0024-persistencia-local-e-backup-criptografado.md), que grava a biblioteca no SQLite local); o
-texto da tela de Extratos diz isso. A persistência em SQLite dos lançamentos segue pendente
-e está fora desta decisão. O seletor de arquivos do Android não conhece o tipo de `.ofx` e deixa o arquivo desabilitado
+continuavam **na memória da API** (`_LOCAL_TRANSACTIONS`) e sumiam quando ela reiniciava; na
+época, a tela de Extratos avisava isso. A persistência ficou fora desta decisão e veio depois: a
+[ADR 0024](0024-persistencia-local-e-backup-criptografado.md) grava a biblioteca no SQLite local e
+a [ADR 0025](0025-armazenamento-no-aparelho-e-api-sem-estado.md) a guarda cifrada no aparelho. O seletor de arquivos do Android não conhece o tipo de `.ofx` e deixa o arquivo desabilitado
 quando se filtra por extensão (observado em emulador). Por isso o app abre o seletor sem filtro
 e valida a extensão depois da escolha, mostrando "Formato não suportado" para qualquer arquivo
 que não seja `.ofx` ou `.pdf`. Importações grandes dependem do tempo limite de 60 s do envio.

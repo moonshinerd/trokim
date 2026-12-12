@@ -5,7 +5,8 @@
 <p align="center">
   <a href="https://github.com/moonshinerd/trokim/actions/workflows/ci.yml"><img src="https://github.com/moonshinerd/trokim/actions/workflows/ci.yml/badge.svg" alt="CI — análise e testes"></a>
   <a href="https://github.com/moonshinerd/trokim/actions/workflows/docs.yml"><img src="https://github.com/moonshinerd/trokim/actions/workflows/docs.yml/badge.svg" alt="Publicação da documentação"></a>
-  <img src="https://img.shields.io/badge/status-em_desenvolvimento-DAA520?style=flat-square&amp;labelColor=1B3232" alt="Status: em desenvolvimento">
+  <a href="https://github.com/moonshinerd/trokim/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/vers%C3%A3o-1.0.0-DAA520?style=flat-square&amp;labelColor=1B3232" alt="Versão 1.0.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-2F4F4F?style=flat-square" alt="Licença MIT"></a>
   <img src="https://img.shields.io/badge/arquitetura-local--first-2F4F4F?style=flat-square" alt="Arquitetura local-first">
 </p>
 
@@ -15,7 +16,7 @@
   <a href="docs/guia-de-uso.md">Guia de uso</a> ·
   <a href="docs/pesquisa/resultados.md">Resultados</a> ·
   <a href="docs/seguranca-e-riscos.md">Segurança e riscos</a> ·
-  <a href="https://github.com/moonshinerd/trokim/issues">Roadmap e issues</a>
+  <a href="https://github.com/moonshinerd/trokim/releases/tag/v1.0.0">Release v1.0.0</a>
 </p>
 
 ## Finanças mais claras, sob seu controle
@@ -105,4 +106,4 @@ Consulte as [issues](https://github.com/moonshinerd/trokim/issues), siga as [reg
 
 Desenvolvido no **Challenge 2 · TIC-IA 2026**, com foco em qualidade de vida e educação financeira. [Equipe e contribuições](https://github.com/moonshinerd/trokim/graphs/contributors) · [Créditos de arte e referências](docs/referencias.md#6-créditos-de-arte).
 
-<sub>O repositório ainda não contém um arquivo LICENSE; os créditos e as licenças dos recursos visuais estão documentados separadamente.</sub>
+<sub>Código sob a [licença MIT](LICENSE). A arte e as fontes têm licenças próprias (CC0 e SIL OFL 1.1), descritas nos [créditos de arte](docs/referencias.md#6-créditos-de-arte).</sub>
