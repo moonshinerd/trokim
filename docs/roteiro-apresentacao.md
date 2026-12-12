@@ -75,8 +75,10 @@ desligando a API durante a demonstração. Cronometre da primeira fala ao encerr
 
 | Ensaio | Condição | Data, equipe, APK e commit | Duração | Resultado e evidência |
 | --- | --- | --- | --- | --- |
-| 1 | Demonstração ao vivo | Pendente | Pendente | Pendente |
-| 2 | Internet desligada e troca para o plano B | Pendente | Pendente | Pendente |
+| 1 | Demonstração ao vivo | A realizar | — | — |
+| 2 | Internet desligada e troca para o plano B | A realizar | — | — |
+
+Em 12/12/2026 nem os ensaios nem a apresentação final tinham acontecido. A tabela é preenchida depois de cada execução.
 
 **Vídeo da release:** [`trokim-demonstracao-v1.0.0.mp4`](https://github.com/moonshinerd/trokim/releases/download/v1.0.0/trokim-demonstracao-v1.0.0.mp4)
 (2 min 30 s, 07/12/2026). Gravado no Chrome emulando um Pixel 7 com o app web da `main`, não

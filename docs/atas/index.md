@@ -58,3 +58,39 @@ Registro formal dos alinhamentos, dinâmicas de ideação e deliberações técn
   - Importação de várias contas e categorização por formatos de vários bancos e pela atividade econômica das lojas ([#80](https://github.com/moonshinerd/trokim/issues/80)).
 - **Pendências assumidas:** revisão humana dos casos sinalizados (formulários `audit_pending.json` de cada execução); política de escopo para previsões de preço (C27); persistência dos lançamentos em SQLite; homologação em aparelho Android físico. Não houve reunião de validação, então não há ata desta semana.
 
+
+---
+
+### Checkpoint da Semana 5 — Multimodalidade (Planejada em 23/11/2026, entrega em 30/11/2026)
+- **Status:** <span class="badge-must">Concluído</span> (com pendências assumidas, listadas abaixo)
+- **Planejamento:** épico [#86](https://github.com/moonshinerd/trokim/issues/86) com o contrato do documento extraído; Fase 1 com as tarefas independentes [#87](https://github.com/moonshinerd/trokim/issues/87) a [#94](https://github.com/moonshinerd/trokim/issues/94) e Fase 2 com [#95](https://github.com/moonshinerd/trokim/issues/95) a [#99](https://github.com/moonshinerd/trokim/issues/99). Detalhes em [Planejamento](../planejamento.md#7-semana-5-multimodalidade-concluida).
+- **Decisões arquiteturais:** [ADR 0021](../adr/0021-visao-e-ocr-modulares.md) (visão e OCR modulares), [ADR 0022](../adr/0022-registro-de-perfis-e-niveis-de-suporte.md) (perfis de banco e níveis de suporte), [ADR 0023](../adr/0023-contexto-do-usuario-no-chat.md) (contexto do usuário no chat) e [ADR 0026](../adr/0026-confirmacao-e-consulta-de-documentos.md) (confirmação e consulta de documentos).
+- **Resultados Consolidados:**
+  - Leitura de foto ou PDF de fatura, comprovante de Pix e boleto, com OCR local por padrão, visão opcional (remota só com consentimento) e revisão do usuário antes de virar lançamento.
+  - Mais bancos com tutorial (PicPay e Mercado Pago testados; Inter, C6 e Itaú experimentais) e chat respondendo sobre contas, parcelas e dívidas do usuário.
+  - Benchmark de OCR, VLM local e VLM remota em 40 documentos e 20 cenários de chat ([Histórico de Resultados](../pesquisa/resultados.md#11-semana-5-motores-de-leitura-e-chat-com-os-dados-do-usuario)): abstenção em 100% dos ilegíveis; acerto por campo de 82,5% e 77,2%, abaixo da meta de 90% (os erros são espaço e acento em nomes; os números acertam 100%); 32 de 32 valores certos no cálculo do chat.
+  - Homologação ([#100](https://github.com/moonshinerd/trokim/issues/100)) no Chrome emulando um Pixel 7, com 26 capturas; entrega pela tag `entrega-5`.
+- **Pendências assumidas:** APK em aparelho Android físico; revisão humana cega; repetição das execuções; datas no formato brasileiro ainda retidas pelo validador. Não houve reunião de validação, então não há ata desta semana.
+
+---
+
+### Checkpoint da Semana 6 — Integração Completa (30/11/2026 a 04/12/2026)
+- **Status:** <span class="badge-must">Concluído</span>
+- **Decisões arquiteturais:** [ADR 0024](../adr/0024-persistencia-local-e-backup-criptografado.md) (persistência local e backup cifrado) e [ADR 0025](../adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md) (armazenamento no aparelho e API sem estado).
+- **Resultados Consolidados:**
+  - Aplicação ponta a ponta (Flutter + FastAPI + RAG + banco vetorial + multiagente + multimodal), consolidada na `main` pelos PRs #121, #122 e #123 ([Planejamento](../planejamento.md#8-semana-6-integracao-completa-concluida)).
+  - Biblioteca financeira cifrada no aparelho com AES-256-GCM, restaurada à API ao abrir o app ([#104](https://github.com/moonshinerd/trokim/issues/104)).
+  - CI verde nos quatro jobs (API, pesquisa, aplicativo e documentação).
+- **Pendências assumidas:** a [#105](https://github.com/moonshinerd/trokim/issues/105) (pendências de pesquisa herdadas da Semana 4) e a homologação em aparelho físico passaram para a Semana 7. Não houve reunião de validação, então não há ata desta semana.
+
+---
+
+### Checkpoint da Semana 7 — Testes e Refinamento (07/12/2026 a 11/12/2026)
+- **Status:** código, relatório e release concluídos; apresentação final a realizar
+- **Planejamento:** épico [#125](https://github.com/moonshinerd/trokim/issues/125), com a Fase 1 ([#126](https://github.com/moonshinerd/trokim/issues/126) a [#133](https://github.com/moonshinerd/trokim/issues/133) e a herdada [#105](https://github.com/moonshinerd/trokim/issues/105)) e a Fase 2 ([#134](https://github.com/moonshinerd/trokim/issues/134) a [#137](https://github.com/moonshinerd/trokim/issues/137)), todas fechadas. Detalhes em [Planejamento](../planejamento.md#9-semana-7-testes-e-refinamento-entrega-final).
+- **Decisões arquiteturais:** [ADR 0027](../adr/0027-cenarios-health-e-modo-degradado.md) (cenários, health e modo degradado) e [ADR 0028](../adr/0028-biblioteca-de-demonstracao-isolada.md) (biblioteca de demonstração isolada).
+- **Resultados Consolidados:**
+  - Homologação do APK de release num Galaxy `SM-S721B` ([#127](https://github.com/moonshinerd/trokim/issues/127)), avaliação final consolidada ([#128](https://github.com/moonshinerd/trokim/issues/128), [tabela final](../pesquisa/resultados.md#12-semana-7-avaliacao-final-consolidada)), [Segurança, privacidade e riscos](../seguranca-e-riscos.md) ([#129](https://github.com/moonshinerd/trokim/issues/129)), cenários orçamentários ([#130](https://github.com/moonshinerd/trokim/issues/130)), primeira abertura e estado offline ([#131](https://github.com/moonshinerd/trokim/issues/131)), `make up` com health detalhado e modo degradado ([#132](https://github.com/moonshinerd/trokim/issues/132)) e modo demonstração ([#133](https://github.com/moonshinerd/trokim/issues/133)).
+  - [Relatório final](../relatorio-final.md), [roteiro e plano B da apresentação](../roteiro-apresentacao.md) e revisão geral do MkDocs.
+  - Release [`v1.0.0`](https://github.com/moonshinerd/trokim/releases/tag/v1.0.0) em 07/12/2026, validada em clone limpo (API 890 testes, pesquisa 293, app 341), com APK, relatório em PDF e vídeo de reserva.
+- **Pendências assumidas:** a apresentação final e os dois ensaios cronometrados ainda não aconteceram; a homologação da instalação por pessoa de fora do projeto e a revisão humana cega ficaram como limitações aceitas, sem issue. Não houve reunião de validação, então não há ata desta semana.
