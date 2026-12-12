@@ -14,7 +14,7 @@ O desenvolvimento do **Trokim** segue a metodologia **Challenge Based Learning (
 | **Semana 4** | Sistema multiagentes | Primeiro protótipo multiagente (Research, Analysis, Validation e Communication Agent) | <span class="badge-must">Concluída</span> | 16/11 a 20/11 |
 | **Semana 5** | Multimodalidade | Assistente multimodal (leitura de faturas PDF, extratos e comprovantes em imagem) | <span class="badge-must">Concluída</span> (homologada no Chrome emulando Android; aparelho físico na Semana 7) | 23/11 a 27/11 |
 | **Semana 6** | Integração completa | Aplicação funcional ponta a ponta (Flutter + FastAPI + RAG + Banco Vetorial + Multiagente + Multimodal + biblioteca cifrada no aparelho) | <span class="badge-must">Concluída</span> | 30/11 a 04/12 |
-| **Semana 7** | Testes e refinamento | Apresentação final, relatório final e entrega consolidada do projeto e repositório | Release `v1.0.0` publicada; ensaios da apresentação pendentes | 07/12 a 11/12 |
+| **Semana 7** | Testes e refinamento | Apresentação final, relatório final e entrega consolidada do projeto e repositório | Código, relatório e release `v1.0.0` concluídos (07/12); apresentação final e ensaios a realizar | 07/12 a 11/12 |
 
 ---
 
@@ -340,14 +340,7 @@ Cada issue exige a atualização do MkDocs **no mesmo PR** (regra do `AGENTS.md`
 
 **Armazenamento no aparelho e API sem estado (já em `main`):** o aparelho guarda a biblioteca cifrada e a API a mantém só em memória ([ADR 0025](adr/0025-armazenamento-no-aparelho-e-api-sem-estado.md), [#104](https://github.com/moonshinerd/trokim/issues/104)).
 
-<<<<<<< HEAD
-**Encaminhado para a Semana 6** (milestone "Semana 6 — Integração Completa"): a
-[#105](https://github.com/moonshinerd/trokim/issues/105) cobre paráfrase verificada, política de
-escopo e revisão humana. As novas regras e testes estão implementados na branch da issue.
-As rodadas com modelos reais e a revisão cega serão registradas no [Histórico de Resultados](pesquisa/resultados.md).
-=======
 **Encaminhado para a Semana 6 e herdado pela Semana 7:** as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados ([#105](https://github.com/moonshinerd/trokim/issues/105)) — passaram a integrar a milestone da Semana 7.
->>>>>>> origin/main
 
 ### Revisão da captura de documentos (#91)
 
@@ -574,8 +567,12 @@ flowchart TD
 | [#130](https://github.com/moonshinerd/trokim/issues/130) | API e mobile: simulação e comparação de cenários orçamentários (RF08) ponta a ponta | @moonshinerd | 1 | **Não-bloqueante** |
 | [#131](https://github.com/moonshinerd/trokim/issues/131) | Mobile: onboarding de primeira abertura, teste de conexão com a API e estado offline | @gabrielcrzojo | 1 | **Não-bloqueante** |
 | [#132](https://github.com/moonshinerd/trokim/issues/132) | API: subida com um comando (`make up`), health detalhado e modo degradado sem LLM | @moonshinerd | 1 | **Não-bloqueante** |
-| [#133](https://github.com/moonshinerd/trokim/issues/133) | [Modo demonstração e guia de instalação](instalacao.md), com [homologação em aparelho pendente](instalacao-validacao.md) | @gabrielcrzojo | 1 | **Não-bloqueante** |
+| [#133](https://github.com/moonshinerd/trokim/issues/133) | [Modo demonstração e guia de instalação](instalacao.md), com [homologação por pessoa de fora não executada](instalacao-validacao.md) (limitação aceita) | @gabrielcrzojo | 1 | **Não-bloqueante** |
 | [#105](https://github.com/moonshinerd/trokim/issues/105) | Research (herdada): paráfrase verificada, recusa de previsão de preço e revisão humana | @gabrielcrzojo | 1 | **Não-bloqueante** (P2) |
+| [#134](https://github.com/moonshinerd/trokim/issues/134) | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129) e [#132](https://github.com/moonshinerd/trokim/issues/132)** |
+| [#135](https://github.com/moonshinerd/trokim/issues/135) | Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B | @gabrielcrzojo | 2 | **Bloqueada por [#127](https://github.com/moonshinerd/trokim/issues/127), [#128](https://github.com/moonshinerd/trokim/issues/128) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
+| [#136](https://github.com/moonshinerd/trokim/issues/136) | Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final | @moonshinerd | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#130](https://github.com/moonshinerd/trokim/issues/130), [#131](https://github.com/moonshinerd/trokim/issues/131), [#132](https://github.com/moonshinerd/trokim/issues/132) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
+| [#137](https://github.com/moonshinerd/trokim/issues/137) | Chore: congelamento, clone limpo e release `v1.0.0` | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por todas as demais da Semana 7** |
 
 **Estado em 04/12/2026 (entrega do PR #139).** Entregues: #127 (homologação em Galaxy `SM-S721B` com o APK de
 release, registro em [`mobile/VALIDACAO_ENTREGA_FINAL.md`](https://github.com/moonshinerd/trokim/blob/main/mobile/VALIDACAO_ENTREGA_FINAL.md);
@@ -590,10 +587,8 @@ Suítes verdes juntas: 866 testes na API, 285 em pesquisa e 341 no app.
 **#132 (fechada em 04/12/2026).** `make up` validado em clone limpo com o Docker: a API sobe em `:8000` com os seis componentes do `/health` informando o estado. A validação achou um defeito: o índice vetorial não era gerado no contêiner (`vector_store` indisponível); o `deploy/entrypoint.sh` agora o gera na primeira subida.
 
 **#137 (07/12/2026).** Congelamento e release [`v1.0.0`](https://github.com/moonshinerd/trokim/releases/tag/v1.0.0). Clone limpo do GitHub (commit `9d58ada`) num diretório novo, seguindo só o README: `make build` (que roda o `make setup`), `make test` (API 890 passados e 3 pulados; pesquisa 293 e 1), `make docs-build`, `flutter test` (341) e `make up` verdes. O `/health` respondeu `healthy`, com `api`, `database`, `vector_store` e `ocr` em `ok`, `language_model` indisponível (sem Ollama) e `vision` desligada. O `make lint` falhou em três avisos `info` do `flutter analyze`, que o CI não trata como erro (`--no-fatal-infos`) e o Makefile trata: corrigidos neste PR, o lint passa nos dois. A release traz o APK, o relatório final em PDF e o vídeo de reserva da [apresentação](roteiro-apresentacao.md#registro-dos-ensaios-e-da-release), gravado com `roteiro_web.py --video`. O que não coube nas sete semanas ficou como limitação aceita e documentada no [relatório final](relatorio-final.md) e em [Segurança, privacidade e riscos](seguranca-e-riscos.md), sem issue aberta. Os dois ensaios cronometrados da apresentação seguem com a equipe.
-| [#134](https://github.com/moonshinerd/trokim/issues/134) | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#128](https://github.com/moonshinerd/trokim/issues/128), [#129](https://github.com/moonshinerd/trokim/issues/129) e [#132](https://github.com/moonshinerd/trokim/issues/132)** |
-| [#135](https://github.com/moonshinerd/trokim/issues/135) | Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B | @gabrielcrzojo | 2 | **Bloqueada por [#127](https://github.com/moonshinerd/trokim/issues/127), [#128](https://github.com/moonshinerd/trokim/issues/128) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
-| [#136](https://github.com/moonshinerd/trokim/issues/136) | Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final | @moonshinerd | 2 | **Bloqueada por [#126](https://github.com/moonshinerd/trokim/issues/126), [#130](https://github.com/moonshinerd/trokim/issues/130), [#131](https://github.com/moonshinerd/trokim/issues/131), [#132](https://github.com/moonshinerd/trokim/issues/132) e [#133](https://github.com/moonshinerd/trokim/issues/133)** |
-| [#137](https://github.com/moonshinerd/trokim/issues/137) | Chore: congelamento, clone limpo e release `v1.0.0` | @moonshinerd, @gabrielcrzojo | 2 | **Bloqueada por todas as demais da Semana 7** |
+
+**Fechamento (12/12/2026).** Todas as issues da milestone estão fechadas e não há PR aberto. Depois da tag `v1.0.0` só mudou documentação, então os números do clone limpo continuam valendo. A apresentação final e os dois ensaios cronometrados ainda não aconteceram: a [tabela de ensaios](roteiro-apresentacao.md#registro-dos-ensaios-e-da-release) fica para ser preenchida depois deles. A homologação da instalação por uma pessoa de fora do projeto não foi executada e ficou como limitação aceita ([registro](instalacao-validacao.md)).
 
 ### 9.3 MkDocs sempre atualizado
 

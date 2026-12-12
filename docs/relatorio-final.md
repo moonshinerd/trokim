@@ -172,7 +172,7 @@ aparelho. **Não foram cobertos** a foto pela câmera, o modo avião e os extrat
 Mercado Pago. Registro em [`mobile/VALIDACAO_ENTREGA_FINAL.md`](https://github.com/moonshinerd/trokim/blob/main/mobile/VALIDACAO_ENTREGA_FINAL.md).
 A primeira abertura, o teste de conexão e o banner de API fora (#131) foram verificados no Chrome
 emulando um Pixel 7, e o `make up` (#132) em clone limpo com Docker. A instalação de ponta a ponta
-em Android limpo pelo [guia](instalacao.md) segue pendente ([registro](instalacao-validacao.md)).
+em Android limpo pelo [guia](instalacao.md), por alguém de fora do projeto, não foi executada e ficou como limitação aceita ([registro](instalacao-validacao.md)).
 
 ## 9. Lições aprendidas
 

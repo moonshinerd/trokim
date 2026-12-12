@@ -1,15 +1,23 @@
 # Homologação da instalação sem loja
 
-Roteiro da [issue #133](https://github.com/moonshinerd/trokim/issues/133). A validação final
-usa o APK de release da [issue #127](https://github.com/moonshinerd/trokim/issues/127) em um
-Android sem instalação anterior do Trokim. A pessoa que executa o roteiro deve usar apenas
+Roteiro da [issue #133](https://github.com/moonshinerd/trokim/issues/133) para validar a
+instalação num Android sem instalação anterior do Trokim, com o APK de release da
+[issue #127](https://github.com/moonshinerd/trokim/issues/127). Quem executa o roteiro usa apenas
 o [guia de instalação](instalacao.md).
+
+!!! warning "Não executado na versão 1.0.0 (limitação aceita)"
+    A execução por uma pessoa de fora do projeto, num aparelho limpo, não coube nas sete semanas
+    e ficou registrada como limitação aceita no [relatório final](relatorio-final.md) e em
+    [Segurança, privacidade e riscos](seguranca-e-riscos.md), sem issue aberta. O mais próximo
+    disso foi a homologação da #127, feita pela equipe em 04/12/2026 num Galaxy `SM-S721B` com o
+    APK de release ([registro](https://github.com/moonshinerd/trokim/blob/main/mobile/VALIDACAO_ENTREGA_FINAL.md)),
+    e a verificação local abaixo. O roteiro fica como está para quem quiser repeti-lo.
 
 | Registro | Estado |
 | --- | --- |
-| Data, modelo do aparelho e versão do Android | Pendente |
-| Arquivo e versão do APK | Pendente |
-| Pessoa sem participação no projeto | Pendente |
+| Data, modelo do aparelho e versão do Android | Não executado |
+| Arquivo e versão do APK | Não executado |
+| Pessoa sem participação no projeto | Não executado |
 
 - [ ] Baixar e instalar o APK, conceder a permissão solicitada pelo Android e abrir o Trokim.
 - [ ] Conferir o nome, o ícone, a versão 1.0.0 e a tela de licenças.
@@ -24,7 +32,7 @@ o [guia de instalação](instalacao.md).
   da biblioteca pessoal são os mesmos.
 - [ ] Registrar o resultado por passo e qualquer trecho do guia que exigiu ajuda.
 
-**Resultado em aparelho físico:** pendente de execução.
+**Resultado deste roteiro:** não executado na versão 1.0.0.
 
 ## Verificação local em 04/12/2026
 
