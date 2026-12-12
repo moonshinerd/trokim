@@ -273,14 +273,20 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../instalacao/" class="md-tabs__link">
-        
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../instalacao/" class="md-tabs__link">
+          
   
   Instalação no Android
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -684,9 +690,27 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../instalacao/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -699,7 +723,78 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Instalação no Android
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guia de instalação
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacao-validacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Homologação da instalação
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -2967,7 +3062,7 @@
 <ul>
 <li><strong>Segredos e dados reais no repositório e no histórico:</strong> <strong>nenhum achado</strong>. Todas as ocorrências de padrão de CPF correspondem exclusivamente a valores sintéticos de teste (<code>000.000.000-00</code>, <code>123.456.789-00</code> e <code>123.456.789-09</code>); nenhum segredo (<code>sk-</code>, <code>sk-or-v1-</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, chaves privadas) ou extrato real foi encontrado na árvore atual nem no histórico Git.</li>
 <li><strong>Achados críticos ou altos abertos:</strong> <strong>0</strong>.</li>
-<li><strong>Achados médios e baixos registrados:</strong> 5 itens (1 dependência transitiva Python com CVEs em <code>filelock 3.32.7</code>, política de CORS permissiva para uso local, ausência de teto explícito de bytes em <code>/v1/transactions/upload</code>, <code>flutter pub outdated</code> indisponível no ambiente da auditoria e ausência de arquivo <code>LICENSE</code> na raiz). Todos estão detalhados na <a href="#3-achados-e-severidade">Seção 3</a>.</li>
+<li><strong>Achados médios e baixos registrados:</strong> 5 itens (1 dependência transitiva Python com CVEs em <code>filelock 3.32.7</code>, política de CORS permissiva para uso local, ausência de teto explícito de bytes em <code>/v1/transactions/upload</code>, <code>flutter pub outdated</code> indisponível no ambiente da auditoria e ausência de arquivo <code>LICENSE</code> na raiz, corrigida depois da release com a licença MIT). Todos estão detalhados na <a href="#3-achados-e-severidade">Seção 3</a>.</li>
 <li><strong>Fronteira de privacidade:</strong> verificada conforme as <a href="../adr/0002-fastapi-sqlite-local/">ADRs 0002</a>, <a href="../adr/0021-visao-e-ocr-modulares/">0021</a>, <a href="../adr/0023-contexto-do-usuario-no-chat/">0023</a>, <a href="../adr/0024-persistencia-local-e-backup-criptografado/">0024</a> e <a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">0025</a>.</li>
 </ul>
 <hr />
@@ -3066,7 +3161,7 @@
 <td>Ausência de arquivo <code>LICENSE</code> na raiz do repositório</td>
 <td style="text-align: center;"><strong>Baixa</strong></td>
 <td>Raiz do repositório sem <code>LICENSE</code>; arte da mascote sob <strong>CC0</strong> e fonte <em>Plus Jakarta Sans</em> sob <strong>SIL OFL 1.1</strong> (<a href="../referencias/#6-creditos-de-arte">Referências</a>, RNF11 atendido)</td>
-<td><strong>Aberto:</strong> já sinalizado no rodapé do <code>README.md</code>. A escolha da licença é decisão da equipe e ficou fora da <code>v1.0.0</code>, como limitação aceita no prazo do projeto.</td>
+<td><strong>Corrigido em 12/12/2026:</strong> o código passou a ser distribuído sob a <a href="https://github.com/moonshinerd/trokim/blob/main/LICENSE">licença MIT</a>, por decisão da equipe; a arte e as fontes mantêm suas licenças próprias. A release <code>v1.0.0</code> foi publicada antes do arquivo.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>SEC-06</strong></td>
