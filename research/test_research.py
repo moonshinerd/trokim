@@ -171,5 +171,8 @@ def test_snapshots_correspondem_ao_codigo_e_ao_gabarito():
         saved = json.loads((ROOT / "rag_benchmark/results" / filename).read_text())
         for key in ("questions_sha256", "corpus_sha256", "service_sha256", "evaluator_sha256"):
             assert saved["provenance"][key] == current["provenance"][key]
+        # O baseline é o controle sem política de escopo (--retrieval-only).
+        policy = "RAGService" if filename == "current.json" else "RetrievalOnlyRAG"
+        assert saved["provenance"]["policy"] == policy
     saved_current = json.loads((ROOT / "rag_benchmark/results/current.json").read_text())
     assert saved_current["metrics"] == pytest.approx(current["metrics"])

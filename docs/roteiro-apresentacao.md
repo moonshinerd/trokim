@@ -2,19 +2,32 @@
 
 [Apresentação navegável](apresentacao.md) · [Issue #135](https://github.com/moonshinerd/trokim/issues/135)
 
-A apresentação dura **7 minutos**, incluindo 20 segundos de margem. Victor, líder, apresenta
-a arquitetura, interpreta as métricas e conduz as respostas técnicas à banca. Gabriel,
-vice-líder, opera a demonstração e aciona o plano B se necessário.
+A apresentação dura **15 minutos**, incluindo cerca de 40 segundos de margem no encerramento. O vídeo da
+demonstração fica no último slide e não conta nesse tempo. O deck tem 25 slides: 1 a 20 são a
+apresentação, 21 a 24 são apoio para perguntas e o 25 é o vídeo. A fala completa e a fonte de cada
+número estão nas notas do apresentador.
 
-| Tempo | Pessoa | Fala e ação |
-| --- | --- | --- |
-| 0:00–0:45 | Rebeca | “Quem usa vários cartões e contas precisa juntar informações antes de decidir o que pode gastar.” Leia a Essential Question na tela e conclua com “O Trokim reúne os lançamentos e ajuda a entender os gastos e planejar o orçamento.” |
-| 0:45–2:00 | Victor | “A biblioteca fica cifrada no celular e a API local processa os dados em memória nessa instalação. O código calcula os valores. O RAG recupera trechos institucionais, e o validador verifica se os números da resposta têm suporte.” Explique como a trilha permite conferir cada consulta. |
-| 2:00–3:05 | Gabriel | “Vou consultar as parcelas da biblioteca fictícia. Aqui está a trilha do cálculo.” Mostre a consulta em texto e abra a trilha. |
-| 3:05–5:00 | Luiz | “O app lê o Pix sintético e abre a revisão. Quando a foto está ilegível, ele pede outra.” Narre os dois casos enquanto Gabriel opera o aparelho. |
-| 5:00–6:05 | Victor | “A recuperação superou a meta, mas a leitura exata dos campos do OCR ficou abaixo dela. O sistema calculou corretamente 32 valores no ensaio de chat. Desses, 25 chegaram às respostas.” Explique que o ensaio observou zero números inventados na resposta final e que a taxa de alucinação em uso geral segue em aberto. |
-| 6:05–6:40 | Zaine | “Os ensaios usaram dados sintéticos. Aprendemos que vale medir quantos valores chegam à resposta, além de medir quantos o código calcula corretamente. Vamos medir a completude das respostas em mais casos e avaliar com usuários se o app ajuda no planejamento.” |
-| 6:40–7:00 | Gabriel | Use a margem para absorver atrasos e passe a palavra à banca. |
+Victor, líder, apresenta a arquitetura, interpreta as métricas e conduz as respostas técnicas à
+banca. Gabriel, vice-líder, opera a demonstração e aciona o plano B se necessário.
+
+| Tempo | Slides | Pessoa | Fala e ação |
+| --- | :---: | --- | --- |
+| 0:00–1:10 | 1 a 3 | Rebeca | Apresente a equipe e o problema: “Quem usa várias contas e cartões precisa juntar informações antes de decidir o que pode gastar.” Leia a Essential Question na tela. |
+| 1:10–2:50 | 4 e 5 | Victor | Mostre a solução e a arquitetura: a biblioteca fica cifrada no celular, a API local processa em memória, o código calcula, o RAG recupera trechos institucionais e o validador verifica se os números têm suporte. |
+| 2:50–3:55 | 6 | Gabriel | “Vou consultar as parcelas da biblioteca fictícia. Aqui está a trilha do cálculo.” |
+| 3:55–5:50 | 7 e 8 | Luiz | “O app lê o Pix sintético e abre a revisão. Quando a foto está ilegível, ele pede outra.” Narre os dois casos enquanto Gabriel opera o aparelho. |
+| 5:50–6:50 | 9 | Victor | Explique [por que estas métricas](apresentacao.md#por-que-estas-metricas): cada uma cobre um jeito diferente de errar, e as metas são escolhas da equipe. |
+| 6:50–7:20 | 10 | Zaine | Resuma os ensaios: 61 perguntas de busca, 30 comparadas, 20 cenários multiagente, 40 documentos, 20 perguntas com extrato e 120 respostas revisadas. |
+| 7:20–8:50 | 11 e 12 | Victor | A recuperação passou da meta e a leitura exata dos campos do OCR ficou abaixo. A regra de escopo levou a recusa correta de 35% para 100%. |
+| 8:50–10:20 | 13 e 14 | Gabriel | O sistema calculou 32 de 32 valores, 25 chegaram às respostas e nenhum foi inventado. Com fontes e regras, a inconsistência caiu de 76,7% para 39,1%; o multiagente não superou o fluxo estruturado. |
+| 10:20–11:05 | 15 | Rebeca | Conte a revisão de 120 respostas e avise que a amostra concentra casos já sinalizados, portanto não é taxa geral de erro. |
+| 11:05–11:45 | 16 | Luiz | Valor, total, data e vencimento acertaram todos; os erros estão nos nomes de banco e favorecido. |
+| 11:45–12:30 | 17 | Victor | Mostre os três defeitos que o próprio benchmark achou e as correções. |
+| 12:30–13:20 | 18 | Rebeca | Das seis hipóteses, três se sustentam, uma tem ressalva e duas não se sustentam. |
+| 13:20–14:20 | 19 | Zaine | Limites e próximos passos: chat e OCR medidos só com dados sintéticos, sem avaliação com usuários e sem revisão humana das três rodadas finais. |
+| 14:20–15:00 | 20 | Gabriel | Encerre, use a margem para absorver atrasos e passe a palavra à banca. |
+
+Se houver atraso, pule primeiro o slide 17 e depois o 12.
 
 ## Demonstração
 
@@ -29,9 +42,9 @@ modo degradado no mesmo computador e com o mesmo APK que serão usados na banca.
 
 | Tempo | Faça | Confira |
 | --- | --- | --- |
-| 2:00–3:05 | Em **Ajustes → Demonstração**, toque em **Carregar demonstração**, **Conversar com o assistente** e **Parcelas a pagar**. Abra **Como cheguei a essa resposta**. | A sessão mostra **Dados fictícios**. A resposta esperada no cenário registrado é R$ 95,00 em parcelas, com a trilha do cálculo. [Verificação da instalação](instalacao-validacao.md#verificacao-local-em-04122026) |
-| 3:05–4:15 | Feche a trilha, toque em **Voltar aos dados de demonstração** e em **Limpar demonstração**. Abra o leitor em **Extratos → Fotografar ou escolher documento**. Selecione `D02.png`, mantenha **OCR local** e toque em **Ler documento**. | Mostre R$ 546,40 e revise o favorecido para “Pessoa Exemplo Alfa” caso o OCR junte os espaços. Termine na revisão. [Homologação do OCR](planejamento.md#75-homologacao-da-entrega-5-100) |
-| 4:15–5:00 | Volte ao leitor e selecione `D32.png` com **OCR local**. | O app pede nova foto, sem campos para confirmar. [Homologação do OCR](planejamento.md#75-homologacao-da-entrega-5-100) |
+| 2:50–3:55 | Em **Ajustes → Demonstração**, toque em **Carregar demonstração**, **Conversar com o assistente** e **Parcelas a pagar**. Abra **Como cheguei a essa resposta**. | A sessão mostra **Dados fictícios**. A resposta esperada no cenário registrado é R$ 95,00 em parcelas, com a trilha do cálculo. [Verificação da instalação](instalacao-validacao.md#verificacao-local-em-04122026) |
+| 3:55–5:05 | Feche a trilha, toque em **Voltar aos dados de demonstração** e em **Limpar demonstração**. Abra o leitor em **Extratos → Fotografar ou escolher documento**. Selecione `D02.png`, mantenha **OCR local** e toque em **Ler documento**. | Mostre R$ 546,40 e revise o favorecido para “Pessoa Exemplo Alfa” caso o OCR junte os espaços. Termine na revisão. [Homologação do OCR](planejamento.md#75-homologacao-da-entrega-5-100) |
+| 5:05–5:50 | Volte ao leitor e selecione `D32.png` com **OCR local**. | O app pede nova foto, sem campos para confirmar. [Homologação do OCR](planejamento.md#75-homologacao-da-entrega-5-100) |
 
 Os passos demonstram consulta por texto, cálculo com trilha, revisão de foto e abstenção
 (RF27, RF28, RF30 e RF35). A abertura explica o problema
@@ -43,7 +56,7 @@ delimita a avaliação de planejamento (GQ13). [Requisitos](requisitos.md) ·
 
 - **Internet indisponível.** Continue com o APK, o contêiner pré-construído, OCR local e chat
   em modo degradado. Confirme que o endereço salvo é o da rede local.
-- **API, espelhamento ou passo bloqueado por 15 segundos.** Abra o MP4 local já posicionado no
+- **API, espelhamento ou passo bloqueado por 15 segundos.** Abra o MP4 local, ou o slide 25, já posicionado no
   primeiro passo que falhou. O vídeo deve caber nos três minutos da demonstração e exibir dados
   sintéticos, versão do APK, chat com trilha, foto legível e recusa da foto ilegível.
 - **Vídeo indisponível.** Use, na ordem, as capturas abaixo e descreva o resultado esperado. A
@@ -71,7 +84,7 @@ delimita a avaliação de planejamento (GQ13). [Requisitos](requisitos.md) ·
 
 Execute o percurso completo duas vezes e preencha uma linha por execução, inclusive
 quando houver falha. No segundo ensaio, desligue a internet e force a troca para o plano B
-desligando a API durante a demonstração. Cronometre da primeira fala ao encerramento. O limite é de 7 minutos em cada ensaio.
+desligando a API durante a demonstração. Cronometre da primeira fala ao encerramento. O limite é de 15 minutos em cada ensaio, sem contar o vídeo.
 
 | Ensaio | Condição | Data, equipe, APK e commit | Duração | Resultado e evidência |
 | --- | --- | --- | --- | --- |
