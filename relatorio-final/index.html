@@ -3350,7 +3350,9 @@ detalhe está no <a href="../arquitetura/mapa-do-sistema/">Mapa do Sistema</a>.<
 </table>
 <h2 id="6-metodologia-de-avaliacao">6. Metodologia de avaliação<a class="headerlink" href="#6-metodologia-de-avaliacao" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Dados 100% sintéticos</strong> (<code>research/synthetic_data/</code>), sem extrato real no repositório.</li>
+<li><strong>Dados sintéticos</strong> (<code>research/synthetic_data/</code>) em todos os benchmarks versionados, sem extrato
+  real no repositório. A exceção é a categorização, medida também com 105 gastos reais de um
+  integrante, só na própria máquina (<a href="../adr/0020-categorizacao-por-cnae/">ADR 0020</a>).</li>
 <li><strong>Quatro benchmarks versionados</strong>, cada execução com data, modelo e arquivos de resposta
   originais: recuperação RAG, comparação LLM x RAG (30 casos), multiagente (20 cenários) e
   multimodal (documentos legíveis e ilegíveis, e chat com os dados).</li>
@@ -3393,8 +3395,8 @@ detalhe está no <a href="../arquitetura/mapa-do-sistema/">Mapa do Sistema</a>.<
 <td style="text-align: center;">Sim</td>
 </tr>
 <tr>
-<td>Latência de recuperação</td>
-<td style="text-align: center;">≤ 50 ms</td>
+<td>Latência de recuperação (RNF04)</td>
+<td style="text-align: center;">&lt; 100 ms</td>
 <td style="text-align: center;"><strong>12,4 ms</strong></td>
 <td style="text-align: center;">Sim</td>
 </tr>
@@ -3435,10 +3437,16 @@ detalhe está no <a href="../arquitetura/mapa-do-sistema/">Mapa do Sistema</a>.<
 <td style="text-align: center;">Sim, com ressalva</td>
 </tr>
 <tr>
-<td>Alucinação <strong>confirmada</strong> por revisão humana na nova série</td>
+<td>Alucinação <strong>confirmada</strong> por revisão humana, três rodadas finais</td>
 <td style="text-align: center;">0%</td>
 <td style="text-align: center;"><strong>Não revisada</strong></td>
 <td style="text-align: center;">Pendente</td>
+</tr>
+<tr>
+<td>Revisão humana das duas rodadas do #105 (120 respostas, amostra com peso nas sinalizadas)</td>
+<td style="text-align: center;">sem meta; informativo</td>
+<td style="text-align: center;">multiagente <strong>46 de 46</strong> aprovadas; estruturado 5 de 22; RAG ingênuo 5 de 19; LLM pura 3 de 33 (<a href="../pesquisa/resultados/#auditoria-manual-parafrase-verificada-issue-105">auditoria</a>)</td>
+<td style="text-align: center;">—</td>
 </tr>
 <tr>
 <td>Testes automatizados</td>
@@ -3499,7 +3507,7 @@ e em <a href="../pesquisa/matrizes/">Matrizes</a>: nenhum achado crítico ou alt
 <tr>
 <td>Dados sintéticos e uma única equipe revisando</td>
 <td>Resultado pode não generalizar</td>
-<td>Dito em cada execução; revisão humana cega pendente</td>
+<td>Dito em cada execução; revisão humana feita em 120 respostas do #105 e pendente nas três rodadas finais</td>
 </tr>
 <tr>
 <td>Estimativa de cenários pela média</td>
@@ -3510,11 +3518,6 @@ e em <a href="../pesquisa/matrizes/">Matrizes</a>: nenhum achado crítico ou alt
 <td>Sem avaliação com usuários reais</td>
 <td><strong>GQ13 não medida</strong></td>
 <td>Trabalho futuro</td>
-</tr>
-<tr>
-<td>Release <code>v1.0.0</code> publicada sem arquivo de licença</td>
-<td>Reuso incerto da versão da tag</td>
-<td>Licença MIT adicionada à <code>main</code> em 12/12/2026</td>
 </tr>
 <tr>
 <td>Dependência transitiva (<code>filelock</code>) com CVEs</td>
@@ -3546,7 +3549,7 @@ em Android limpo pelo <a href="../instalacao/">guia</a>, por alguém de fora do 
 </ol>
 <h2 id="10-trabalhos-futuros">10. Trabalhos futuros<a class="headerlink" href="#10-trabalhos-futuros" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Avaliação com usuários reais e revisão humana cega (GQ13).</li>
+<li>Avaliação com usuários reais (GQ13) e revisão humana das três rodadas finais.</li>
 <li>Arquivos reais dos bancos experimentais e mais perfis.</li>
 <li>Hospedar a API fora do aparelho enviando só agregados.</li>
 <li>Recomendações personalizadas com validação (GQ08), mantendo a abstenção.</li>

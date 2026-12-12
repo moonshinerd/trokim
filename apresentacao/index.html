@@ -710,6 +710,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-estas-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Por que estas métricas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#painel-executivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Painel executivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -3006,6 +3034,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-estas-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Por que estas métricas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#painel-executivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Painel executivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -3064,7 +3120,7 @@
 
 <h1 id="trokim-apresentacao-final">Trokim — apresentação final<a class="headerlink" href="#trokim-apresentacao-final" title="Permanent link">&para;</a></h1>
 <p>Challenge 2 · TIC-IA 2026 · Qualidade de Vida</p>
-<p><a href="#1-problema">Percurso da apresentação</a> · <a href="#6-resultados">Painel executivo</a> · <a href="../roteiro-apresentacao/">Roteiro e plano B</a></p>
+<p><a href="#1-problema">Percurso da apresentação</a> · <a href="#6-resultados">Métricas e resultados</a> · <a href="../roteiro-apresentacao/">Roteiro e plano B</a></p>
 <h2 id="1-problema">1. Problema<a class="headerlink" href="#1-problema" title="Permanent link">&para;</a></h2>
 <p>Quem usa várias contas e cartões precisa juntar extratos e faturas para saber quanto gastou,
 quanto ainda deve e quanto pode reservar. Os formatos variam entre bancos e uma transferência
@@ -3104,7 +3160,61 @@ e cita fontes institucionais quando responde a perguntas de educação financeir
 </ol>
 <p><a href="../roteiro-apresentacao/#demonstracao">Passos, arquivos sintéticos e capturas de reserva</a></p>
 <h2 id="6-resultados">6. Resultados<a class="headerlink" href="#6-resultados" title="Permanent link">&para;</a></h2>
-<p>Painel executivo das execuções de 04/12/2026. A coluna de evidência indica o registro
+<h3 id="por-que-estas-metricas">Por que estas métricas<a class="headerlink" href="#por-que-estas-metricas" title="Permanent link">&para;</a></h3>
+<p>Um assistente financeiro erra de jeitos diferentes, e uma nota única esconderia qual parte falhou
+(<a href="../pesquisa/guiding-questions/">GQ11</a>). Cada métrica cobre um desses erros.</p>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Métrica</th>
+<th>Por que esta</th>
+<th style="text-align: right;">Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O trecho certo apareceu?</td>
+<td>Recall@3</td>
+<td>A resposta usa até três trechos; sem o certo entre eles, ela já nasce sem base</td>
+<td style="text-align: right;">≥ 90%</td>
+</tr>
+<tr>
+<td>A fonte sustenta a resposta?</td>
+<td>Resposta fundamentada</td>
+<td>Achar não basta: a primeira evidência usada precisa ser pertinente</td>
+<td style="text-align: right;">≥ 90%</td>
+</tr>
+<tr>
+<td>O sistema sabe recusar?</td>
+<td>Abstenção e foto ilegível</td>
+<td>Responder fora do escopo, ou sem conseguir ler, seria inventar</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>A conta está certa?</td>
+<td>Valor certo e valor inventado</td>
+<td>Um número falso leva a uma decisão errada sobre dinheiro</td>
+<td style="text-align: right;">100% e 0</td>
+</tr>
+<tr>
+<td>A foto foi lida direito?</td>
+<td>Campo exato do OCR</td>
+<td>É o critério mais rígido: um espaço ou acento trocado já conta como erro</td>
+<td style="text-align: right;">≥ 90%</td>
+</tr>
+<tr>
+<td>Usar fontes ajuda?</td>
+<td>Inconsistência factual</td>
+<td>Mesmas perguntas e mesmo modelo, com e sem fontes</td>
+<td style="text-align: right;">Menor que a LLM pura</td>
+</tr>
+</tbody>
+</table>
+<p>As metas são critérios de aceite escolhidos pela equipe, não valores tirados de um estudo.
+<a href="../requisitos/">Requisitos RNF02 e RNF09</a> · <a href="../adr/0006-curadoria-benchmark/">ADR 0006</a></p>
+<h3 id="painel-executivo">Painel executivo<a class="headerlink" href="#painel-executivo" title="Permanent link">&para;</a></h3>
+<p>Execuções de 04/12/2026. A coluna de evidência indica o registro
 correspondente na <a href="../pesquisa/resultados/#122-tabela-final-metricas-contra-as-metas">avaliação consolidada</a>.</p>
 <table>
 <thead>
@@ -3209,7 +3319,7 @@ correspondente na <a href="../pesquisa/resultados/#122-tabela-final-metricas-con
 </tbody>
 </table>
 <p>O zero de números inventados vale para as respostas finais do ensaio de chat com dados.
-A inconsistência factual usa uma aproximação lexical. A meta de zero alucinação confirmada permanece inconclusiva até a revisão humana da série. <a href="../pesquisa/resultados/#121-execucoes-registradas">Execuções registradas</a> ·
+A inconsistência factual usa uma aproximação lexical. A meta de zero alucinação confirmada permanece inconclusiva até a revisão humana das três rodadas finais. A <a href="../pesquisa/resultados/#auditoria-manual-parafrase-verificada-issue-105">auditoria da #105</a> leu 120 respostas de outras duas rodadas, com peso nas já sinalizadas. <a href="../pesquisa/resultados/#121-execucoes-registradas">Execuções registradas</a> ·
 <a href="../pesquisa/resultados/#125-ameacas-a-validade">Ameaças à validade</a></p>
 <h2 id="7-riscos-e-limitacoes">7. Riscos e limitações<a class="headerlink" href="#7-riscos-e-limitacoes" title="Permanent link">&para;</a></h2>
 <ul>

@@ -2954,55 +2954,109 @@
 
 <h1 id="roteiro-e-plano-b-da-apresentacao-final">Roteiro e plano B da apresentação final<a class="headerlink" href="#roteiro-e-plano-b-da-apresentacao-final" title="Permanent link">&para;</a></h1>
 <p><a href="../apresentacao/">Apresentação navegável</a> · <a href="https://github.com/moonshinerd/trokim/issues/135">Issue #135</a></p>
-<p>A apresentação dura <strong>7 minutos</strong>, incluindo 20 segundos de margem. Victor, líder, apresenta
-a arquitetura, interpreta as métricas e conduz as respostas técnicas à banca. Gabriel,
-vice-líder, opera a demonstração e aciona o plano B se necessário.</p>
+<p>A apresentação dura <strong>15 minutos</strong>, incluindo cerca de 40 segundos de margem no encerramento. O vídeo da
+demonstração fica no último slide e não conta nesse tempo. O deck tem 25 slides: 1 a 20 são a
+apresentação, 21 a 24 são apoio para perguntas e o 25 é o vídeo. A fala completa e a fonte de cada
+número estão nas notas do apresentador.</p>
+<p>Victor, líder, apresenta a arquitetura, interpreta as métricas e conduz as respostas técnicas à
+banca. Gabriel, vice-líder, opera a demonstração e aciona o plano B se necessário.</p>
 <table>
 <thead>
 <tr>
 <th>Tempo</th>
+<th style="text-align: center;">Slides</th>
 <th>Pessoa</th>
 <th>Fala e ação</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0:00–0:45</td>
+<td>0:00–1:10</td>
+<td style="text-align: center;">1 a 3</td>
 <td>Rebeca</td>
-<td>“Quem usa vários cartões e contas precisa juntar informações antes de decidir o que pode gastar.” Leia a Essential Question na tela e conclua com “O Trokim reúne os lançamentos e ajuda a entender os gastos e planejar o orçamento.”</td>
+<td>Apresente a equipe e o problema: “Quem usa várias contas e cartões precisa juntar informações antes de decidir o que pode gastar.” Leia a Essential Question na tela.</td>
 </tr>
 <tr>
-<td>0:45–2:00</td>
+<td>1:10–2:50</td>
+<td style="text-align: center;">4 e 5</td>
 <td>Victor</td>
-<td>“A biblioteca fica cifrada no celular e a API local processa os dados em memória nessa instalação. O código calcula os valores. O RAG recupera trechos institucionais, e o validador verifica se os números da resposta têm suporte.” Explique como a trilha permite conferir cada consulta.</td>
+<td>Mostre a solução e a arquitetura: a biblioteca fica cifrada no celular, a API local processa em memória, o código calcula, o RAG recupera trechos institucionais e o validador verifica se os números têm suporte.</td>
 </tr>
 <tr>
-<td>2:00–3:05</td>
+<td>2:50–3:55</td>
+<td style="text-align: center;">6</td>
 <td>Gabriel</td>
-<td>“Vou consultar as parcelas da biblioteca fictícia. Aqui está a trilha do cálculo.” Mostre a consulta em texto e abra a trilha.</td>
+<td>“Vou consultar as parcelas da biblioteca fictícia. Aqui está a trilha do cálculo.”</td>
 </tr>
 <tr>
-<td>3:05–5:00</td>
+<td>3:55–5:50</td>
+<td style="text-align: center;">7 e 8</td>
 <td>Luiz</td>
 <td>“O app lê o Pix sintético e abre a revisão. Quando a foto está ilegível, ele pede outra.” Narre os dois casos enquanto Gabriel opera o aparelho.</td>
 </tr>
 <tr>
-<td>5:00–6:05</td>
+<td>5:50–6:50</td>
+<td style="text-align: center;">9</td>
 <td>Victor</td>
-<td>“A recuperação superou a meta, mas a leitura exata dos campos do OCR ficou abaixo dela. O sistema calculou corretamente 32 valores no ensaio de chat. Desses, 25 chegaram às respostas.” Explique que o ensaio observou zero números inventados na resposta final e que a taxa de alucinação em uso geral segue em aberto.</td>
+<td>Explique <a href="../apresentacao/#por-que-estas-metricas">por que estas métricas</a>: cada uma cobre um jeito diferente de errar, e as metas são escolhas da equipe.</td>
 </tr>
 <tr>
-<td>6:05–6:40</td>
+<td>6:50–7:20</td>
+<td style="text-align: center;">10</td>
 <td>Zaine</td>
-<td>“Os ensaios usaram dados sintéticos. Aprendemos que vale medir quantos valores chegam à resposta, além de medir quantos o código calcula corretamente. Vamos medir a completude das respostas em mais casos e avaliar com usuários se o app ajuda no planejamento.”</td>
+<td>Resuma os ensaios: 61 perguntas de busca, 30 comparadas, 20 cenários multiagente, 40 documentos, 20 perguntas com extrato e 120 respostas revisadas.</td>
 </tr>
 <tr>
-<td>6:40–7:00</td>
+<td>7:20–8:50</td>
+<td style="text-align: center;">11 e 12</td>
+<td>Victor</td>
+<td>A recuperação passou da meta e a leitura exata dos campos do OCR ficou abaixo. A regra de escopo levou a recusa correta de 35% para 100%.</td>
+</tr>
+<tr>
+<td>8:50–10:20</td>
+<td style="text-align: center;">13 e 14</td>
 <td>Gabriel</td>
-<td>Use a margem para absorver atrasos e passe a palavra à banca.</td>
+<td>O sistema calculou 32 de 32 valores, 25 chegaram às respostas e nenhum foi inventado. Com fontes e regras, a inconsistência caiu de 76,7% para 39,1%; o multiagente não superou o fluxo estruturado.</td>
+</tr>
+<tr>
+<td>10:20–11:05</td>
+<td style="text-align: center;">15</td>
+<td>Rebeca</td>
+<td>Conte a revisão de 120 respostas e avise que a amostra concentra casos já sinalizados, portanto não é taxa geral de erro.</td>
+</tr>
+<tr>
+<td>11:05–11:45</td>
+<td style="text-align: center;">16</td>
+<td>Luiz</td>
+<td>Valor, total, data e vencimento acertaram todos; os erros estão nos nomes de banco e favorecido.</td>
+</tr>
+<tr>
+<td>11:45–12:30</td>
+<td style="text-align: center;">17</td>
+<td>Victor</td>
+<td>Mostre os três defeitos que o próprio benchmark achou e as correções.</td>
+</tr>
+<tr>
+<td>12:30–13:20</td>
+<td style="text-align: center;">18</td>
+<td>Rebeca</td>
+<td>Das seis hipóteses, três se sustentam, uma tem ressalva e duas não se sustentam.</td>
+</tr>
+<tr>
+<td>13:20–14:20</td>
+<td style="text-align: center;">19</td>
+<td>Zaine</td>
+<td>Limites e próximos passos: chat e OCR medidos só com dados sintéticos, sem avaliação com usuários e sem revisão humana das três rodadas finais.</td>
+</tr>
+<tr>
+<td>14:20–15:00</td>
+<td style="text-align: center;">20</td>
+<td>Gabriel</td>
+<td>Encerre, use a margem para absorver atrasos e passe a palavra à banca.</td>
 </tr>
 </tbody>
 </table>
+<p>Se houver atraso, pule primeiro o slide 17 e depois o 12.</p>
 <h2 id="demonstracao">Demonstração<a class="headerlink" href="#demonstracao" title="Permanent link">&para;</a></h2>
 <p>Prepare o APK correspondente ao código em um Android e copie os arquivos
 <code>research/synthetic_data/document_images/D02.png</code> e <code>D32.png</code> para Downloads.
@@ -3022,17 +3076,17 @@ modo degradado no mesmo computador e com o mesmo APK que serão usados na banca.
 </thead>
 <tbody>
 <tr>
-<td>2:00–3:05</td>
+<td>2:50–3:55</td>
 <td>Em <strong>Ajustes → Demonstração</strong>, toque em <strong>Carregar demonstração</strong>, <strong>Conversar com o assistente</strong> e <strong>Parcelas a pagar</strong>. Abra <strong>Como cheguei a essa resposta</strong>.</td>
 <td>A sessão mostra <strong>Dados fictícios</strong>. A resposta esperada no cenário registrado é R$ 95,00 em parcelas, com a trilha do cálculo. <a href="../instalacao-validacao/#verificacao-local-em-04122026">Verificação da instalação</a></td>
 </tr>
 <tr>
-<td>3:05–4:15</td>
+<td>3:55–5:05</td>
 <td>Feche a trilha, toque em <strong>Voltar aos dados de demonstração</strong> e em <strong>Limpar demonstração</strong>. Abra o leitor em <strong>Extratos → Fotografar ou escolher documento</strong>. Selecione <code>D02.png</code>, mantenha <strong>OCR local</strong> e toque em <strong>Ler documento</strong>.</td>
 <td>Mostre R$ 546,40 e revise o favorecido para “Pessoa Exemplo Alfa” caso o OCR junte os espaços. Termine na revisão. <a href="../planejamento/#75-homologacao-da-entrega-5-100">Homologação do OCR</a></td>
 </tr>
 <tr>
-<td>4:15–5:00</td>
+<td>5:05–5:50</td>
 <td>Volte ao leitor e selecione <code>D32.png</code> com <strong>OCR local</strong>.</td>
 <td>O app pede nova foto, sem campos para confirmar. <a href="../planejamento/#75-homologacao-da-entrega-5-100">Homologação do OCR</a></td>
 </tr>
@@ -3047,7 +3101,7 @@ delimita a avaliação de planejamento (GQ13). <a href="../requisitos/">Requisit
 <ul>
 <li><strong>Internet indisponível.</strong> Continue com o APK, o contêiner pré-construído, OCR local e chat
   em modo degradado. Confirme que o endereço salvo é o da rede local.</li>
-<li><strong>API, espelhamento ou passo bloqueado por 15 segundos.</strong> Abra o MP4 local já posicionado no
+<li><strong>API, espelhamento ou passo bloqueado por 15 segundos.</strong> Abra o MP4 local, ou o slide 25, já posicionado no
   primeiro passo que falhou. O vídeo deve caber nos três minutos da demonstração e exibir dados
   sintéticos, versão do APK, chat com trilha, foto legível e recusa da foto ilegível.</li>
 <li><strong>Vídeo indisponível.</strong> Use, na ordem, as capturas abaixo e descreva o resultado esperado. A
@@ -3096,7 +3150,7 @@ delimita a avaliação de planejamento (GQ13). <a href="../requisitos/">Requisit
 <h2 id="registro-dos-ensaios-e-da-release">Registro dos ensaios e da release<a class="headerlink" href="#registro-dos-ensaios-e-da-release" title="Permanent link">&para;</a></h2>
 <p>Execute o percurso completo duas vezes e preencha uma linha por execução, inclusive
 quando houver falha. No segundo ensaio, desligue a internet e force a troca para o plano B
-desligando a API durante a demonstração. Cronometre da primeira fala ao encerramento. O limite é de 7 minutos em cada ensaio.</p>
+desligando a API durante a demonstração. Cronometre da primeira fala ao encerramento. O limite é de 15 minutos em cada ensaio, sem contar o vídeo.</p>
 <table>
 <thead>
 <tr>
