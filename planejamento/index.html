@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/icon.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -3540,7 +3540,7 @@
 <td style="text-align: center;"><strong>Semana 7</strong></td>
 <td>Testes e refinamento</td>
 <td>Apresentação final, relatório final e entrega consolidada do projeto e repositório</td>
-<td style="text-align: center;">Release <code>v1.0.0</code> publicada; ensaios da apresentação pendentes</td>
+<td style="text-align: center;">Código, relatório e release <code>v1.0.0</code> concluídos (07/12); apresentação final e ensaios a realizar</td>
 <td style="text-align: center;">07/12 a 11/12</td>
 </tr>
 </tbody>
@@ -4244,28 +4244,7 @@ comprimido e preparado por <code>make build</code> (<a href="../adr/0020-categor
 <p><strong>Persistência e backup (já em <code>main</code> antes da Fase 1):</strong> a biblioteca do usuário passou a ser gravada no SQLite local e restaurada ao iniciar a API, com backup criptografado <code>.trokim</code> (<a href="https://github.com/moonshinerd/trokim/issues/102">#102</a>, <a href="../adr/0024-persistencia-local-e-backup-criptografado/">ADR 0024</a>). Por isso as issues da semana já nascem sobre dados duráveis. As telas de backup já estão em Ajustes; o armazenamento no aparelho e a API sem estado foram incorporados na #104, conforme a ADR 0025.</p>
 <p><strong>Backend em contêiner (já em <code>main</code>):</strong> <code>deploy/Dockerfile</code> e o <code>docker-compose.yml</code> sobem só a API com o OCR local e os embeddings já baixados, como usuário sem privilégios, com os dados em volume (<a href="../adr/0021-visao-e-ocr-modulares/">ADR 0021</a>, <a href="https://github.com/moonshinerd/trokim/issues/87">#87</a>). O app Flutter segue instalado no aparelho.</p>
 <p><strong>Armazenamento no aparelho e API sem estado (já em <code>main</code>):</strong> o aparelho guarda a biblioteca cifrada e a API a mantém só em memória (<a href="../adr/0025-armazenamento-no-aparelho-e-api-sem-estado/">ADR 0025</a>, <a href="https://github.com/moonshinerd/trokim/issues/104">#104</a>).</p>
-<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-<strong>Encaminhado para a Semana 6</strong> (milestone "Semana 6 — Integração Completa"): a
-<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a> cobre paráfrase verificada, política de
-escopo e revisão humana. As novas regras e testes estão implementados na branch da issue.
-As rodadas com modelos reais e a revisão cega serão registradas no <a href="../pesquisa/resultados/">Histórico de Resultados</a>.
-=======
-<strong>Encaminhado para a Semana 6 e herdado pela Semana 7:</strong> as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados (<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a>) — passaram a integrar a milestone da Semana 7.</p>
-<blockquote>
-<blockquote>
-<blockquote>
-<blockquote>
-<blockquote>
-<blockquote>
-<blockquote>
-<p>origin/main</p>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
+<p><strong>Encaminhado para a Semana 6 e herdado pela Semana 7:</strong> as pendências herdadas da Semana 4 — redação com paráfrase verificada, política de escopo para previsão de preço (C27) e revisão humana dos casos sinalizados (<a href="https://github.com/moonshinerd/trokim/issues/105">#105</a>) — passaram a integrar a milestone da Semana 7.</p>
 <h3 id="revisao-da-captura-de-documentos-91">Revisão da captura de documentos (#91)<a class="headerlink" href="#revisao-da-captura-de-documentos-91" title="Permanent link">&para;</a></h3>
 <p>A PR #110 implementou o fluxo inicial com repositório falso e revisão humana. A revisão
 acrescentou validação única para o formulário e a confirmação, tratamento de
@@ -4641,7 +4620,7 @@ apresentação final.</p>
 </tr>
 <tr>
 <td style="text-align: center;"><a href="https://github.com/moonshinerd/trokim/issues/133">#133</a></td>
-<td><a href="../instalacao/">Modo demonstração e guia de instalação</a>, com <a href="../instalacao-validacao/">homologação em aparelho pendente</a></td>
+<td><a href="../instalacao/">Modo demonstração e guia de instalação</a>, com <a href="../instalacao-validacao/">homologação por pessoa de fora não executada</a> (limitação aceita)</td>
 <td style="text-align: center;">@gabrielcrzojo</td>
 <td style="text-align: center;">1</td>
 <td><strong>Não-bloqueante</strong></td>
@@ -4652,6 +4631,34 @@ apresentação final.</p>
 <td style="text-align: center;">@gabrielcrzojo</td>
 <td style="text-align: center;">1</td>
 <td><strong>Não-bloqueante</strong> (P2)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://github.com/moonshinerd/trokim/issues/134">#134</a></td>
+<td>Docs: relatório final (problema, decisões, resultados, riscos e limitações)</td>
+<td style="text-align: center;">@moonshinerd, @gabrielcrzojo</td>
+<td style="text-align: center;">2</td>
+<td><strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/126">#126</a>, <a href="https://github.com/moonshinerd/trokim/issues/128">#128</a>, <a href="https://github.com/moonshinerd/trokim/issues/129">#129</a> e <a href="https://github.com/moonshinerd/trokim/issues/132">#132</a></strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://github.com/moonshinerd/trokim/issues/135">#135</a></td>
+<td>Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B</td>
+<td style="text-align: center;">@gabrielcrzojo</td>
+<td style="text-align: center;">2</td>
+<td><strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/127">#127</a>, <a href="https://github.com/moonshinerd/trokim/issues/128">#128</a> e <a href="https://github.com/moonshinerd/trokim/issues/133">#133</a></strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://github.com/moonshinerd/trokim/issues/136">#136</a></td>
+<td>Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final</td>
+<td style="text-align: center;">@moonshinerd</td>
+<td style="text-align: center;">2</td>
+<td><strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/126">#126</a>, <a href="https://github.com/moonshinerd/trokim/issues/130">#130</a>, <a href="https://github.com/moonshinerd/trokim/issues/131">#131</a>, <a href="https://github.com/moonshinerd/trokim/issues/132">#132</a> e <a href="https://github.com/moonshinerd/trokim/issues/133">#133</a></strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://github.com/moonshinerd/trokim/issues/137">#137</a></td>
+<td>Chore: congelamento, clone limpo e release <code>v1.0.0</code></td>
+<td style="text-align: center;">@moonshinerd, @gabrielcrzojo</td>
+<td style="text-align: center;">2</td>
+<td><strong>Bloqueada por todas as demais da Semana 7</strong></td>
 </tr>
 </tbody>
 </table>
@@ -4664,11 +4671,8 @@ componente e banner, <a href="../requisitos/">RF33</a>) e #133 (modo demonstraç
 Suítes verdes juntas: 866 testes na API, 285 em pesquisa e 341 no app.</p>
 <p><strong>#134 e #136 (04/12/2026).</strong> Relatório final em <a href="../relatorio-final/"><code>relatorio-final.md</code></a> e revisão geral do MkDocs contra o código: RF33 a RF35 e a rastreabilidade de RNF03 a RNF05 (sem teste automatizado, dito na tabela), contagens de testes atuais (API 866, pesquisa 285, app 341), README e índice com o estado final. Seguem abertas a #135 (apresentação), a #137 (congelamento e release) e a #105.</p>
 <p><strong>#132 (fechada em 04/12/2026).</strong> <code>make up</code> validado em clone limpo com o Docker: a API sobe em <code>:8000</code> com os seis componentes do <code>/health</code> informando o estado. A validação achou um defeito: o índice vetorial não era gerado no contêiner (<code>vector_store</code> indisponível); o <code>deploy/entrypoint.sh</code> agora o gera na primeira subida.</p>
-<p><strong>#137 (07/12/2026).</strong> Congelamento e release <a href="https://github.com/moonshinerd/trokim/releases/tag/v1.0.0"><code>v1.0.0</code></a>. Clone limpo do GitHub (commit <code>9d58ada</code>) num diretório novo, seguindo só o README: <code>make build</code> (que roda o <code>make setup</code>), <code>make test</code> (API 890 passados e 3 pulados; pesquisa 293 e 1), <code>make docs-build</code>, <code>flutter test</code> (341) e <code>make up</code> verdes. O <code>/health</code> respondeu <code>healthy</code>, com <code>api</code>, <code>database</code>, <code>vector_store</code> e <code>ocr</code> em <code>ok</code>, <code>language_model</code> indisponível (sem Ollama) e <code>vision</code> desligada. O <code>make lint</code> falhou em três avisos <code>info</code> do <code>flutter analyze</code>, que o CI não trata como erro (<code>--no-fatal-infos</code>) e o Makefile trata: corrigidos neste PR, o lint passa nos dois. A release traz o APK, o relatório final em PDF e o vídeo de reserva da <a href="../roteiro-apresentacao/#registro-dos-ensaios-e-da-release">apresentação</a>, gravado com <code>roteiro_web.py --video</code>. O que não coube nas sete semanas ficou como limitação aceita e documentada no <a href="../relatorio-final/">relatório final</a> e em <a href="../seguranca-e-riscos/">Segurança, privacidade e riscos</a>, sem issue aberta. Os dois ensaios cronometrados da apresentação seguem com a equipe.
-| <a href="https://github.com/moonshinerd/trokim/issues/134">#134</a> | Docs: relatório final (problema, decisões, resultados, riscos e limitações) | @moonshinerd, @gabrielcrzojo | 2 | <strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/126">#126</a>, <a href="https://github.com/moonshinerd/trokim/issues/128">#128</a>, <a href="https://github.com/moonshinerd/trokim/issues/129">#129</a> e <a href="https://github.com/moonshinerd/trokim/issues/132">#132</a></strong> |
-| <a href="https://github.com/moonshinerd/trokim/issues/135">#135</a> | Docs: apresentação final, roteiro, demonstração com duas modalidades e plano B | @gabrielcrzojo | 2 | <strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/127">#127</a>, <a href="https://github.com/moonshinerd/trokim/issues/128">#128</a> e <a href="https://github.com/moonshinerd/trokim/issues/133">#133</a></strong> |
-| <a href="https://github.com/moonshinerd/trokim/issues/136">#136</a> | Docs: revisão geral do MkDocs, requisitos, planejamento e README contra o código final | @moonshinerd | 2 | <strong>Bloqueada por <a href="https://github.com/moonshinerd/trokim/issues/126">#126</a>, <a href="https://github.com/moonshinerd/trokim/issues/130">#130</a>, <a href="https://github.com/moonshinerd/trokim/issues/131">#131</a>, <a href="https://github.com/moonshinerd/trokim/issues/132">#132</a> e <a href="https://github.com/moonshinerd/trokim/issues/133">#133</a></strong> |
-| <a href="https://github.com/moonshinerd/trokim/issues/137">#137</a> | Chore: congelamento, clone limpo e release <code>v1.0.0</code> | @moonshinerd, @gabrielcrzojo | 2 | <strong>Bloqueada por todas as demais da Semana 7</strong> |</p>
+<p><strong>#137 (07/12/2026).</strong> Congelamento e release <a href="https://github.com/moonshinerd/trokim/releases/tag/v1.0.0"><code>v1.0.0</code></a>. Clone limpo do GitHub (commit <code>9d58ada</code>) num diretório novo, seguindo só o README: <code>make build</code> (que roda o <code>make setup</code>), <code>make test</code> (API 890 passados e 3 pulados; pesquisa 293 e 1), <code>make docs-build</code>, <code>flutter test</code> (341) e <code>make up</code> verdes. O <code>/health</code> respondeu <code>healthy</code>, com <code>api</code>, <code>database</code>, <code>vector_store</code> e <code>ocr</code> em <code>ok</code>, <code>language_model</code> indisponível (sem Ollama) e <code>vision</code> desligada. O <code>make lint</code> falhou em três avisos <code>info</code> do <code>flutter analyze</code>, que o CI não trata como erro (<code>--no-fatal-infos</code>) e o Makefile trata: corrigidos neste PR, o lint passa nos dois. A release traz o APK, o relatório final em PDF e o vídeo de reserva da <a href="../roteiro-apresentacao/#registro-dos-ensaios-e-da-release">apresentação</a>, gravado com <code>roteiro_web.py --video</code>. O que não coube nas sete semanas ficou como limitação aceita e documentada no <a href="../relatorio-final/">relatório final</a> e em <a href="../seguranca-e-riscos/">Segurança, privacidade e riscos</a>, sem issue aberta. Os dois ensaios cronometrados da apresentação seguem com a equipe.</p>
+<p><strong>Fechamento (12/12/2026).</strong> Todas as issues da milestone estão fechadas e não há PR aberto. Depois da tag <code>v1.0.0</code> só mudou documentação, então os números do clone limpo continuam valendo. A apresentação final e os dois ensaios cronometrados ainda não aconteceram: a <a href="../roteiro-apresentacao/#registro-dos-ensaios-e-da-release">tabela de ensaios</a> fica para ser preenchida depois deles. A homologação da instalação por uma pessoa de fora do projeto não foi executada e ficou como limitação aceita (<a href="../instalacao-validacao/">registro</a>).</p>
 <h3 id="93-mkdocs-sempre-atualizado">9.3 MkDocs sempre atualizado<a class="headerlink" href="#93-mkdocs-sempre-atualizado" title="Permanent link">&para;</a></h3>
 <p>Mantendo a regra do <code>AGENTS.md</code>, cada entrega da Semana 7 atualiza suas páginas no mesmo PR:</p>
 <table>
@@ -4796,7 +4800,7 @@ Suítes verdes juntas: 866 testes na API, 285 em pesquisa e 341 no app.</p>
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.top","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado para área de transferência","clipboard.copy":"Copiar para área de transferência","clipboard.error":"Could not copy to clipboard","search.result.more.one":"mais 1 nesta página","search.result.more.other":"# mais nesta página","search.result.none":"Nenhum documento encontrado","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Digite para iniciar a busca","search.result.term.missing":"Ausente","select.version":"Selecione a versão"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
