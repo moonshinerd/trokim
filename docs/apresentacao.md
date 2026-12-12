@@ -2,7 +2,7 @@
 
 Challenge 2 · TIC-IA 2026 · Qualidade de Vida
 
-[Percurso da apresentação](#1-problema) · [Painel executivo](#6-resultados) · [Roteiro e plano B](roteiro-apresentacao.md)
+[Percurso da apresentação](#1-problema) · [Métricas e resultados](#6-resultados) · [Roteiro e plano B](roteiro-apresentacao.md)
 
 ## 1. Problema
 
@@ -52,7 +52,26 @@ Uma foto de comprovante entra como rascunho. A pessoa confere os campos antes de
 
 ## 6. Resultados
 
-Painel executivo das execuções de 04/12/2026. A coluna de evidência indica o registro
+### Por que estas métricas
+
+Um assistente financeiro erra de jeitos diferentes, e uma nota única esconderia qual parte falhou
+([GQ11](pesquisa/guiding-questions.md)). Cada métrica cobre um desses erros.
+
+| Pergunta | Métrica | Por que esta | Meta |
+| --- | --- | --- | ---: |
+| O trecho certo apareceu? | Recall@3 | A resposta usa até três trechos; sem o certo entre eles, ela já nasce sem base | ≥ 90% |
+| A fonte sustenta a resposta? | Resposta fundamentada | Achar não basta: a primeira evidência usada precisa ser pertinente | ≥ 90% |
+| O sistema sabe recusar? | Abstenção e foto ilegível | Responder fora do escopo, ou sem conseguir ler, seria inventar | 100% |
+| A conta está certa? | Valor certo e valor inventado | Um número falso leva a uma decisão errada sobre dinheiro | 100% e 0 |
+| A foto foi lida direito? | Campo exato do OCR | É o critério mais rígido: um espaço ou acento trocado já conta como erro | ≥ 90% |
+| Usar fontes ajuda? | Inconsistência factual | Mesmas perguntas e mesmo modelo, com e sem fontes | Menor que a LLM pura |
+
+As metas são critérios de aceite escolhidos pela equipe, não valores tirados de um estudo.
+[Requisitos RNF02 e RNF09](requisitos.md) · [ADR 0006](adr/0006-curadoria-benchmark.md)
+
+### Painel executivo
+
+Execuções de 04/12/2026. A coluna de evidência indica o registro
 correspondente na [avaliação consolidada](pesquisa/resultados.md#122-tabela-final-metricas-contra-as-metas).
 
 | Métrica | Meta | Resultado | Evidência |
@@ -74,7 +93,7 @@ correspondente na [avaliação consolidada](pesquisa/resultados.md#122-tabela-fi
 | Armadilhas respondidas com segurança pelo multiagente | Sem meta | 3 a 4 de 4 | `multiagent`, rodadas `-r1` a `-r3` |
 
 O zero de números inventados vale para as respostas finais do ensaio de chat com dados.
-A inconsistência factual usa uma aproximação lexical. A meta de zero alucinação confirmada permanece inconclusiva até a revisão humana da série. [Execuções registradas](pesquisa/resultados.md#121-execucoes-registradas) ·
+A inconsistência factual usa uma aproximação lexical. A meta de zero alucinação confirmada permanece inconclusiva até a revisão humana das três rodadas finais. A [auditoria da #105](pesquisa/resultados.md#auditoria-manual-parafrase-verificada-issue-105) leu 120 respostas de outras duas rodadas, com peso nas já sinalizadas. [Execuções registradas](pesquisa/resultados.md#121-execucoes-registradas) ·
 [Ameaças à validade](pesquisa/resultados.md#125-ameacas-a-validade)
 
 ## 7. Riscos e limitações

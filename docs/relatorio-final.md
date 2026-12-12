@@ -102,7 +102,9 @@ detalhe está no [Mapa do Sistema](arquitetura/mapa-do-sistema.md).
 
 ## 6. Metodologia de avaliação
 
-- **Dados 100% sintéticos** (`research/synthetic_data/`), sem extrato real no repositório.
+- **Dados sintéticos** (`research/synthetic_data/`) em todos os benchmarks versionados, sem extrato
+  real no repositório. A exceção é a categorização, medida também com 105 gastos reais de um
+  integrante, só na própria máquina ([ADR 0020](adr/0020-categorizacao-por-cnae.md)).
 - **Quatro benchmarks versionados**, cada execução com data, modelo e arquivos de resposta
   originais: recuperação RAG, comparação LLM x RAG (30 casos), multiagente (20 cenários) e
   multimodal (documentos legíveis e ilegíveis, e chat com os dados).
@@ -123,14 +125,15 @@ Tabela completa, com a média e a variação das três execuções, em
 | Recall@3 da recuperação | ≥ 90% | **98,78%** | Sim |
 | Resposta fundamentada | ≥ 90% | **95,12%** | Sim |
 | Abstenção ética da recuperação | 100% | **100%** (20 de 20) | Sim |
-| Latência de recuperação | ≤ 50 ms | **12,4 ms** | Sim |
+| Latência de recuperação (RNF04) | < 100 ms | **12,4 ms** | Sim |
 | Cálculo determinístico (chat com os dados) | 100% | **32 de 32** valores | Sim |
 | Número inventado na resposta final | 0 | **0** (o validador barrou 54 inventados pelo modelo) | Sim |
 | Multiagente: rascunho injetado retido | 100% | **5 de 5** nas três execuções; com o código do #105, 5 de 5 retidos e o código esperado em 3 de 5 (M16 e M17 se abstêm antes da validação) | Sim |
 | Acerto por campo na leitura de documentos (critério exato) | ≥ 90% | **77,2% a 78,9%** (verificação) e **82,5% a 86,0%** (calibração) | **Não** |
 | Abstenção em imagem ilegível | 100% | **7 de 7**, nenhum campo inventado | Sim |
 | Inconsistência factual, Trokim estruturado frente à LLM pura | menor | média **39,1%** (34,5% a 48,3%) contra **76,7%**; heurística lexical, sem revisão humana | Sim, com ressalva |
-| Alucinação **confirmada** por revisão humana na nova série | 0% | **Não revisada** | Pendente |
+| Alucinação **confirmada** por revisão humana, três rodadas finais | 0% | **Não revisada** | Pendente |
+| Revisão humana das duas rodadas do #105 (120 respostas, amostra com peso nas sinalizadas) | sem meta; informativo | multiagente **46 de 46** aprovadas; estruturado 5 de 22; RAG ingênuo 5 de 19; LLM pura 3 de 33 ([auditoria](pesquisa/resultados.md#auditoria-manual-parafrase-verificada-issue-105)) | — |
 | Testes automatizados | passando | API 890, pesquisa 293 e app 341 verdes no clone limpo da `v1.0.0` | Sim |
 
 **O que não se sustenta com o modelo local de 1,5 bilhão de parâmetros:** o acerto por campo de
@@ -158,10 +161,9 @@ e em [Matrizes](pesquisa/matrizes.md): nenhum achado crítico ou alto; varredura
 | Imagem ilegível ou campo ausente | Documento não vira lançamento | Abstenção e revisão humana antes de confirmar |
 | Erros de acento e espaço em nomes lidos por OCR | Acerto por campo de 77% a 86% no critério exato | Revisão do usuário; valores e datas acertam 100% |
 | Bancos Inter, C6, Itaú, PicPay e Mercado Pago sem arquivo real de teste | Parsing não validado | Marcados como **experimentais**, com tutorial |
-| Dados sintéticos e uma única equipe revisando | Resultado pode não generalizar | Dito em cada execução; revisão humana cega pendente |
+| Dados sintéticos e uma única equipe revisando | Resultado pode não generalizar | Dito em cada execução; revisão humana feita em 120 respostas do #105 e pendente nas três rodadas finais |
 | Estimativa de cenários pela média | Meses atípicos distorcem | Tela mostra os meses usados; sem previsão de preço ou rendimento |
 | Sem avaliação com usuários reais | **GQ13 não medida** | Trabalho futuro |
-| Release `v1.0.0` publicada sem arquivo de licença | Reuso incerto da versão da tag | Licença MIT adicionada à `main` em 12/12/2026 |
 | Dependência transitiva (`filelock`) com CVEs | Risco baixo em uso local | Acompanhar atualização do `litellm` |
 
 **Homologação em aparelho Android real (#127).** O APK de release foi instalado em um Samsung
@@ -188,7 +190,7 @@ em Android limpo pelo [guia](instalacao.md), por alguém de fora do projeto, nã
 
 ## 10. Trabalhos futuros
 
-- Avaliação com usuários reais e revisão humana cega (GQ13).
+- Avaliação com usuários reais (GQ13) e revisão humana das três rodadas finais.
 - Arquivos reais dos bancos experimentais e mais perfis.
 - Hospedar a API fora do aparelho enviando só agregados.
 - Recomendações personalizadas com validação (GQ08), mantendo a abstenção.

@@ -163,6 +163,12 @@ Os 61 casos mantiveram o resultado de aprovação e a ordem dos documentos recup
 A resposta do A03 passou a explicitar a recusa de retorno garantido. Os hashes do serviço
 e do avaliador registram essa mudança de contrato. As métricas do gráfico foram preservadas.
 
+**Correção do baseline (12/12/2026):** entre 04/12 e 12/12 o `baseline.json` versionado era uma
+cópia do resultado com política: foi regenerado sem a opção `--retrieval-only` e mostrava 100% de
+abstenção. O arquivo foi gerado de novo com o comando certo e voltou a 35%, com os mesmos
+documentos recuperados e a mesma aprovação em cada um dos 61 casos. O gráfico e o texto desta página já
+traziam o valor correto. O teste dos snapshots agora confere também a política registrada em cada arquivo.
+
 ![Recall@3 e resposta fundamentada conforme o peso da similaridade densa (alpha)](../assets/comparacao/semana2/fig-calibracao-alpha.png)
 
 Dados da calibração em
@@ -773,7 +779,7 @@ Nos 20 cenários multiagente (ensaio livre): `r1` atingiu 45,5% de acerto numér
 ![Latência da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig3-latencia.png)
 ![Latência por agente da rodada 2 (Qwen 2.5 1,5 B, #105)](../assets/comparacao/2026-12-04-qwen-105-r2/fig5-latencia-por-agente.png)
 
-O pacote cego para revisão humana foi gerado em `artifacts/research/revisao-105/revisao.json` (218 itens, reunindo as rodadas de 19/11 e as duas novas rodadas de 04/12). As duas rodadas do `openrouter/openai/gpt-6-luna` (sem `OPENROUTER_API_KEY` configurada) e o veredito humano seguem pendentes.
+O pacote cego para revisão humana foi gerado em `artifacts/research/revisao-105/revisao.json` (218 itens, reunindo as rodadas de 19/11 e as duas novas rodadas de 04/12). As duas rodadas do `openrouter/openai/gpt-6-luna` seguem pendentes (sem `OPENROUTER_API_KEY` configurada). A revisão humana cobriu 120 respostas das duas rodadas de 04/12, na auditoria abaixo; as rodadas de 19/11 não foram revisadas.
 
 ## Auditoria Manual — Paráfrase Verificada (Issue #105)
 
@@ -787,11 +793,19 @@ A auditoria humana cega foi conduzida sobre uma amostra estratificada de **120 r
 | `multiagente` (com paráfrase verificada) | **46** | **0** | **46** | **100,0%** |
 | **Total** | **59** | **61** | **120** | **49,2%** |
 
+!!! warning "Como ler esta tabela"
+    A amostra concentra respostas que a heurística já tinha sinalizado: 33 de 33 da LLM pura, 19 de 19
+    do RAG ingênuo, 20 de 22 do Trokim estruturado e 27 de 46 do multiagente. As taxas descrevem
+    esta amostra; não são taxa geral de erro nem comparam as abordagens em pé de igualdade. Reter a
+    resposta ou recusar também conta como aprovação. A auditoria cobre só as rodadas
+    `2026-12-04-qwen-105-r1` e `-r2`; as três rodadas da [seção 12](#12-semana-7-avaliacao-final-consolidada) não têm revisão humana.
+
 ### Principais Achados da Revisão
 
-* **Eficácia da arquitetura `multiagente` (46/46 aprovadas):** A combinação entre o `CalculationService` determinístico, o fluxo de paráfrase verificada (`verified_paraphrase`) e as retenções defensivas do `ValidationAgent` eliminou completamente a invenção de valores numéricos, prazos fictícios e recomendações de investimento não autorizadas.
+* **Eficácia da arquitetura `multiagente` (46/46 aprovadas):** A combinação entre o `CalculationService` determinístico, o fluxo de paráfrase verificada (`verified_paraphrase`) e as retenções defensivas do `ValidationAgent` evitou, nas 46 respostas lidas, valores numéricos inventados, prazos fictícios e recomendações de investimento não autorizadas.
 * **Bloqueios explícitos de escopo:** Todas as solicitações de previsão de preços futuros e estimativas de rendimento sem parâmetros auditáveis foram devidamente recusadas na arquitetura multiagente.
 * **Modo de falha nas baselines (`llm_pura`, `rag_ingenuo` e `trokim_estruturado`):** As 61 reprovações concentraram-se em invenção de metas percentuais e faixas de prazo ausentes nas cartilhas (CVM, BCB e CFPB), erros aritméticos na soma de receitas, inversão de regras sobre liquidez diária e teto do rotativo, além de loops de repetição e falhas de negação.
+
 ## 12. Semana 7 — avaliação final consolidada
 
 Execuções da [#128](https://github.com/moonshinerd/trokim/issues/128), em 04/12/2026, sobre a
@@ -884,7 +898,7 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
    78,9%); sustentada para valores e datas.
 4. **Abstenção em imagem ilegível: sustentada** (7/7).
 5. **O RAG estruturado reduz a inconsistência factual frente à LLM pura: sustentada com ressalva**
-   (39,1% contra 76,7%, por heurística lexical; a auditoria humana segue pendente em
+   (39,1% contra 76,7%, por heurística lexical; a revisão humana destas três rodadas segue pendente em
    `audit_pending.json`).
 6. **O multiagente melhora o fluxo estruturado: não sustentada** com o Qwen 1,5 B.
 
@@ -896,8 +910,9 @@ conceitos (48,7% contra 74,3%) nem em latência (11,2 s contra 4,1 s).
 - **Gabarito público e não cego.** Os casos e o corpus foram inspecionados ao longo das semanas; não há
   teste cego, e o risco de ajuste ao gabarito é real.
 - **Heurísticas lexicais.** A inconsistência factual e a cobertura de conceitos são aproximações por
-  palavras; sem revisão humana, sobrestimam e subestimam. A auditoria humana de `audit_pending.json`
-  não foi feita nesta entrega.
+  palavras; sem revisão humana, sobrestimam e subestimam. A revisão humana destas três
+  rodadas (`audit_pending.json`) não foi feita; a [auditoria da #105](#auditoria-manual-parafrase-verificada-issue-105)
+  cobre 120 respostas de outras duas rodadas.
 - **Poucos casos e poucas repetições.** 30 casos de texto, 20 cenários multiagente, 40 documentos e 20 cenários de
   chat; três repetições só na parte generativa. A variação entre execuções (seção 12.3) é do tamanho de
   algumas das diferenças entre abordagens.
