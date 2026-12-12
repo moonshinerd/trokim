@@ -115,7 +115,7 @@ Todas as tarefas estão formalizadas no GitHub e vinculadas à **Milestone "Sema
 - [x] Gerador sintético de extratos OFX e faturas PDF aderente à LGPD em `research/synthetic_data/`.
 
 ### Semana 1 — Concepção e Fundamentos (Concluída em 30/10/2026)
-- [x] Definição da Essential Question e 10 Guiding Questions (GQ01 a GQ10).
+- [x] Definição da Essential Question e 10 Guiding Questions (GQ01 a GQ10), ampliadas para 13 (GQ11 a GQ13) em 04/11/2026.
 - [x] Matriz de riscos e mitigação, requisitos MoSCoW e modelagem C4 Model (Nível 2).
 - [x] Formalização das ADRs 0001 a 0005.
 
@@ -589,6 +589,8 @@ Suítes verdes juntas: 866 testes na API, 285 em pesquisa e 341 no app.
 **#137 (07/12/2026).** Congelamento e release [`v1.0.0`](https://github.com/moonshinerd/trokim/releases/tag/v1.0.0). Clone limpo do GitHub (commit `9d58ada`) num diretório novo, seguindo só o README: `make build` (que roda o `make setup`), `make test` (API 890 passados e 3 pulados; pesquisa 293 e 1), `make docs-build`, `flutter test` (341) e `make up` verdes. O `/health` respondeu `healthy`, com `api`, `database`, `vector_store` e `ocr` em `ok`, `language_model` indisponível (sem Ollama) e `vision` desligada. O `make lint` falhou em três avisos `info` do `flutter analyze`, que o CI não trata como erro (`--no-fatal-infos`) e o Makefile trata: corrigidos neste PR, o lint passa nos dois. A release traz o APK, o relatório final em PDF e o vídeo de reserva da [apresentação](roteiro-apresentacao.md#registro-dos-ensaios-e-da-release), gravado com `roteiro_web.py --video`. O que não coube nas sete semanas ficou como limitação aceita e documentada no [relatório final](relatorio-final.md) e em [Segurança, privacidade e riscos](seguranca-e-riscos.md), sem issue aberta. Os dois ensaios cronometrados da apresentação seguem com a equipe.
 
 **Fechamento (12/12/2026).** Todas as issues da milestone estão fechadas e não há PR aberto. Depois da tag `v1.0.0` só mudou documentação, então os números do clone limpo continuam valendo. A apresentação final e os dois ensaios cronometrados ainda não aconteceram: a [tabela de ensaios](roteiro-apresentacao.md#registro-dos-ensaios-e-da-release) fica para ser preenchida depois deles. A homologação da instalação por uma pessoa de fora do projeto não foi executada e ficou como limitação aceita ([registro](instalacao-validacao.md)).
+
+**Revisão final da documentação (12/12/2026).** Varredura de todo o MkDocs e dos READMEs contra o código: as 37 rotas da API, os caminhos de código citados, os links para arquivos do repositório, os alvos do `make`, a rastreabilidade dos 47 requisitos e as versões da stack. Saíram restos de extração de PDF e o nome antigo do projeto nas Guiding Questions, a contagem de GQs (13), a pasta do chat no RF13, a contradição sobre persistência na ADR 0015 e a árvore do app no `mobile/README.md`; a página de homologação entrou na navegação. O código passou a ter a licença MIT. A versão declarada da API (`0.1.0` em `api/pyproject.toml` e no Swagger) não acompanha a do app (`1.0.0`) e ficou assim para não mudar código depois da tag.
 
 ### 9.3 MkDocs sempre atualizado
 

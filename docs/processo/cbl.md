@@ -6,16 +6,16 @@ O desenvolvimento do Trokim adota a metodologia **Challenge Based Learning (CBL)
 
 ## Ciclos Semanais do CBL (7 Semanas)
 
-1. **Engage (Engajamento):** Da Big Idea (*Qualidade de Vida*) à Essential Question (*"Como a IA pode ajudar no planejamento financeiro sem comprometer o bem-estar?"*).
-2. **Investigate (Investigação):** Formulação e teste contínuo das 10 Perguntas Norteadoras (GQs), pesquisa documental em fontes oficiais e levantamento de hipóteses.
-3. **Act (Ação):** Construção iterativa dos protótipos funcionais com entregas incrementais a cada semana:
-   - Semana 1: Definição do problema, matriz de riscos e métricas.
-   - Semana 2: Base regulada e primeiro motor RAG.
-   - Semana 3: Comparativo LLM x RAG com métricas de fundamentação (concluída em 16/11/2026).
-   - Semana 4: Orquestração multiagentes.
-   - Semana 5: Agentes multimodais (visão em faturas/comprovantes).
-   - Semana 6: Integração ponta a ponta (Flutter + Backend).
-   - Semana 7: Validação final empírica e apresentação.
+1. **Engage (Engajamento):** Da Big Idea (*Qualidade de Vida*) à Essential Question: *"Como a inteligência artificial pode ajudar as pessoas a compreender e planejar suas finanças pessoais, tomando decisões informadas sem comprometer sua qualidade de vida?"*
+2. **Investigate (Investigação):** Formulação e teste contínuo das 13 [Perguntas Norteadoras](../pesquisa/guiding-questions.md) (GQ01 a GQ13), pesquisa documental em fontes oficiais e levantamento de hipóteses.
+3. **Act (Ação):** Construção iterativa dos protótipos funcionais com entregas incrementais a cada semana (detalhes e status em [Planejamento](../planejamento.md)):
+   - Semana 1 (26/10 a 30/10): definição do problema, matriz de riscos e métricas. Concluída.
+   - Semana 2 (02/11 a 06/11): base regulada e primeiro motor RAG. Concluída.
+   - Semana 3 (09/11 a 13/11): comparativo LLM x RAG com métricas de fundamentação. Concluída em 16/11/2026.
+   - Semana 4 (16/11 a 20/11): orquestração multiagentes. Concluída.
+   - Semana 5 (23/11 a 27/11): agentes multimodais (visão em faturas e comprovantes). Concluída, entregue em 30/11/2026.
+   - Semana 6 (30/11 a 04/12): integração ponta a ponta (Flutter + backend). Concluída.
+   - Semana 7 (07/12 a 11/12): testes, refinamento, relatório final e apresentação. Release `v1.0.0` em 07/12/2026; apresentação final a realizar.
 
 ---
 

@@ -161,7 +161,7 @@ e em [Matrizes](pesquisa/matrizes.md): nenhum achado crítico ou alto; varredura
 | Dados sintéticos e uma única equipe revisando | Resultado pode não generalizar | Dito em cada execução; revisão humana cega pendente |
 | Estimativa de cenários pela média | Meses atípicos distorcem | Tela mostra os meses usados; sem previsão de preço ou rendimento |
 | Sem avaliação com usuários reais | **GQ13 não medida** | Trabalho futuro |
-| Sem licença definida no repositório | Reuso incerto | Decisão da equipe |
+| Release `v1.0.0` publicada sem arquivo de licença | Reuso incerto da versão da tag | Licença MIT adicionada à `main` em 12/12/2026 |
 | Dependência transitiva (`filelock`) com CVEs | Risco baixo em uso local | Acompanhar atualização do `litellm` |
 
 **Homologação em aparelho Android real (#127).** O APK de release foi instalado em um Samsung

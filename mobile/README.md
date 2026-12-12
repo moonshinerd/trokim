@@ -16,8 +16,10 @@ mobile/
 │   │   ├── network/          # Cliente HTTP REST
 │   │   ├── settings/         # Preferências locais (SettingsController/Scope)
 │   │   ├── sharing/          # Arquivo recebido por "Compartilhar" (canal com o MainActivity)
+│   │   ├── storage/          # Biblioteca cifrada no aparelho e sincronia com a API (ADR 0025)
 │   │   ├── theme/            # Design System: paleta, claro/escuro, AppColors
-│   │   └── widgets/          # Moeda 3D, mascote, movimento e cabeçalhos
+│   │   ├── widgets/          # Moeda 3D, mascote, movimento e cabeçalhos
+│   │   └── format.dart       # Datas e valores no formato brasileiro
 │   └── features/
 │       ├── dashboard/        # Resumo calculado pela API (receitas, despesas, poupança e categorias)
 │       ├── transactions/     # Importação por seletor de arquivos e lista de extratos OFX/PDF
@@ -30,6 +32,9 @@ mobile/
 │       ├── transfers/        # Transferências entre contas próprias (sugestões, confirmar, desfazer)
 │       ├── installments/     # Parcelamentos e projeção mensal
 │       ├── budget_scenarios/ # Simulador e comparador de cenários
+│       ├── backup/           # Exportar e restaurar o backup cifrado .trokim (ADR 0024)
+│       ├── demo/             # Sessão de demonstração com dados fictícios, isolada da biblioteca (ADR 0028)
+│       ├── onboarding/       # Três telas curtas na primeira abertura, puláveis (#131)
 │       └── settings/         # Aba Ajustes: tema, animações, modo multiagente, endereço da API e conexão
 ├── assets/
 │   ├── brand/                # Arte do mascote (ver LEIA-ME.md, licença CC0)

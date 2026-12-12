@@ -49,7 +49,7 @@ trokim/
 │   ├── index.md               # Apresentação do Trokim
 │   ├── planejamento.md        # Roadmap de 7 semanas do CBL e sprints
 │   ├── requisitos.md          # Tabela MoSCoW, RFs, RNFs e rastreabilidade
-│   ├── pesquisa/              # Guiding Questions (GQ01 a GQ10) e matrizes de risco
+│   ├── pesquisa/              # Guiding Questions (GQ01 a GQ13) e matrizes de risco
 │   ├── arquitetura/           # Diagramas C4, fluxo de dados e pipeline RAG
 │   └── adr/                   # Architecture Decision Records (0001 a 0005+)
 ├── overrides/                 # Customizações HTML do tema MkDocs

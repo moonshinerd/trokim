@@ -20,7 +20,7 @@ Registro formal dos alinhamentos, dinâmicas de ideação e deliberações técn
 - **Status:** <span class="badge-must">Concluído</span>
 - **Resultados Consolidados:**
   - Definição do escopo MVP: importação local de extratos OFX e faturas PDF, descartando integrações pesadas de Open Finance ([ADR 0005](../adr/0005-importacao-local-ofx-pdf.md)).
-  - Documentação das 10 Guiding Questions com hipóteses e conclusões preliminares.
+  - Documentação das 10 Guiding Questions com hipóteses e conclusões preliminares (ampliadas para 13 em 04/11/2026).
   - Matriz de riscos e mitigação em conformidade com a LGPD e cálculos determinísticos ([ADR 0004](../adr/0004-calculos-deterministicos.md)).
 
 ---
